@@ -29,114 +29,94 @@ function make(body: ReactNode): Glyph {
 /** A filled lattice node. */
 const node = (x: number, y: number, s = 2) => <rect x={x} y={y} width={s} height={s} fill="currentColor" stroke="none" />;
 
-/** Overview: an uneven four-panel board. */
-export const GlyphOverview = make(
-  <>
-    <rect x="4" y="4" width="7" height="7" />
-    <rect x="14" y="4" width="6" height="4" />
-    <rect x="14" y="11" width="6" height="9" />
-    <rect x="4" y="14" width="7" height="6" />
-  </>,
-);
+/**
+ * Concept marks are sigils on a 3 x 3 lattice (nodes numbered 0-8, row by
+ * row): faint dots for the lattice, a path through some of them, and a filled
+ * square on each node the path touches. `extra` lights nodes off the path.
+ */
+function sigil(paths: number[][], extra: number[] = []): Glyph {
+  const at = (n: number) => [4 + (n % 3) * 8, 4 + Math.floor(n / 3) * 8] as const;
+  const lit = new Set([...paths.flat(), ...extra]);
+  return make(
+    <>
+      {Array.from({ length: 9 }, (_, n) => {
+        const [x, y] = at(n);
+        return lit.has(n) ? (
+          <rect key={n} x={x - 1.6} y={y - 1.6} width="3.2" height="3.2" fill="currentColor" stroke="none" />
+        ) : (
+          <rect key={n} x={x - 0.75} y={y - 0.75} width="1.5" height="1.5" fill="currentColor" stroke="none" opacity="0.38" />
+        );
+      })}
+      {paths
+        .filter((p) => p.length > 1)
+        .map((p, i) => (
+          <path key={`p${i}`} strokeWidth={1.25} d={p.map((n, j) => `${j ? "L" : "M"}${at(n).join(" ")}`).join("")} />
+        ))}
+    </>,
+  );
+}
 
-/** Vault: a bastion tower with battlements and a strongbox dial. */
-export const GlyphVault = make(
-  <>
-    <path d="M4 20V4h4v3h2.5V4h3v3H16V4h4v16z" />
-    {node(10.5, 12, 3)}
-  </>,
-);
+/** Overview: an open frame. */
+export const GlyphOverview = sigil([[0,2],[0,6,8]]);
 
-/** Agent: a square head with an antenna node. */
-export const GlyphAgent = make(
-  <>
-    <rect x="5" y="9" width="14" height="10" />
-    <path d="M12 9V5" />
-    {node(11, 3)}
-    {node(8.5, 13)}
-    {node(13.5, 13)}
-  </>,
-);
+/** Vault: a closed wall around one held node. */
+export const GlyphVault = sigil([[0,2,8,6,0]], [4]);
 
-/** Key: a square bow with two teeth. */
-export const GlyphKey = make(
-  <>
-    <rect x="3" y="9" width="6" height="6" />
-    <path d="M9 12h12M17 12v4M21 12v3" />
-  </>,
-);
+/** Agent: authority branching out from the centre. */
+export const GlyphAgent = sigil([[1,4,3],[4,5]], [4]);
 
-/** Lock: a squared shackle and keyhole. */
-export const GlyphLock = make(
-  <>
-    <rect x="5" y="11" width="14" height="9" />
-    <path d="M8 11V4h8v7" />
-    {node(11, 14, 2)}
-  </>,
-);
+/** Key: a shaft with one tooth. */
+export const GlyphKey = sigil([[3,5,8]], [3]);
 
-/** Upgrade: two chevrons rising. */
-export const GlyphUpgrade = make(<path d="M5 12l7-7 7 7M5 19l7-7 7 7" />);
+/** Lock: a closed wall, barred. */
+export const GlyphLock = sigil([[0,2,8,6,0],[3,5]]);
 
-/** Scanner: a viewfinder locked on one node. */
-export const GlyphScan = make(
-  <>
-    <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
-    {node(10.5, 10.5, 3)}
-  </>,
-);
+/** Upgrade: two rising chevrons. */
+export const GlyphUpgrade = sigil([[3,1,5],[6,4,8]]);
+
+/** Scan: two brackets around a target. */
+export const GlyphScan = sigil([[1,0,3],[5,8,7]], [4]);
+
+/** Wallet: a band over a base. */
+export const GlyphWallet = sigil([[0,2,5,3,0],[6,8]]);
+
+/** Threat: a broken cross. */
+export const GlyphThreat = sigil([[0,8],[2,6]], [4]);
+
+/** Shield: a shield traced on the lattice. */
+export const GlyphShield = sigil([[0,2,5,7,3,0]], [4]);
+
+/** Passkey: an arch over one node. */
+export const GlyphPasskey = sigil([[6,0,2,8]], [4]);
+
+/** Budget: three bars running down. */
+export const GlyphBudget = sigil([[0,2],[3,4],[6]]);
+
+/** Receipt: three ruled lines. */
+export const GlyphReceipt = sigil([[0,2],[3,5],[6,7]]);
+
+/** Contract: an open bracket with an entry. */
+export const GlyphContract = sigil([[2,0,6,8],[4,5]]);
+
+/** Chip: a cross between four pins. */
+export const GlyphChip = sigil([[1,7],[3,5]], [0,2,6,8]);
+
+/** Quorum: three linked signers. */
+export const GlyphQuorum = sigil([[1,6,8,1]]);
+
+/** Frozen: a six-armed crystal. */
+export const GlyphFrozen = sigil([[0,8],[2,6],[3,5]]);
+
+/** Active: one lit node. */
+export const GlyphActive = sigil([[1,7]], [4]);
 
 export const GlyphCheck = make(<path d="M5 12.5l4.5 4.5L19 7" />);
-
-/** Wallet: a case with a clasp. */
-export const GlyphWallet = make(
-  <>
-    <rect x="3" y="6" width="18" height="13" />
-    <path d="M15 11h6v4h-6z" />
-  </>,
-);
 
 /** Home: a gatehouse. */
 export const GlyphHome = make(<path d="M4 20V10l8-6 8 6v10h-6v-5h-4v5z" />);
 
 /** Reset: an open octagon with a return corner. */
 export const GlyphReset = make(<path d="M4 4v5h5M5.5 9L8 5h8l4 4v6l-4 4H8l-4-4" />);
-
-const shield = "M12 3l8 3v6l-8 9-8-9V6z";
-
-/** Threat: a shield with a warning mark. */
-export const GlyphThreat = make(
-  <>
-    <path d={shield} />
-    <path d="M12 8v4" />
-    {node(11.25, 14, 1.5)}
-  </>,
-);
-
-/** Protected: a shield with a check. */
-export const GlyphShield = make(
-  <>
-    <path d={shield} />
-    <path d="M8.5 11l2.5 2.5L15.5 9" />
-  </>,
-);
-
-/** Passkey: nested arches, a squared fingerprint. */
-export const GlyphPasskey = make(<path d="M4 20V5h16v15M8 20V9h8v11M12 20v-7" />);
-
-/** Budget: a meter that is part spent. */
-export const GlyphBudget = make(
-  <>
-    <rect x="3" y="8" width="18" height="8" />
-    <rect x="5.5" y="10.5" width="8" height="3" fill="currentColor" stroke="none" />
-  </>,
-);
-
-/** Receipt: a torn slip. */
-export const GlyphReceipt = make(<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" />);
-
-/** Contract: a page of code. */
-export const GlyphContract = make(<path d="M6 3h9l4 4v14H6zM10.5 11L8 13.5l2.5 2.5M13.5 11l2.5 2.5-2.5 2.5" />);
 
 /** Done: a checked box. */
 export const GlyphDone = make(
@@ -178,33 +158,3 @@ export const GlyphCopy = make(
 export const GlyphMenu = make(<path d="M4 7h16M4 12h16M4 17h10" />);
 
 export const GlyphDown = make(<path d="M12 4v15M6 13l6 6 6-6" />);
-
-/** Native verification: a chip. */
-export const GlyphChip = make(
-  <>
-    <rect x="6" y="6" width="12" height="12" />
-    {node(10, 10, 4)}
-    <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
-  </>,
-);
-
-/** Guardians: three linked nodes, a quorum. */
-export const GlyphQuorum = make(
-  <>
-    <rect x="9" y="3" width="6" height="6" />
-    <rect x="3" y="15" width="6" height="6" />
-    <rect x="15" y="15" width="6" height="6" />
-    <path d="M12 9v3M6 15v-3h12v3" />
-  </>,
-);
-
-/** Frozen: a six-armed crystal. */
-export const GlyphFrozen = make(<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" />);
-
-/** Active: a lit node. */
-export const GlyphActive = make(
-  <>
-    <rect x="9" y="9" width="6" height="6" />
-    <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-  </>,
-);

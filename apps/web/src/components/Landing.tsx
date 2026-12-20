@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { Reveal, Words } from "../hooks/useReveal";
 import { Badge, Figure } from "./ui";
 import { HeroLattice } from "./HeroLattice";
-import { GlyphAgent, GlyphBudget, GlyphChip, GlyphContract, GlyphDone, GlyphDown, GlyphKey, GlyphLock, GlyphPasskey, GlyphReceipt, GlyphShield, GlyphThreat, GlyphVault, GlyphWallet } from "./icons";
+import { GlyphAgent, GlyphBudget, GlyphChip, GlyphContract, GlyphDown, GlyphKey, GlyphLock, GlyphPasskey, GlyphReceipt, GlyphShield, GlyphThreat, GlyphVault, GlyphWallet } from "./icons";
 
 const STATS = [
   { label: "ML-DSA-65 public key", value: "1,952 B" },
@@ -361,7 +361,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
               <Reveal key={t.title} delay={i * 90}>
                 <div className="panel panel-lift h-full p-6">
                   <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/10 text-rose-300 ring-1 ring-rose-400/25">
-                    <t.icon className="h-5 w-5" />
+                    <t.icon className="h-6 w-6" />
                   </div>
                   <div className="kicker mb-2">RISK 0{i + 1}</div>
                   <h3 className="text-[17px] font-semibold tracking-tight text-slate-100">
@@ -403,7 +403,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
                             : "bg-indigo-500/15 text-indigo-200 ring-1 ring-indigo-400/30"
                       }`}
                     >
-                      <p.icon className="h-5 w-5" />
+                      <p.icon className="h-6 w-6" />
                     </div>
                     <span className="mono text-[11px] tracking-[0.14em] text-slate-500">
                       {p.num}
@@ -416,7 +416,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
                   <ul className="mt-4 flex-1 space-y-2">
                     {p.bullets.map((b) => (
                       <li key={b} className="flex items-start gap-2 text-[12.5px] leading-snug text-slate-300">
-                        <GlyphDone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300/90" />
+                        <span className="mt-[7px] h-[5px] w-[5px] shrink-0 bg-emerald-300/90" aria-hidden="true" />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -454,7 +454,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
               <Reveal key={x.title} delay={(i % 4) * 70}>
                 <div className="panel panel-lift h-full p-5">
                   <div className="mb-3 flex items-center justify-between">
-                    <x.icon className="h-4 w-4 text-emerald-400" />
+                    <x.icon className="h-6 w-6 text-emerald-400" />
                     <span className="mono text-[10px] tracking-[0.14em] text-slate-600">
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -550,7 +550,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
                 <div className="panel panel-lift h-full p-5">
                   <div className="mb-3 flex items-center gap-3">
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.05] text-emerald-200 ring-1 ring-white/10">
-                      <c.icon className="h-4 w-4" />
+                      <c.icon className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="mono text-[13px] font-semibold text-slate-100">{c.name}</div>
@@ -584,7 +584,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
               <Reveal key={g.title} delay={i * 80}>
                 <div className="glass-soft flex h-full gap-3.5 rounded-2xl p-5">
                   <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-200 ring-1 ring-emerald-400/25">
-                    <g.icon className="h-4 w-4" />
+                    <g.icon className="h-5 w-5" />
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-slate-100">{g.title}</h3>
