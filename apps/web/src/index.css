@@ -1,0 +1,752 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap");
+@import "tailwindcss";
+
+/*
+ * Bastione design system
+ * ----------------------
+ * Structure: near-black neutral ground, hairline rules, sharp 2px corners,
+ * Geist + Geist Mono with Instrument Serif italics for emphasis (the system
+ * used by Complir, Truvian and Qorva).
+ * Accent: one colour only, "signal" chartreuse. It marks actions and verified
+ * state. Red and orange appear only for reverts and cautions.
+ * Motion: kickers that type in and draw a line, word-rise headlines, scroll
+ * reveals, corner-tick figures, stamps.
+ */
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+
+  /* sharp corners everywhere */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
+  --radius-3xl: 4px;
+
+  /* neutrals */
+  --color-slate-950: #060708;
+  --color-slate-900: #0a0b0d;
+  --color-slate-800: #0f1114;
+  --color-slate-700: #16191d;
+  --color-slate-600: #262a30;
+  --color-slate-500: #60656d;
+  --color-slate-400: #9ba1a9;
+  --color-slate-300: #c3c7cc;
+  --color-slate-200: #dcdee0;
+  --color-slate-100: #ecedee;
+  --color-slate-50: #f6f6f4;
+
+  /* the one accent: signal chartreuse */
+  --color-emerald-950: #161b04;
+  --color-emerald-900: #2a3408;
+  --color-emerald-500: #d4f24a;
+  --color-emerald-400: #d4f24a;
+  --color-emerald-300: #ddf66f;
+  --color-emerald-200: #e6f99a;
+  --color-emerald-100: #f1fcc6;
+
+  /* secondary surfaces read as neutral, not as a second hue */
+  --color-indigo-950: #0a0b0d;
+  --color-indigo-900: #16191d;
+  --color-indigo-500: #9ba1a9;
+  --color-indigo-400: #9ba1a9;
+  --color-indigo-300: #c3c7cc;
+  --color-indigo-200: #ecedee;
+
+  --color-amber-500: #ff9a4a;
+  --color-amber-400: #ff9a4a;
+  --color-amber-300: #ffb273;
+  --color-amber-200: #ffd0a8;
+
+  --color-rose-600: #d94444;
+  --color-rose-500: #ff5c5c;
+  --color-rose-400: #ff5c5c;
+  --color-rose-300: #ff8a8a;
+  --color-rose-200: #ffc2c2;
+
+  --color-sky-500: #9ba1a9;
+  --color-sky-400: #c3c7cc;
+  --color-sky-300: #dcdee0;
+}
+
+:root {
+  --night: #0a0b0d;
+  --ink: #0f1114;
+  --paper: #ecedee;
+  --blue: #d4f24a; /* accent (name kept for existing rules) */
+  --blue-hover: #e2f97c;
+  --on-acc: #161b04;
+  --highlight: #d4f24a;
+  --highlight-strong: #d4f24a;
+  --muted: #9ba1a9;
+  --secondary: #c3c7cc;
+  --rule: #ecedee14;
+  --rule-strong: #ecedee26;
+  --rule-bold: #ecedee66;
+  --surface-grad: #0f1114;
+  --surface-soft: #0f1114;
+  --glow-blue: rgba(212, 242, 74, 0.07);
+  --glow-warm: rgba(236, 237, 238, 0.03);
+  --ok: #d4f24a;
+  --warn: #ff9a4a;
+  --bad: #ff5c5c;
+  --ease: cubic-bezier(0.22, 0.76, 0.24, 1);
+  --ease-thread: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+html {
+  background: var(--night);
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--night);
+  color: var(--paper);
+  font: 400 16px/1.55 var(--font-sans);
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--on-acc);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rule-bold);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ---------------------------------------------------------------------------
+ * Surfaces (Quorate gradient panels + Qorva hairlines)
+ * ------------------------------------------------------------------------- */
+
+.glass {
+  background: var(--surface-grad);
+  border: 1px solid var(--rule);
+}
+
+.glass-soft {
+  background: var(--surface-soft);
+  border: 1px solid var(--rule);
+}
+
+.panel {
+  position: relative;
+  border-radius: 3px;
+  background: var(--surface-grad);
+  border: 1px solid var(--rule);
+  transition:
+    transform 0.3s var(--ease-thread),
+    border-color 0.3s var(--ease-thread),
+    box-shadow 0.3s var(--ease-thread);
+}
+
+.panel-lift:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: var(--rule-strong);
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 242, 74, 0.45),
+    0 18px 30px -24px rgba(0, 0, 0, 0.9);
+}
+
+/* ---------------------------------------------------------------------------
+ * Typography helpers (Qorva)
+ * ------------------------------------------------------------------------- */
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.72;
+}
+.kicker b {
+  color: var(--paper);
+  font-weight: 500;
+  opacity: 1;
+}
+
+.display-xl {
+  font-weight: 400;
+  letter-spacing: -0.038em;
+  line-height: 0.98;
+  font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+  text-wrap: balance;
+}
+.display-l {
+  font-weight: 400;
+  letter-spacing: -0.032em;
+  line-height: 1.03;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  text-wrap: balance;
+}
+.display-m {
+  font-weight: 450;
+  letter-spacing: -0.026em;
+  line-height: 1.1;
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  text-wrap: balance;
+}
+.body-l {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* emphasis inside headlines: Instrument Serif italic in the accent colour */
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--blue);
+  letter-spacing: -0.005em;
+}
+
+.hex {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* Quorate-style crest mark: a segmented ring with a spoke */
+.crest-logo {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  color: var(--blue);
+  background: repeating-conic-gradient(currentColor 0 7deg, transparent 7.5deg 13.846deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 47%, #000 49%);
+  mask: radial-gradient(closest-side, transparent 47%, #000 49%);
+}
+.crest-logo::after {
+  content: "";
+  position: absolute;
+  right: 20%;
+  bottom: -4%;
+  width: 12%;
+  height: 48%;
+  background: currentColor;
+  transform: rotate(-42deg);
+}
+
+/* ---------------------------------------------------------------------------
+ * Backgrounds: dawn sky (Quorate), engineering grid (Qorva), glows
+ * ------------------------------------------------------------------------- */
+
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(60% 45% at 50% 100%, var(--glow-blue), transparent 70%);
+}
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 60%, var(--night) 100%);
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 35%, black 20%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, black 20%, transparent 72%);
+}
+
+.glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.glow-blue {
+  background: rgba(212, 242, 74, 0.06);
+}
+.glow-warm {
+  background: rgba(236, 237, 238, 0.03);
+}
+
+/* ---------------------------------------------------------------------------
+ * Corner-tick figure frame (Truvian fig-frame / Qorva hx-fig)
+ * ------------------------------------------------------------------------- */
+
+.fig-frame {
+  position: relative;
+  border: 1px solid var(--rule);
+  background-color: #0a0b0d;
+  background-image:
+    linear-gradient(var(--blue), var(--blue)),
+    linear-gradient(var(--blue), var(--blue)),
+    linear-gradient(var(--blue), var(--blue)),
+    linear-gradient(var(--blue), var(--blue)),
+    linear-gradient(var(--blue), var(--blue)),
+    linear-gradient(var(--blue), var(--blue)),
+    linear-gradient(var(--blue), var(--blue)),
+    linear-gradient(var(--blue), var(--blue));
+  background-repeat: no-repeat;
+  background-size:
+    12px 1px,
+    1px 12px,
+    12px 1px,
+    1px 12px,
+    12px 1px,
+    1px 12px,
+    12px 1px,
+    1px 12px;
+  background-position:
+    top left,
+    top left,
+    top right,
+    top right,
+    bottom left,
+    bottom left,
+    bottom right,
+    bottom right;
+}
+.fig-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.7;
+}
+.fig-cap b {
+  color: var(--highlight);
+  font-weight: 500;
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------------
+ * Stamps (Truvian) — verdict / state seals
+ * ------------------------------------------------------------------------- */
+
+.stamp {
+  --c: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c);
+  border: 2px double var(--c);
+  padding: 5px 8px 4px 9px;
+  border-radius: 3px;
+  transform: rotate(-2.5deg);
+  white-space: nowrap;
+  background: transparent;
+}
+.stamp.ok {
+  --c: var(--ok);
+}
+.stamp.warn {
+  --c: var(--warn);
+}
+.stamp.bad {
+  --c: var(--bad);
+}
+.stamp.blue {
+  --c: var(--blue);
+}
+.stamp.flat {
+  transform: none;
+}
+.stamp.lg {
+  font-size: 13px;
+  border-width: 3px;
+  padding: 8px 12px 7px 14px;
+  letter-spacing: 0.2em;
+}
+@keyframes press {
+  0% {
+    opacity: 0;
+    transform: rotate(-9deg) scale(1.55);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-5deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-2.5deg) scale(1);
+  }
+}
+.stamp-press {
+  animation: press 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------------------------------------------------------------------------
+ * Pill buttons (Quorate)
+ * ------------------------------------------------------------------------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 2px;
+  background: var(--blue);
+  color: var(--on-acc);
+  font-weight: 550;
+  font-size: 14.5px;
+  letter-spacing: -0.006em;
+  border: 1px solid var(--blue);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.22s var(--ease),
+    opacity 0.2s;
+}
+.pill:hover:not(:disabled) {
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+  transform: translateY(-1.5px);
+}
+.pill:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.pill:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.pill-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--paper);
+  font-weight: 500;
+  font-size: 14.5px;
+  letter-spacing: -0.006em;
+  border: 1px solid var(--rule-strong);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    transform 0.22s var(--ease);
+}
+.pill-ghost:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.pill-ghost:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.pill-ghost:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pill-sm {
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  gap: 7px;
+}
+
+/* growing underline link (Qorva) */
+.u-link {
+  background:
+    linear-gradient(var(--highlight), var(--highlight)) 0 100% / 0 1px no-repeat,
+    linear-gradient(var(--rule-strong), var(--rule-strong)) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition:
+    background-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.15s;
+}
+.u-link:hover,
+.u-link:focus-visible {
+  background-size:
+    100% 1px,
+    100% 1px;
+  color: var(--paper);
+}
+
+/* ---------------------------------------------------------------------------
+ * Motion: rise / fade / scroll reveal / kicker-line / word-rise (Qorva)
+ * ------------------------------------------------------------------------- */
+
+@keyframes q-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-0.2em -0.2em -0.35em -0.2em);
+  }
+}
+@keyframes q-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes q-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes q-scan {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes q-drift {
+  from {
+    transform: scale(1.04) translate3d(-0.6%, 0, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0.6%, 0, 0);
+  }
+}
+
+.rise {
+  animation: q-rise 0.9s var(--ease-thread) both;
+  animation-delay: var(--at, 0ms);
+}
+.fade-in {
+  animation: q-fade 0.7s var(--ease-thread) both;
+  animation-delay: var(--at, 0ms);
+}
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgba(212, 242, 74, 0.18);
+  animation: q-pulse 2s ease-in-out infinite;
+}
+.scanline {
+  animation: q-scan 2.4s var(--ease) infinite;
+}
+.q-drift {
+  animation: q-drift 28s ease-in-out infinite alternate;
+  transform-origin: 50% 55%;
+}
+
+/* Scroll reveal, armed by <Reveal> */
+[data-reveal="armed"] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s var(--ease-thread),
+    transform 0.8s var(--ease-thread);
+  transition-delay: var(--at, 0ms);
+}
+
+/* kicker: types in, then its hairline draws left to right */
+.kicker-line {
+  position: relative;
+  padding-bottom: 0.9rem;
+}
+.kicker-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 1px;
+  background: var(--blue);
+  transform-origin: left;
+}
+[data-reveal="armed"] .kicker-line {
+  clip-path: inset(0 100% 0 0);
+}
+[data-reveal="armed"] .kicker-line::after {
+  transform: scaleX(0);
+}
+[data-reveal="shown"] .kicker-line {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.7s steps(22, end);
+}
+[data-reveal="shown"] .kicker-line::after {
+  transform: scaleX(1);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s;
+}
+
+/* headline words rise out of their own line masks, staggered */
+.rw {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.rw > span {
+  display: inline-block;
+}
+[data-reveal="armed"] .rw > span {
+  transform: translate3d(0, 105%, 0);
+}
+[data-reveal="shown"] .rw > span {
+  transform: none;
+  transition: transform 0.8s cubic-bezier(0.16, 0.84, 0.24, 1)
+    calc(var(--w, 0) * 45ms + 120ms);
+}
+[data-reveal="armed"] .reveal-sub {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+}
+[data-reveal="shown"] .reveal-sub {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease 0.35s,
+    transform 0.7s ease 0.35s;
+}
+
+/* stamp lands on hover for cards */
+.card-stamp .stamp {
+  transition: transform 0.3s var(--ease-thread);
+}
+.card-stamp:hover .stamp {
+  animation: press 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  [data-reveal] .kicker-line,
+  [data-reveal] .rw > span,
+  [data-reveal] .reveal-sub {
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  [data-reveal] .kicker-line::after {
+    transform: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Forms
+ * ------------------------------------------------------------------------- */
+
+input,
+select,
+textarea {
+  color-scheme: dark;
+}
+
+.field-input {
+  width: 100%;
+  border-radius: 2px;
+  border: 1px solid var(--rule-strong);
+  background: #0a0b0d;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: var(--paper);
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.field-input::placeholder {
+  color: var(--muted, #8a95b3);
+  opacity: 0.6;
+}
+.field-input:focus {
+  border-color: var(--blue);
+  background: #060708;
+  box-shadow: 0 0 0 3px rgba(212, 242, 74, 0.14);
+}
+
+/* thin scrollbars for feeds */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 999px;
+}
