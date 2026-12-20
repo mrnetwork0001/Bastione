@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import {
   ArrowDown,
-  ArrowRight,
   Bot,
   CheckCircle2,
   Cpu,
@@ -312,7 +311,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
 
             <div className="fade-in mt-9 flex flex-wrap items-center justify-center gap-3" style={{ "--at": "350ms" } as CSSProperties}>
               <button type="button" onClick={onLaunch} className="pill !min-h-[52px] !px-7 !text-[16px]">
-                <Rocket className="h-5 w-5" /> Launch App <ArrowRight className="h-4 w-4" />
+                <Rocket className="h-5 w-5" /> Launch App
               </button>
               <a href="#how-it-works" className="pill-ghost !min-h-[52px] !px-7 !text-[16px]">
                 <Zap className="h-4 w-4" /> How it works
@@ -734,7 +733,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
                 and upgrade the whole fleet atomically.
               </p>
               <button type="button" onClick={onLaunch} className="pill mt-8 !min-h-[52px] !px-8 !text-[16px]">
-                <Rocket className="h-5 w-5" /> Launch App <ArrowRight className="h-4 w-4" />
+                <Rocket className="h-5 w-5" /> Launch App
               </button>
             </div>
           </section>
