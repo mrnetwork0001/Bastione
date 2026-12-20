@@ -42,7 +42,9 @@ import {
   sendCall,
   transferXlm,
   type RevertProbe,
+  type TxSigner,
 } from "../lib/stellar";
+import { connectWallet, disconnectWallet, restoreWallet, WALLET_NAME, type WalletSigner } from "../lib/wallet";
 import {
   decodeContractError,
   FACTORY_ERRORS,
@@ -67,7 +69,12 @@ const LS = {
   selectedVault: "bastione.v2.selectedVault",
   passkeys: "bastione.v2.passkeys",
   factory: "bastione.v2.factory",
+  wallet: "bastione.v2.wallet",
 };
+
+/** Vaults are remembered per root account: a vault deployed under one root is not another root's. */
+const vaultsKey = (root: string) => `${LS.vaults}:${root}`;
+const selectedKey = (root: string) => `${LS.selectedVault}:${root}`;
 
 export interface VaultRecord {
   address: string;
@@ -261,20 +268,30 @@ export function useWorkbench() {
   // A redeployed factory makes the vaults remembered from the old one unusable.
   useState(() => {
     if (load(LS.factory) !== DEPLOYMENT.factoryId) {
-      save(LS.vaults, null);
-      save(LS.selectedVault, null);
+      try {
+        for (const key of Object.keys(localStorage)) {
+          if (key.startsWith(LS.vaults) || key.startsWith(LS.selectedVault)) localStorage.removeItem(key);
+        }
+      } catch {
+        /* storage unavailable */
+      }
       save(LS.passkeys, null);
       save(LS.factory, DEPLOYMENT.factoryId);
     }
     return null;
   });
 
-  const [operator] = useState(() => loadKeypair(LS.operatorSecret));
+  const [demoOperator] = useState(() => loadKeypair(LS.operatorSecret));
+  const [wallet, setWallet] = useState<WalletSigner | null>(null);
+  const [walletError, setWalletError] = useState<string | null>(null);
+  /** The Ed25519 root: the connected wallet if there is one, else the built-in demo key. */
+  const operator: TxSigner = wallet ?? demoOperator;
+  const rootAddress = operator.publicKey();
   const [agent] = useState(() => loadKeypair(LS.agentSecret));
   const [admin2] = useState(() => loadKeypair(LS.admin2Secret));
   const [keyring, setKeyring] = useState<MlDsaKeypair[]>(() => loadKeyring());
-  const [vaults, setVaults] = useState<VaultRecord[]>(() => loadJson(LS.vaults, []));
-  const [selectedVault, setSelectedVault] = useState(() => load(LS.selectedVault) ?? "");
+  const [vaults, setVaults] = useState<VaultRecord[]>(() => loadJson(vaultsKey(demoOperator.publicKey()), []));
+  const [selectedVault, setSelectedVault] = useState(() => load(selectedKey(demoOperator.publicKey())) ?? "");
   const [passkeys, setPasskeys] = useState(() => loadPasskeys());
   const [merchant, setMerchantState] = useState(() => {
     const existing = load(LS.merchant);
@@ -329,9 +346,32 @@ export function useWorkbench() {
     save(LS.merchant, value);
   }, []);
 
-  const selectVault = useCallback((address: string) => {
-    setSelectedVault(address);
-    save(LS.selectedVault, address);
+  const selectVault = useCallback(
+    (address: string) => {
+      setSelectedVault(address);
+      save(selectedKey(rootAddress), address);
+    },
+    [rootAddress],
+  );
+
+  // Switching the root account (connecting or disconnecting a wallet) switches to that root's vaults.
+  const firstRoot = useRef(true);
+  useEffect(() => {
+    if (firstRoot.current) {
+      firstRoot.current = false;
+      return;
+    }
+    const mine = loadJson<VaultRecord[]>(vaultsKey(rootAddress), []);
+    vaultsRef.current = mine;
+    setVaults(mine);
+    setVaultViews({});
+    setSelectedVault(load(selectedKey(rootAddress)) ?? mine[0]?.address ?? "");
+  }, [rootAddress]);
+
+  // Restore an earlier wallet connection without prompting.
+  useEffect(() => {
+    if (load(LS.wallet) !== "connected") return;
+    void restoreWallet().then((w) => w && setWallet(w));
   }, []);
 
   // -------------------------------------------------------------------------
@@ -379,7 +419,7 @@ export function useWorkbench() {
       method: string,
       args: Record<string, unknown>,
       table: ErrorTable = VAULT_ERRORS,
-      signer?: Keypair,
+      signer?: TxSigner,
     ): Promise<RevertProbe> => {
       const id = addLog(label);
       const result = await expectRevert(contractId, method, args, table, signer);
@@ -398,6 +438,27 @@ export function useWorkbench() {
   // -------------------------------------------------------------------------
   // Reads
   // -------------------------------------------------------------------------
+
+  const connect = useCallback(async () => {
+    setWalletError(null);
+    const id = addLog(`Connect ${WALLET_NAME} as the Ed25519 root`);
+    try {
+      const w = await connectWallet();
+      setWallet(w);
+      save(LS.wallet, "connected");
+      updateLog(id, { status: "success", detail: w.publicKey() });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      setWalletError(message);
+      updateLog(id, { status: "error", detail: message });
+    }
+  }, [addLog, updateLog]);
+
+  const disconnect = useCallback(async () => {
+    await disconnectWallet();
+    setWallet(null);
+    save(LS.wallet, null);
+  }, []);
 
   const refreshBalances = useCallback(async () => {
     const [op, ag, a2] = await Promise.all([
@@ -481,7 +542,7 @@ export function useWorkbench() {
   useEffect(() => {
     void refreshAll();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [vaults.length]);
+  }, [vaults.length, rootAddress]);
 
   // -------------------------------------------------------------------------
   // Signature helpers
@@ -558,7 +619,7 @@ export function useWorkbench() {
       const next = [...vaultsRef.current, { address, label, deployedAt: Date.now() }];
       vaultsRef.current = next;
       setVaults(next);
-      save(LS.vaults, JSON.stringify(next));
+      save(vaultsKey(operator.publicKey()), JSON.stringify(next));
       selectVault(address);
 
       await run(`Fund ${label} with ${DEFAULT_VAULT_FUNDING_XLM} XLM`, async () => {
@@ -922,7 +983,7 @@ export function useWorkbench() {
   const v2Hash = useMemo(() => fromHex(DEPLOYMENT.vaultWasmV2Hash), []);
 
   const fleetSend = useCallback(
-    async (label: string, signer: Keypair | null, method: string, args: Record<string, unknown>) => {
+    async (label: string, signer: TxSigner | null, method: string, args: Record<string, unknown>) => {
       if (!signer) return;
       await run(
         label,
@@ -999,6 +1060,11 @@ export function useWorkbench() {
     configured: IS_CONFIGURED,
     sacId,
     operator,
+    walletConnected: Boolean(wallet),
+    walletName: WALLET_NAME,
+    walletError,
+    connect,
+    disconnect,
     agent,
     admin,
     admin2,

@@ -10,6 +10,7 @@ import {
   Lock,
   Radar,
   RotateCcw,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 import { NETWORK } from "../config";
@@ -364,6 +365,21 @@ export function Sidebar({
               <Layers className="sb-glyph" />
             </button>
           </div>
+
+          <button
+            type="button"
+            className={`sb-wallet ${wb.walletConnected ? "is-on" : ""}`}
+            data-tip={wb.walletConnected ? `${wb.walletName}: ${shortAddress(wb.operator.publicKey(), 4, 4)} · disconnect` : `Connect ${wb.walletName}`}
+            onClick={wb.walletConnected ? wb.disconnect : wb.connect}
+          >
+            <Wallet className="h-3.5 w-3.5 shrink-0" />
+            <span className="sb-label flex-1 text-left">
+              {wb.walletConnected ? shortAddress(wb.operator.publicKey(), 5, 5) : `Connect ${wb.walletName}`}
+            </span>
+            <span className="sb-label sb-wallet-note">{wb.walletConnected ? "disconnect" : "optional"}</span>
+          </button>
+
+          {wb.walletError && !wb.walletConnected && <p className="sb-wallet-err sb-full">{wb.walletError}</p>}
 
           <div className="sb-row">
             <button type="button" className="sb-foot-btn" data-tip="Landing page" onClick={onHome}>

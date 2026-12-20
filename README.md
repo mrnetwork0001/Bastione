@@ -36,18 +36,18 @@ Each vault also implements `CustomAccountInterface::__check_auth`, so it works a
 | `pnpm demo:x402` on Stellar Testnet | HTTP 402 round trip passes: pay through the vault, seller verifies the receipt on-chain, a reused proof is refused |
 | Workbench build | `pnpm build:web` type-checks and builds |
 | Workbench libraries | the frontend's own signing, digest, contract-call and scanner modules were driven against Testnet |
-| Workbench UI | landing page and app render in headless Chrome with no console errors |
+| Workbench UI | driven in Chrome on Testnet through the full flow: collapse and expand the sidebar, deploy, agent session, paid call, 2-of-2 root, guardians, Quantum Lock, freeze and recovery, attestation, fleet upgrade, scanner |
 
-Not verified: nobody has clicked through the workbench buttons in a real browser session yet, and the passkey flow has only been exercised with a locally built WebAuthn assertion (in the unit tests and the Testnet script), not with a physical authenticator. The contract path the passkey uses is the same in both cases.
+Not verified: the passkey flow has only been exercised with a locally built WebAuthn assertion (in the unit tests and the Testnet script), not with a physical authenticator; the contract path is the same in both cases. The optional Varial wallet connection was tested only for the case where the extension is missing, because the automated browser has no extension. The governed (canary) upgrade was verified by the Testnet script, not through the UI buttons.
 
 ### Testnet deployment
 
 | Contract | ID / hash |
 | :--- | :--- |
-| `bastione-mldsa-verifier` | `CCDC4IXVVVFUOPZBUXX2ENXMBHVP77KRYVBVZI3YXHWRU6KHWMVOBDQD` |
-| `bastione-policy` | `CD5HP44RHXJ6SBOSGMZJWKKC4AHKAECFXWLCWC7UCETZ6D2QK5NEOZHB` |
-| `bastione-factory` | `CD5O3BWA7BADP3AN25Q2A4XDEHVCVO6EX22R5UCJLTMH3J7VOMMGDBRR` |
-| `bastione-registry` | `CDA4ACH3WZ4VDYZ3CQYPOYCEH7IM4MKKU2B5ZCQS3BXYVBU5F7LHCA6S` |
+| `bastione-mldsa-verifier` | `CAKWYP4APCCAROMF24YYCMLLQYDOLFUCWVIDC6XQPU4EXSUFPBBWJ35Q` |
+| `bastione-policy` | `CAWMULSL5J5UCSLUA23SUTAYDKUKRC77IZJ4BCUZ2E6XXVB7FVEHQK35` |
+| `bastione-factory` | `CCL6XIB2VZN7X3P2IFWDUEKEWSHO63D5TWKKZOAEKIVTDKXQGY46YRVH` |
+| `bastione-registry` | `CCGR4IBQ2G4AKQGWMXX54XB6K2JL2GTEGPSB5BCVXKZFMFEC2F66E7O3` |
 | `bastione-vault` v1 WASM | `2d068d9e0e4f8e656fd978b97352b0e149defed1b1f5e81eb1448bf3cb5d416f` |
 | `bastione-vault` v2 WASM | `e9c4e75a11e30afceaa6ecd4a310a5d8b2e3bab320683a13db7a5822c9b3b557` |
 
@@ -107,6 +107,8 @@ pnpm demo:x402          # HTTP 402 paid-API round trip settled through a vault
 - **Exposure scanner:** paste addresses and get an exposed / hybrid / quantum-locked breakdown.
 
 A vault inspector and a transaction feed with explorer links stay beside the steps. Buttons labelled "Try…" simulate a call that should fail and show the contract error the network returns.
+
+**Wallet:** the Ed25519 root is a built-in demo key by default. "Connect Varial" in the sidebar switches the root to the Varial browser wallet (formerly Freighter), which then signs deployments, Hybrid-mode root actions and Quantum Lock. ML-DSA-65 keys and the agent key stay in the browser: no Stellar wallet signs ML-DSA, and an agent signs unattended. Vaults are remembered per root account.
 
 Demo keys are generated in the browser and kept in `localStorage`. The deploy script writes a throwaway Testnet admin key to the gitignored `apps/web/.env.local`. Do not use real keys.
 

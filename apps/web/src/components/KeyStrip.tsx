@@ -43,14 +43,15 @@ export function KeyStrip({ wb }: { wb: Workbench }) {
   return (
     <Card className="px-5 py-4">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <Party role="Ed25519 root" address={wb.operator.publicKey()} balance={wb.balances.operator} note="classical root, until Quantum Lock" onFund={() => wb.fund("operator")} disabled={busy} />
+        <Party role={wb.walletConnected ? `Ed25519 root · ${wb.walletName}` : "Ed25519 root · demo key"} address={wb.operator.publicKey()} balance={wb.balances.operator} note="classical root, until Quantum Lock" onFund={() => wb.fund("operator")} disabled={busy} />
         <Party role="Delegated agent" address={wb.agent.publicKey()} balance={wb.balances.agent} note="spends only inside its policy" onFund={() => wb.fund("agent")} disabled={busy} />
         <Party role="Fleet admin 1" address={wb.admin?.publicKey() ?? null} note="from the deploy script" />
         <Party role="Fleet admin 2" address={wb.admin2.publicKey()} balance={wb.balances.admin2} note="second approver, governed upgrades" onFund={() => wb.fund("admin2")} disabled={busy} />
       </div>
       <p className="mt-4 border-t border-white/[0.08] pt-3 text-[11px] text-slate-500">
-        Testnet demo keys, generated in this browser and kept in localStorage, plus {wb.keyring.length} ML-DSA-65 key(s).
-        Never put real keys here.
+        {wb.walletConnected
+          ? `The root is signed by ${wb.walletName}. The agent, second admin and ${wb.keyring.length} ML-DSA-65 key(s) are demo keys kept in this browser.`
+          : `Testnet demo keys, generated in this browser and kept in localStorage, plus ${wb.keyring.length} ML-DSA-65 key(s). Never put real keys here.`}
       </p>
     </Card>
   );

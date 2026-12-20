@@ -2,6 +2,10 @@ import { Asset, Keypair, rpc } from "@stellar/stellar-sdk";
 import { Client, KeypairSigner } from "@stellar/stellar-sdk/contract";
 import { NETWORK } from "../config";
 import { decodeContractError, VAULT_ERRORS, type DecodedError, type ErrorTable } from "./util";
+import type { WalletSigner } from "./wallet";
+
+/** Who signs a transaction: a local key, or the connected browser wallet. */
+export type TxSigner = Keypair | WalletSigner;
 
 export const server = new rpc.Server(NETWORK.rpcUrl, {
   allowHttp: NETWORK.rpcUrl.startsWith("http://"),
@@ -13,7 +17,7 @@ const clientCache = new Map<string, Promise<Client>>();
  * Spec-driven Soroban contract client (methods come from the on-chain spec).
  * With `signer`, that key is the transaction source and envelope signer.
  */
-export function getClient(contractId: string, signer?: Keypair): Promise<Client> {
+export function getClient(contractId: string, signer?: TxSigner): Promise<Client> {
   const publicKey = signer?.publicKey();
   const key = `${contractId}:${publicKey ?? "readonly"}`;
   const cached = clientCache.get(key);
@@ -24,7 +28,11 @@ export function getClient(contractId: string, signer?: Keypair): Promise<Client>
     networkPassphrase: NETWORK.passphrase,
     rpcUrl: NETWORK.rpcUrl,
     publicKey,
-    signTransaction: signer ? new KeypairSigner(signer, NETWORK.passphrase) : undefined,
+    signTransaction: !signer
+      ? undefined
+      : signer instanceof Keypair
+        ? new KeypairSigner(signer, NETWORK.passphrase)
+        : signer.signTransaction,
   });
   clientCache.set(key, promise);
   promise.catch(() => clientCache.delete(key));
@@ -40,7 +48,7 @@ export function invalidateClient(contractId: string) {
 
 type Args = Record<string, unknown> | undefined;
 
-async function build(contractId: string, method: string, args: Args, signer?: Keypair) {
+async function build(contractId: string, method: string, args: Args, signer?: TxSigner) {
   const client = (await getClient(contractId, signer)) as unknown as Record<
     string,
     (a?: Args) => Promise<any>
@@ -72,7 +80,7 @@ export async function expectRevert(
   method: string,
   args?: Args,
   table: ErrorTable = VAULT_ERRORS,
-  signer?: Keypair,
+  signer?: TxSigner,
 ): Promise<RevertProbe> {
   try {
     await build(contractId, method, args, signer);
@@ -90,7 +98,7 @@ export interface SendResult<T = unknown> {
 /** Signs and submits a contract call; returns the tx hash and decoded result. */
 export async function sendCall<T = unknown>(
   contractId: string,
-  signer: Keypair,
+  signer: TxSigner,
   method: string,
   args?: Args,
 ): Promise<SendResult<T>> {
@@ -141,6 +149,6 @@ export async function getXlmBalance(address: string): Promise<bigint> {
   }
 }
 
-export async function transferXlm(signer: Keypair, to: string, stroops: bigint): Promise<SendResult> {
+export async function transferXlm(signer: TxSigner, to: string, stroops: bigint): Promise<SendResult> {
   return sendCall(nativeSacId(), signer, "transfer", { from: signer.publicKey(), to, amount: stroops });
 }
