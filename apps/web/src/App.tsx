@@ -1,5 +1,4 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Menu } from "lucide-react";
 import { DEPLOYMENT, NETWORK } from "./config";
 import { StepRegistry, StepUpgrade } from "./components/FleetSteps";
 import { StepFreeze, StepGuardians, StepPasskey, StepQuantumLock, StepThreshold } from "./components/KeySteps";
@@ -13,6 +12,7 @@ import { VaultInspector } from "./components/VaultInspector";
 import { Button, Card, Copyable, KeyValue } from "./components/ui";
 import { useWorkbench, type Workbench } from "./hooks/useWorkbench";
 import { shortAddress } from "./lib/util";
+import { GlyphMenu } from "./components/icons";
 
 /** The address bar holds `#app` or `#app/<view>`; anything else is the landing page. */
 function parseHash(): { launched: boolean; view: ViewId } {
@@ -165,7 +165,7 @@ function WorkbenchApp({ view, onSelect, onHome }: { view: ViewId; onSelect: (id:
       <div className="app-col">
         <header className="app-topbar">
           <button type="button" onClick={() => setDrawer(true)} className="flex items-center gap-2 text-slate-200" aria-label="Open menu">
-            <Menu className="h-5 w-5" />
+            <GlyphMenu className="h-5 w-5" />
             <span className="text-[15px] font-semibold tracking-tight">Bastione</span>
           </button>
           <span className="mono truncate text-[11px] text-slate-400">{item.label}</span>

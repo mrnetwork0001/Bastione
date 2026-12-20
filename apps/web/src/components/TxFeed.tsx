@@ -1,7 +1,7 @@
-import { CheckCircle2, ExternalLink, Loader2, XCircle, AlertTriangle } from "lucide-react";
 import { NETWORK } from "../config";
 import type { TxEntry } from "../hooks/useWorkbench";
 import { Card } from "./ui";
+import { GlyphDone, GlyphExternal, GlyphFailed, GlyphPending, GlyphWarn } from "./icons";
 
 export function TxFeed({ entries }: { entries: TxEntry[] }) {
   return (
@@ -25,13 +25,13 @@ export function TxFeed({ entries }: { entries: TxEntry[] }) {
               <div className="flex items-start gap-2">
                 <span className="mt-0.5 shrink-0">
                   {e.status === "pending" ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin text-sky-300" />
+                    <GlyphPending className="h-3.5 w-3.5 animate-spin text-sky-300" />
                   ) : e.status === "success" ? (
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                    <GlyphDone className="h-3.5 w-3.5 text-emerald-400" />
                   ) : e.status === "reverted" ? (
-                    <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
+                    <GlyphWarn className="h-3.5 w-3.5 text-amber-400" />
                   ) : (
-                    <XCircle className="h-3.5 w-3.5 text-rose-400" />
+                    <GlyphFailed className="h-3.5 w-3.5 text-rose-400" />
                   )}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -51,7 +51,7 @@ export function TxFeed({ entries }: { entries: TxEntry[] }) {
                       className="mono mt-1 inline-flex items-center gap-1 text-[11px] text-emerald-300/90 hover:text-emerald-200"
                     >
                       {e.hash.slice(0, 12)}…{e.hash.slice(-8)}{" "}
-                      <ExternalLink className="h-3 w-3" />
+                      <GlyphExternal className="h-3 w-3" />
                     </a>
                   )}
                 </div>

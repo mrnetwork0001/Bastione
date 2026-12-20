@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { ArrowUpCircle, BadgeCheck, CheckCircle2, FlaskConical, Timer, Users, XCircle } from "lucide-react";
 import { DEMO_TIMELOCK_SECS, DEPLOYMENT } from "../config";
 import type { RevertProbe, Workbench } from "../hooks/useWorkbench";
 import { fromHex, shortAddress, shortHash, toHex } from "../lib/util";
 import { Badge, Button, KeyValue, StepCard } from "./ui";
 import { NeedVault, ProbeResult } from "./TreasurySteps";
+import { GlyphDone } from "./icons";
 
 // ---------------------------------------------------------------------------
 // 11 Registry
@@ -35,7 +35,7 @@ export function StepRegistry({ wb }: { wb: Workbench }) {
             {stale && <Badge tone="amber">snapshot is out of date</Badge>}
           </div>
           <Button disabled={Boolean(wb.busy)} onClick={() => wb.attest(vault)}>
-            <BadgeCheck className="h-4 w-4" /> {att ? "Refresh attestation" : "Publish attestation"}
+            {att ? "Refresh attestation" : "Publish attestation"}
           </Button>
           {att && (
             <div className="mt-4 glass-soft px-3 py-1">
@@ -114,10 +114,10 @@ export function StepUpgrade({ wb }: { wb: Workbench }) {
         <>
           <div className="flex flex-wrap gap-2">
             <Button disabled={busy || allV2} onClick={wb.upgradeFleet}>
-              <ArrowUpCircle className="h-4 w-4" /> Upgrade the whole fleet now
+              Upgrade the whole fleet now
             </Button>
             <Button variant="outline" disabled={busy} onClick={wb.configureGovernance}>
-              <Users className="h-4 w-4" /> Switch to governed upgrades
+              Switch to governed upgrades
             </Button>
           </div>
           <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
@@ -161,12 +161,12 @@ export function StepUpgrade({ wb }: { wb: Workbench }) {
                 disabled={busy || !approved || !wb.selectedVault || Boolean(proposal?.canaries.includes(wb.selectedVault))}
                 onClick={() => wb.canaryUpgrade(wb.selectedVault)}
               >
-                <FlaskConical className="h-3.5 w-3.5" /> Canary
+                Canary
               </Button>
             </GovRow>
             <GovRow n={4} done={allV2} label={proposal && wait > 0 ? `Timelock: ${wait}s left` : "Execute for the whole fleet"}>
               <Button size="sm" disabled={busy || !approved || wait > 0} onClick={wb.executeUpgrade}>
-                {wait > 0 ? <Timer className="h-3.5 w-3.5" /> : <ArrowUpCircle className="h-3.5 w-3.5" />} Execute
+                Execute
               </Button>
             </GovRow>
           </ol>
@@ -196,7 +196,7 @@ export function StepUpgrade({ wb }: { wb: Workbench }) {
             )}
             {proposal && (
               <Button variant="outline" size="sm" disabled={busy} onClick={wb.cancelUpgrade}>
-                <XCircle className="h-3.5 w-3.5" /> Cancel proposal
+                Cancel proposal
               </Button>
             )}
           </div>
@@ -211,7 +211,7 @@ export function StepUpgrade({ wb }: { wb: Workbench }) {
             return (
               <div key={v.address} className="flex items-center justify-between border border-white/10 px-3 py-2 text-xs">
                 <span className="flex items-center gap-2 text-slate-200">
-                  <CheckCircle2 className={`h-3.5 w-3.5 ${st?.version === 2 ? "text-emerald-400" : "text-slate-600"}`} />
+                  <GlyphDone className={`h-3.5 w-3.5 ${st?.version === 2 ? "text-emerald-400" : "text-slate-600"}`} />
                   {v.label}
                   <span className="mono text-slate-500">{shortAddress(v.address, 8, 6)}</span>
                 </span>

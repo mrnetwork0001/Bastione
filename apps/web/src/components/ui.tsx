@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { Check, Copy } from "lucide-react";
+import { GlyphCheck, GlyphCopy } from "./icons";
 
 /* ---------------------------------------------------------------------------
  * Badge — hairline pill (Quorate) / stamp variant (Truvian)
@@ -134,9 +134,9 @@ export function Copyable({
     >
       <span className="truncate">{display ?? value}</span>
       {copied ? (
-        <Check className="h-3 w-3 shrink-0 text-emerald-300" />
+        <GlyphCheck className="h-3 w-3 shrink-0 text-emerald-300" />
       ) : (
-        <Copy className="h-3 w-3 shrink-0 opacity-40 group-hover:opacity-90" />
+        <GlyphCopy className="h-3 w-3 shrink-0 opacity-40 group-hover:opacity-90" />
       )}
     </button>
   );
@@ -194,7 +194,7 @@ export function StepCard({
               : "inset 0 0 0 1px rgba(255,255,255,0.12)",
           }}
         >
-          {done ? <Check className="h-4 w-4" /> : String(step).padStart(2, "0")}
+          {done ? <GlyphCheck className="h-4 w-4" /> : String(step).padStart(2, "0")}
         </div>
         <div className="min-w-0 flex-1">
           <div className="kicker mb-1">

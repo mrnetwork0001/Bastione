@@ -1,22 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import {
-  ArrowUpCircle,
-  Bot,
-  Check,
-  Home,
-  KeyRound,
-  Layers,
-  LayoutDashboard,
-  Lock,
-  Radar,
-  RotateCcw,
-  Wallet,
-  type LucideIcon,
-} from "lucide-react";
 import { NETWORK } from "../config";
 import type { Workbench } from "../hooks/useWorkbench";
 import { server } from "../lib/stellar";
 import { formatXlm, shortAddress } from "../lib/util";
+import { WalletModal } from "./WalletModal";
+import { GlyphAgent, GlyphCheck, GlyphHome, GlyphKey, GlyphLock, GlyphOverview, GlyphReset, GlyphScan, GlyphUpgrade, GlyphVault, GlyphWallet, type Glyph } from "./icons";
 
 export type ViewId = "overview" | "setup" | "agents" | "signers" | "lock" | "fleet" | "scanner";
 
@@ -38,7 +26,7 @@ export type StepKey =
 export interface NavItem {
   id: ViewId;
   label: string;
-  icon: LucideIcon;
+  icon: Glyph;
   /** One line under the page title. */
   blurb: string;
   /** Steps shown on this page, in order. Empty for pages that are not steps. */
@@ -48,7 +36,7 @@ export interface NavItem {
 export const OVERVIEW: NavItem = {
   id: "overview",
   label: "Overview",
-  icon: LayoutDashboard,
+  icon: GlyphOverview,
   blurb: "Demo accounts, progress and deployed contracts.",
   steps: [],
 };
@@ -57,7 +45,7 @@ export const PAGES: NavItem[] = [
   {
     id: "setup",
     label: "Vaults",
-    icon: Layers,
+    icon: GlyphVault,
     blurb: "Check an account's exposure, make a post-quantum key, and deploy vaults.",
     steps: [
       { key: "readiness", n: 1, label: "Readiness check" },
@@ -68,7 +56,7 @@ export const PAGES: NavItem[] = [
   {
     id: "agents",
     label: "Agents",
-    icon: Bot,
+    icon: GlyphAgent,
     blurb: "Give an agent a budgeted session, then watch the policy pass and refuse spends.",
     steps: [
       { key: "policy", n: 4, label: "Agent session" },
@@ -78,7 +66,7 @@ export const PAGES: NavItem[] = [
   {
     id: "signers",
     label: "Signers",
-    icon: KeyRound,
+    icon: GlyphKey,
     blurb: "Who can sign for the vault: a passkey, several ML-DSA root keys, and guardians.",
     steps: [
       { key: "passkey", n: 6, label: "Passkey" },
@@ -89,7 +77,7 @@ export const PAGES: NavItem[] = [
   {
     id: "lock",
     label: "Lock and recovery",
-    icon: Lock,
+    icon: GlyphLock,
     blurb: "Retire the classical keys for good, and recover from a lost or stolen root.",
     steps: [
       { key: "lock", n: 9, label: "Quantum Lock" },
@@ -99,7 +87,7 @@ export const PAGES: NavItem[] = [
   {
     id: "fleet",
     label: "Fleet",
-    icon: ArrowUpCircle,
+    icon: GlyphUpgrade,
     blurb: "Publish what the vault enforces, and upgrade every vault from one place.",
     steps: [
       { key: "registry", n: 11, label: "Readiness registry" },
@@ -111,7 +99,7 @@ export const PAGES: NavItem[] = [
 export const SCANNER: NavItem = {
   id: "scanner",
   label: "Exposure scanner",
-  icon: Radar,
+  icon: GlyphScan,
   blurb: "Classify any list of Stellar addresses.",
   steps: [],
 };
@@ -249,7 +237,7 @@ function SideLink({ item, active, doneCount, onSelect }: { item: NavItem; active
       <span className="sb-label flex-1 text-left">{item.label}</span>
       {total > 0 && (
         <span className={`sb-step sb-label ${complete ? "is-done" : ""}`}>
-          {complete ? <Check className="h-3 w-3" /> : `${doneCount}/${total}`}
+          {complete ? <GlyphCheck className="h-3 w-3" /> : `${doneCount}/${total}`}
         </span>
       )}
       {complete && <span className="sb-dot" aria-hidden />}
@@ -274,6 +262,7 @@ export function Sidebar({
   onClose: () => void;
 }) {
   const [collapsed, toggle] = useSidebarCollapsed();
+  const [walletOpen, setWalletOpen] = useState(false);
   const done = stepDone(wb);
   const st = wb.currentView?.status;
   const pulse = usePulse();
@@ -362,31 +351,31 @@ export function Sidebar({
           </div>
           <div className="sb-mini">
             <button type="button" className="sb-icon-btn" data-tip={st ? `${wb.currentView?.record.label}: ${st.frozen ? "frozen" : st.quantum_locked ? "locked" : "hybrid"}` : "No vault"} onClick={() => pick("setup")} aria-label="Vaults">
-              <Layers className="sb-glyph" />
+              <GlyphVault className="sb-glyph" />
             </button>
           </div>
 
           <button
             type="button"
             className={`sb-wallet ${wb.walletConnected ? "is-on" : ""}`}
-            data-tip={wb.walletConnected ? `${wb.walletName}: ${shortAddress(wb.operator.publicKey(), 4, 4)} · disconnect` : `Connect ${wb.walletName}`}
-            onClick={wb.walletConnected ? wb.disconnect : wb.connect}
+            data-tip={wb.walletConnected ? `${wb.walletName}: ${shortAddress(wb.operator.publicKey(), 4, 4)}` : "Connect a wallet"}
+            onClick={() => setWalletOpen(true)}
           >
-            <Wallet className="h-3.5 w-3.5 shrink-0" />
+            <GlyphWallet className="h-3.5 w-3.5 shrink-0" />
             <span className="sb-label flex-1 text-left">
-              {wb.walletConnected ? shortAddress(wb.operator.publicKey(), 5, 5) : `Connect ${wb.walletName}`}
+              {wb.walletConnected ? shortAddress(wb.operator.publicKey(), 5, 5) : "Connect wallet"}
             </span>
-            <span className="sb-label sb-wallet-note">{wb.walletConnected ? "disconnect" : "optional"}</span>
+            <span className="sb-label sb-wallet-note">{wb.walletConnected ? wb.walletName : "optional"}</span>
           </button>
 
-          {wb.walletError && !wb.walletConnected && <p className="sb-wallet-err sb-full">{wb.walletError}</p>}
+          {walletOpen && <WalletModal wb={wb} onClose={() => setWalletOpen(false)} />}
 
           <div className="sb-row">
             <button type="button" className="sb-foot-btn" data-tip="Landing page" onClick={onHome}>
-              <Home className="h-3.5 w-3.5" /> <span className="sb-label">Home</span>
+              <GlyphHome className="h-3.5 w-3.5" /> <span className="sb-label">Home</span>
             </button>
             <button type="button" className="sb-foot-btn" data-tip="Reset demo keys" onClick={wb.resetDemo}>
-              <RotateCcw className="h-3.5 w-3.5" /> <span className="sb-label">Reset</span>
+              <GlyphReset className="h-3.5 w-3.5" /> <span className="sb-label">Reset</span>
             </button>
           </div>
         </div>

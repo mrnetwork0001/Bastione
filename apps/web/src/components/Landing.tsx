@@ -1,25 +1,8 @@
 import type { CSSProperties } from "react";
-import {
-  ArrowDown,
-  Bot,
-  CheckCircle2,
-  Cpu,
-  FileCode2,
-  Fingerprint,
-  Gauge,
-  KeyRound,
-  Layers,
-  Lock,
-  Rocket,
-  ScrollText,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
-  Wallet,
-  Zap,
-} from "lucide-react";
 import { Reveal, Words } from "../hooks/useReveal";
 import { Badge, Figure } from "./ui";
+import { HeroLattice } from "./HeroLattice";
+import { GlyphAgent, GlyphBudget, GlyphChip, GlyphContract, GlyphDone, GlyphDown, GlyphKey, GlyphLock, GlyphPasskey, GlyphReceipt, GlyphShield, GlyphThreat, GlyphVault, GlyphWallet } from "./icons";
 
 const STATS = [
   { label: "ML-DSA-65 public key", value: "1,952 B" },
@@ -30,17 +13,17 @@ const STATS = [
 
 const THREATS = [
   {
-    icon: ShieldAlert,
+    icon: GlyphThreat,
     title: "Quantum exposure",
     body: "Every Stellar G-address today is controlled by a classical Ed25519 key. A cryptographically relevant quantum computer running Shor's algorithm could derive that private key — and every RWA or stablecoin balance behind it becomes forgeable.",
   },
   {
-    icon: Bot,
+    icon: GlyphAgent,
     title: "Operational key risk",
     body: "Treasuries want AI agents and operators to settle invoices and x402/MPP bills, but handing them the root key turns every automation into a single point of compromise.",
   },
   {
-    icon: Layers,
+    icon: GlyphVault,
     title: "Fleet maintenance",
     body: "An organization with many treasury accounts cannot coordinate separate contract upgrades. Patching one by one is slow, error-prone, and leaves windows of inconsistent code.",
   },
@@ -48,7 +31,7 @@ const THREATS = [
 
 const PILLARS = [
   {
-    icon: ShieldCheck,
+    icon: GlyphShield,
     title: "Post-Quantum Root Control",
     body: "Bastione vaults are hybrid smart accounts controlled by both an Ed25519 root account and a FIPS 204 ML-DSA-65 verifying key. Root actions work with either signature. A one-click Quantum Lock permanently revokes the classical Ed25519 path, after which every root and admin action requires a native on-chain ML-DSA-65 verification through Protocol 30's ml_dsa_65_verify host function.",
     bullets: [
@@ -62,7 +45,7 @@ const PILLARS = [
     num: "01",
   },
   {
-    icon: Bot,
+    icon: GlyphAgent,
     title: "Delegated Agent Operations",
     body: "Scoped operator and AI-agent signers are bound to an on-chain Spending Policy contract keyed by (vault, agent). Agents sign with their own Stellar key and never touch the ML-DSA root. Every spend is checked against the policy before a single stroop moves — and the root can revoke an agent instantly.",
     bullets: [
@@ -77,7 +60,7 @@ const PILLARS = [
     num: "02",
   },
   {
-    icon: Layers,
+    icon: GlyphVault,
     title: "Atomic Fleet Upgrades",
     body: "Every org vault is deployed by a Protocol 28 shared-executable factory using ContractExecutable::ExternalRef. All vaults resolve their code through one executable reference entry owned by the factory. A single admin transaction updates that entry, and every vault in the fleet immediately runs the new code — no per-vault migration, no mixed versions.",
     bullets: [
@@ -94,21 +77,21 @@ const PILLARS = [
 
 const CONTRACTS = [
   {
-    icon: Fingerprint,
+    icon: GlyphPasskey,
     name: "bastione-mldsa-verifier",
     role: "FIPS 204 external verifier",
     body: "Wraps Protocol 30 host functions for ML-DSA-44/65/87. Exposes the OpenZeppelin Verifier ABI: verify(payload, key_data, sig_data) -> bool, plus verify_with_level(...). Invalid signatures trap, which the vault catches through try_invoke_contract and maps to a typed error.",
     entrypoints: "verify · verify_with_level · verify_65 · params · algorithm",
   },
   {
-    icon: Gauge,
+    icon: GlyphBudget,
     name: "bastione-policy",
     role: "On-chain spending policy",
     body: "Stores PolicyState per (vault, agent): daily_limit, per_tx_limit, window_start, spent_in_window, allowlist, active. Every mutation is authorized by the vault. enforce_spend reverts with specific errors: ExceedsPerTxLimit, ExceedsDailyLimit, RecipientNotAllowed, AgentRevoked.",
     entrypoints: "set_policy · enforce_spend · revoke_agent · get_policy · remaining · is_allowed",
   },
   {
-    icon: Wallet,
+    icon: GlyphWallet,
     name: "bastione-vault",
     role: "Hybrid post-quantum smart account",
     body: "Holds the treasury assets and implements CustomAccountInterface (__check_auth) so it is a full Stellar smart account: Ed25519 or ML-DSA-65 signatures authorize any dApp call. Also exposes root/admin/agent treasury entrypoints and canonical signed-action digests with nonce replay protection.",
@@ -116,7 +99,7 @@ const CONTRACTS = [
       "quantum_lock · add_agent · revoke_agent · execute_root_transfer · execute_agent_transfer · get_status · *_digest · __check_auth",
   },
   {
-    icon: Layers,
+    icon: GlyphVault,
     name: "bastione-factory",
     role: "Protocol 28 fleet factory",
     body: "Owns the shared executable reference entry (tag \"bastione-vault\") pointing at the active vault WASM hash. deploy_vault deploys ExternalRef vaults with deterministic salt addresses; upgrade_fleet atomically updates the shared entry for every vault.",
@@ -124,7 +107,7 @@ const CONTRACTS = [
       "deploy_vault · upgrade_fleet · list_vaults · current_wasm_hash · predict_vault_address · get_config",
   },
   {
-    icon: ScrollText,
+    icon: GlyphReceipt,
     name: "bastione-registry",
     role: "Quantum readiness registry",
     body: "A public record any Stellar app can query. attest(vault) accepts only vaults the factory deployed and stores what the vault itself reports: control mode, root threshold, guardians, key hash and WASM hash. is_quantum_safe(address) reads the vault live, so it cannot go stale.",
@@ -134,42 +117,42 @@ const CONTRACTS = [
 
 const EXTRAS = [
   {
-    icon: KeyRound,
+    icon: GlyphKey,
     title: "M-of-N post-quantum root",
     body: "Up to five ML-DSA-65 root keys with a signing threshold. A 2-of-3 vault needs two distinct keys on every root action, with no classical fallback after Quantum Lock.",
   },
   {
-    icon: ShieldCheck,
+    icon: GlyphShield,
     title: "Readiness registry",
     body: "An on-chain answer to “is this treasury quantum-safe?”. It is read from the vault's own code, so any app can check it before it interacts.",
   },
   {
-    icon: Bot,
+    icon: GlyphAgent,
     title: "Time-boxed agent sessions",
     body: "An agent key carries an expiry and per-category budgets, for example “API calls only, 10 XLM a day, for one hour”. When the time is up it stops working without a revoke.",
   },
   {
-    icon: FileCode2,
+    icon: GlyphContract,
     title: "Paid calls with on-chain receipts",
     body: "The agent answers an HTTP 402 payment request through the vault. The payment and its receipt hash land in one transaction, and the seller verifies it from the chain.",
   },
   {
-    icon: Layers,
+    icon: GlyphVault,
     title: "Staged fleet upgrades",
     body: "Governed mode needs several admins and a timelock. The new code goes to one canary vault first, then to the fleet once the timelock has passed.",
   },
   {
-    icon: Fingerprint,
+    icon: GlyphPasskey,
     title: "Passkey approvals",
     body: "People can approve transfers with a device passkey (WebAuthn, secp256r1) while the vault is in Hybrid mode. Quantum Lock retires it with the other classical keys.",
   },
   {
-    icon: Gauge,
+    icon: GlyphBudget,
     title: "Network exposure scanner",
     body: "Paste any list of Stellar addresses and see which are Ed25519-exposed, which have migrated to a hybrid vault, and which are quantum-locked.",
   },
   {
-    icon: Lock,
+    icon: GlyphLock,
     title: "Guardian freeze and recovery",
     body: "A separate set of ML-DSA guardian keys can freeze a vault at once and, while it is frozen, replace a lost or stolen root. It works after Quantum Lock.",
   },
@@ -192,22 +175,22 @@ const DEMO_STEPS = [
 
 const GUARANTEES = [
   {
-    icon: Lock,
+    icon: GlyphLock,
     title: "Nonce replay protection",
     body: "Every accepted ML-DSA-65 root signature consumes the vault nonce. The signed digest binds vault address, action, every argument, and the current nonce — a replayed signature fails with InvalidMldsaSignature.",
   },
   {
-    icon: KeyRound,
+    icon: GlyphKey,
     title: "One key, one vault",
     body: "The ML-DSA public key hash is stored in the vault at construction and shown in get_status(). The vault rejects signatures from any other key.",
   },
   {
-    icon: FileCode2,
+    icon: GlyphContract,
     title: "Typed on-chain errors",
     body: "Policy violations revert with explicit contract error codes (ExceedsPerTxLimit, ExceedsDailyLimit, RecipientNotAllowed, AgentRevoked, QuantumLocked, InvalidMldsaSignature) instead of silent failures.",
   },
   {
-    icon: ScrollText,
+    icon: GlyphReceipt,
     title: "Event trail",
     body: "QuantumLocked, AgentAdded, AgentRevoked, RootTransfer, AgentTransfer, PolicySet, SpendEnforced, VaultDeployed and FleetUpgraded events give auditors a complete on-chain history.",
   },
@@ -283,6 +266,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
         <section className="campaign relative flex min-h-[92svh] items-center justify-center pb-16 pt-28 text-center">
           <div className="sky" aria-hidden="true" />
           <div className="pointer-events-none absolute inset-0 grid-paper" aria-hidden="true" />
+          <HeroLattice />
           <div className="glow glow-blue left-[8%] top-[18%] h-64 w-64" aria-hidden="true" />
           <div className="glow glow-warm right-[6%] top-[30%] h-56 w-56" aria-hidden="true" />
 
@@ -294,11 +278,15 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
               Protocol 30
             </div>
 
-            <h1 className="display-xl text-slate-50">
-              <Words text="The post-quantum smart treasury for" />
+            <h1 className="display-xl hero-title text-slate-50">
+              <span className="hero-line">
+                <Words text="The post-quantum smart treasury" />
+              </span>
+              <br />
+              <Words text="for" offset={4} />
               <br />
               <span className="accent">
-                <Words text="institutional Stellar assets" offset={6} />
+                <Words text="institutional Stellar assets" offset={5} />
               </span>
             </h1>
 
@@ -311,21 +299,23 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
 
             <div className="fade-in mt-9 flex flex-wrap items-center justify-center gap-3" style={{ "--at": "350ms" } as CSSProperties}>
               <button type="button" onClick={onLaunch} className="pill !min-h-[52px] !px-7 !text-[16px]">
-                <Rocket className="h-5 w-5" /> Launch App
+                Launch App
               </button>
               <a href="#how-it-works" className="pill-ghost !min-h-[52px] !px-7 !text-[16px]">
-                <Zap className="h-4 w-4" /> How it works
+                How it works
               </a>
             </div>
 
             <p className="fade-in mt-5 font-mono text-[11px] tracking-[0.04em] text-slate-400" style={{ "--at": "500ms" } as CSSProperties}>
               No wallet extension required — demo keys are generated in your browser.
             </p>
+            <p className="hero-hint fade-in mt-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-slate-500" style={{ "--at": "650ms" } as CSSProperties}>
+              Move the cursor to bend the lattice · click to send a pulse
+            </p>
           </div>
 
           <div className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-slate-500 sm:flex">
-            <span className="kicker">Scroll</span>
-            <ArrowDown className="h-4 w-4 animate-bounce" />
+            <GlyphDown className="h-4 w-4 animate-bounce" />
           </div>
         </section>
 
@@ -426,7 +416,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
                   <ul className="mt-4 flex-1 space-y-2">
                     {p.bullets.map((b) => (
                       <li key={b} className="flex items-start gap-2 text-[12.5px] leading-snug text-slate-300">
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300/90" />
+                        <GlyphDone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300/90" />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -627,7 +617,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
                     </p>
                   </div>
                   <span className="stamp blue flat">
-                    <Cpu className="h-3 w-3" /> Soroban native verification
+                    <GlyphChip className="h-3 w-3" /> Soroban native verification
                   </span>
                 </div>
                 <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
@@ -644,10 +634,10 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
                   ))}
                 </div>
                 <div className="mono mt-9 flex flex-wrap items-center gap-2.5 border-t border-white/[0.08] pt-6 text-[11px] text-slate-500">
-                  <Lock className="h-3.5 w-3.5 text-emerald-300/80" />
+                  <GlyphLock className="h-3.5 w-3.5 text-emerald-300/80" />
                   <span>ml_dsa_65_verify</span>
                   <span>·</span>
-                  <Fingerprint className="h-3.5 w-3.5 text-indigo-300/80" />
+                  <GlyphPasskey className="h-3.5 w-3.5 text-indigo-300/80" />
                   <span>Env::executable_refs()</span>
                   <span>·</span>
                   <span>CustomAccountInterface::__check_auth</span>
@@ -723,7 +713,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
             <div className="pointer-events-none absolute inset-0 grid-paper rounded-3xl" aria-hidden="true" />
             <div className="relative z-10">
               <span className="stamp blue lg stamp-press mb-6 inline-flex">
-                <ShieldCheck className="h-4 w-4" /> Quantum Ready
+                <GlyphShield className="h-4 w-4" /> Quantum Ready
               </span>
               <h2 className="display-l text-slate-50">
                 <Words text="Try the live workbench" />
@@ -733,7 +723,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
                 and upgrade the whole fleet atomically.
               </p>
               <button type="button" onClick={onLaunch} className="pill mt-8 !min-h-[52px] !px-8 !text-[16px]">
-                <Rocket className="h-5 w-5" /> Launch App
+                Launch App
               </button>
             </div>
           </section>

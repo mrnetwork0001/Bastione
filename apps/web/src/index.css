@@ -1253,3 +1253,211 @@ textarea {
   line-height: 1.45;
   color: var(--warn);
 }
+
+/* ---------- Wallet picker ---------- */
+.wm-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(5, 6, 7, 0.72);
+  backdrop-filter: blur(6px);
+  animation: wm-fade 160ms ease-out;
+}
+.wm-panel {
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 2px;
+  background: #0f1114;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  outline: none;
+  animation: wm-rise 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.wm-title {
+  margin: 6px 0 0;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+}
+.wm-close,
+.wm-link {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+}
+.wm-close:hover,
+.wm-link:hover {
+  color: var(--blue);
+}
+.wm-lead {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.wm-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a9099;
+}
+.wm-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wm-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.wm-mark {
+  display: grid;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #6b717a;
+}
+.wm-row.is-here .wm-mark {
+  border-color: rgba(212, 242, 74, 0.45);
+  color: var(--blue);
+}
+.wm-meta {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+.wm-name {
+  font-size: 14px;
+  color: var(--paper);
+}
+.wm-note {
+  overflow: hidden;
+  font-size: 11.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #7d838c;
+}
+.wm-state {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b717a;
+}
+.wm-state.is-here {
+  color: var(--blue);
+}
+.wm-row .pill,
+.wm-row .pill-ghost {
+  flex: none;
+  min-width: 92px;
+  justify-content: center;
+}
+.wm-error {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(240, 170, 80, 0.4);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--warn);
+}
+.wm-foot {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  color: #6b717a;
+}
+@media (max-width: 480px) {
+  .wm-state {
+    display: none;
+  }
+}
+@keyframes wm-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---------- Hero: interactive lattice ---------- */
+.hero-lattice,
+.hero-spot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-lattice {
+  mask-image: radial-gradient(ellipse at 50% 40%, black 35%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 35%, transparent 82%);
+}
+.hero-spot {
+  opacity: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 40%), rgba(212, 242, 74, 0.09), transparent 70%);
+  transition: opacity 400ms ease;
+}
+[data-pointer="on"] > .hero-spot {
+  opacity: 1;
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .hero-hint {
+    display: none;
+  }
+}
+
+.wm-wait {
+  flex: none;
+  width: 92px;
+}
+
+/* Hero headline: the first line stays on one line from tablet width up. */
+@media (min-width: 640px) {
+  .hero-title {
+    position: relative;
+    left: 50%;
+    width: max-content;
+    max-width: none;
+    transform: translateX(-50%);
+    font-size: clamp(2.2rem, 5.6vw, 4.9rem);
+    text-wrap: nowrap;
+  }
+  .hero-line {
+    white-space: nowrap;
+  }
+}

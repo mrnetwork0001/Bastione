@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Radar } from "lucide-react";
 import type { Workbench } from "../hooks/useWorkbench";
 import { factoryVaults, scanAddresses, type Exposure, type ScanResult } from "../lib/scanner";
 import { shortAddress } from "../lib/util";
@@ -56,7 +55,7 @@ export function Scanner({ wb }: { wb: Workbench }) {
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button onClick={run} disabled={scanning || !text.trim()}>
-            <Radar className="h-4 w-4" /> {scanning ? `Scanning… ${results.length}` : "Scan"}
+            {scanning ? `Scanning… ${results.length}` : "Scan"}
           </Button>
           <Button
             variant="outline"

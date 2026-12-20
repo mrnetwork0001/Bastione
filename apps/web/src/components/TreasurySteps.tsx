@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Ban, Bot, Layers, Play, Plus, Receipt, RefreshCw, Search, ShieldAlert, UserPlus } from "lucide-react";
 import { DEFAULT_VAULT_FUNDING_XLM, NETWORK } from "../config";
 import type { RevertProbe, Workbench } from "../hooks/useWorkbench";
 import { ML_DSA_65_SIGNATURE_LEN } from "../lib/mldsa";
 import type { AccountInfo } from "../lib/stellar";
 import { formatXlm, shortAddress } from "../lib/util";
 import { Badge, Button, Copyable, Field, KeyValue, StepCard, inputClass } from "./ui";
+import { GlyphAgent, GlyphThreat, GlyphVault } from "./icons";
 
 /** Outcome line for a simulated call that was expected to revert. */
 export function ProbeResult({ probe }: { probe: RevertProbe | null }) {
@@ -62,13 +62,13 @@ export function StepReadiness({ wb }: { wb: Workbench }) {
             }
           }}
         >
-          <Search className="h-4 w-4" /> {checking ? "Checking…" : "Check exposure"}
+          {checking ? "Checking…" : "Check exposure"}
         </Button>
       </div>
 
       {result && (
         <div className="mt-4 flex items-start gap-3 border border-rose-500/30 px-4 py-3">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+          <GlyphThreat className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
           <div>
             <span className="stamp bad flat">Quantum exposed</span>
             <p className="mt-2 text-xs leading-relaxed text-slate-400">
@@ -117,7 +117,7 @@ export function StepMldsa({ wb }: { wb: Workbench }) {
           Demo keys live in localStorage. A real deployment keeps them in an HSM or hardware signer.
         </p>
         <Button variant="secondary" size="sm" onClick={wb.regenerateMldsa}>
-          <RefreshCw className="h-3.5 w-3.5" /> New key
+          New key
         </Button>
       </div>
     </StepCard>
@@ -149,7 +149,7 @@ export function StepDeploy({ wb }: { wb: Workbench }) {
       )}
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => wb.deployVault(nextLabel)} disabled={Boolean(wb.busy) || unfunded}>
-          <Plus className="h-4 w-4" /> Deploy {nextLabel}
+          Deploy {nextLabel}
         </Button>
         <span className="text-[11px] text-slate-500">
           Deploys the vault, then funds it with {DEFAULT_VAULT_FUNDING_XLM} XLM.
@@ -172,7 +172,7 @@ export function StepDeploy({ wb }: { wb: Workbench }) {
                 }`}
               >
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <Layers className={`h-4 w-4 shrink-0 ${active ? "text-emerald-400" : "text-slate-500"}`} />
+                  <GlyphVault className={`h-4 w-4 shrink-0 ${active ? "text-emerald-400" : "text-slate-500"}`} />
                   <div className="min-w-0">
                     <div className="text-sm font-medium text-slate-100">{v.label}</div>
                     <div className="mono truncate text-[11px] text-slate-500">{shortAddress(v.address, 10, 8)}</div>
@@ -267,11 +267,11 @@ export function StepPolicy({ wb }: { wb: Workbench }) {
                 })
               }
             >
-              <UserPlus className="h-4 w-4" /> {policy ? "Replace the agent policy" : "Add agent and set policy"}
+              {policy ? "Replace the agent policy" : "Add agent and set policy"}
             </Button>
             {policy?.active && (
               <Button variant="outline" onClick={() => wb.revokeAgent(vault)} disabled={Boolean(wb.busy)}>
-                <Ban className="h-4 w-4" /> Revoke agent
+                Revoke agent
               </Button>
             )}
           </div>
@@ -345,7 +345,7 @@ export function StepAgent({ wb }: { wb: Workbench }) {
     >
       <div className="mb-3 flex flex-wrap gap-2">
         <Badge>
-          <Bot className="h-3 w-3" /> {shortAddress(wb.agent.publicKey(), 6, 4)}
+          <GlyphAgent className="h-3 w-3" /> {shortAddress(wb.agent.publicKey(), 6, 4)}
         </Badge>
         <Badge>left today {formatXlm(policy.daily_limit - policy.spent_in_window)} XLM</Badge>
       </div>
@@ -367,7 +367,7 @@ export function StepAgent({ wb }: { wb: Workbench }) {
           </Field>
         </div>
         <Button disabled={!ready} onClick={() => wb.agentTransfer(vault, wb.merchant, Number(amount))}>
-          <Play className="h-4 w-4" /> Send
+          Send
         </Button>
         <Button
           variant="outline"
@@ -392,7 +392,7 @@ export function StepAgent({ wb }: { wb: Workbench }) {
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
         <Button disabled={!ready} onClick={() => wb.agentPayment(vault, resource, Number(payAmount), category)}>
-          <Receipt className="h-4 w-4" /> Pay and record receipt
+          Pay and record receipt
         </Button>
         <Button
           variant="outline"

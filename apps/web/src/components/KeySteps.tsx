@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Fingerprint, KeyRound, LifeBuoy, Lock, ShieldCheck, Snowflake, Sun, Users, Zap } from "lucide-react";
 import type { RevertProbe, Workbench } from "../hooks/useWorkbench";
 import { passkeysSupported } from "../lib/passkey";
 import { Badge, Button, Field, KeyValue, StepCard, inputClass } from "./ui";
 import { NeedVault, ProbeResult } from "./TreasurySteps";
+import { GlyphActive, GlyphFrozen, GlyphLock, GlyphPasskey, GlyphQuorum } from "./icons";
 
 // ---------------------------------------------------------------------------
 // 06 Passkey
@@ -35,13 +35,13 @@ export function StepPasskey({ wb }: { wb: Workbench }) {
         <>
           <div className="mb-3 flex flex-wrap gap-2">
             <Badge tone={st.has_passkey ? "mint" : "slate"}>
-              <Fingerprint className="h-3 w-3" /> {st.has_passkey ? "passkey registered" : "no passkey"}
+              <GlyphPasskey className="h-3 w-3" /> {st.has_passkey ? "passkey registered" : "no passkey"}
             </Badge>
             {st.has_passkey && !wb.passkey && <Badge tone="amber">registered from another browser</Badge>}
           </div>
           <div className="flex flex-wrap items-end gap-2">
             <Button variant={st.has_passkey ? "outline" : "primary"} disabled={Boolean(wb.busy)} onClick={() => wb.registerPasskey(vault)}>
-              <KeyRound className="h-4 w-4" /> {st.has_passkey ? "Replace passkey" : "Create and register passkey"}
+              {st.has_passkey ? "Replace passkey" : "Create and register passkey"}
             </Button>
             {wb.passkey && st.has_passkey && (
               <>
@@ -51,7 +51,7 @@ export function StepPasskey({ wb }: { wb: Workbench }) {
                   </Field>
                 </div>
                 <Button disabled={Boolean(wb.busy) || st.frozen} onClick={() => wb.passkeyTransfer(vault, wb.merchant, Number(amount))}>
-                  <Fingerprint className="h-4 w-4" /> Approve transfer with passkey
+                  Approve transfer with passkey
                 </Button>
               </>
             )}
@@ -102,7 +102,7 @@ export function StepThreshold({ wb }: { wb: Workbench }) {
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" disabled={Boolean(wb.busy) || st.root_key_count >= 5} onClick={() => wb.addRootKey(vault)}>
-              <KeyRound className="h-4 w-4" /> Add a root key
+              Add a root key
             </Button>
             {[1, 2, 3]
               .filter((n) => n <= st.root_key_count && n !== st.root_threshold)
@@ -144,13 +144,13 @@ export function StepGuardians({ wb }: { wb: Workbench }) {
         <>
           <div className="mb-3 flex flex-wrap gap-2">
             <Badge tone={st.guardian_count ? "mint" : "slate"}>
-              <Users className="h-3 w-3" />{" "}
+              <GlyphQuorum className="h-3 w-3" />{" "}
               {st.guardian_count ? `${st.guardian_threshold}-of-${st.guardian_count} guardians` : "no guardians"}
             </Badge>
             {st.guardian_count > 0 && <Badge>{wb.heldGuardianKeys} held in this browser</Badge>}
           </div>
           <Button disabled={Boolean(wb.busy)} variant={st.guardian_count ? "outline" : "primary"} onClick={() => wb.appointGuardians(vault, 3, 2)}>
-            <Users className="h-4 w-4" /> {st.guardian_count ? "Replace with 3 new guardians" : "Appoint 3 guardians (2 to act)"}
+            {st.guardian_count ? "Replace with 3 new guardians" : "Appoint 3 guardians (2 to act)"}
           </Button>
           <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
             Any one guardian can freeze. Two are needed to unfreeze or to recover. In this demo the guardian keys are
@@ -185,7 +185,7 @@ export function StepQuantumLock({ wb }: { wb: Workbench }) {
         <>
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <span className={`stamp flat ${st.quantum_locked ? "ok" : "warn"}`}>
-              <Lock className="h-3 w-3" /> {st.quantum_locked ? "Quantum locked" : "Hybrid mode"}
+              <GlyphLock className="h-3 w-3" /> {st.quantum_locked ? "Quantum locked" : "Hybrid mode"}
             </span>
             <Badge>nonce {String(st.nonce)}</Badge>
             <Badge>
@@ -197,7 +197,7 @@ export function StepQuantumLock({ wb }: { wb: Workbench }) {
           {!st.quantum_locked && (
             <div className="mb-4">
               <Button disabled={Boolean(wb.busy)} onClick={() => wb.quantumLock(vault)}>
-                <Zap className="h-4 w-4" /> Quantum Lock this vault
+                Quantum Lock this vault
               </Button>
               <p className="mt-2 text-[11px] text-slate-500">This cannot be undone. Ed25519 and the passkey stop working.</p>
             </div>
@@ -213,7 +213,7 @@ export function StepQuantumLock({ wb }: { wb: Workbench }) {
               disabled={Boolean(wb.busy) || st.frozen || wb.heldRootKeys < st.root_threshold}
               onClick={() => wb.rootTransferMlDsa(vault, wb.merchant, Number(amount))}
             >
-              <ShieldCheck className="h-4 w-4" /> Sign with ML-DSA-65 and send
+              Sign with ML-DSA-65 and send
             </Button>
             <Button
               variant="outline"
@@ -269,7 +269,7 @@ export function StepFreeze({ wb }: { wb: Workbench }) {
         <>
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <span className={`stamp flat ${st.frozen ? "bad" : "ok"}`}>
-              {st.frozen ? <Snowflake className="h-3 w-3" /> : <Sun className="h-3 w-3" />} {st.frozen ? "Frozen" : "Active"}
+              {st.frozen ? <GlyphFrozen className="h-3 w-3" /> : <GlyphActive className="h-3 w-3" />} {st.frozen ? "Frozen" : "Active"}
             </span>
             <Badge>
               guardians {st.guardian_threshold}-of-{st.guardian_count}
@@ -278,7 +278,7 @@ export function StepFreeze({ wb }: { wb: Workbench }) {
           <div className="flex flex-wrap gap-2">
             {!st.frozen ? (
               <Button disabled={Boolean(wb.busy) || wb.heldGuardianKeys < 1} onClick={() => wb.freeze(vault)}>
-                <Snowflake className="h-4 w-4" /> Freeze (1 guardian)
+                Freeze (1 guardian)
               </Button>
             ) : (
               <>
@@ -290,10 +290,10 @@ export function StepFreeze({ wb }: { wb: Workbench }) {
                   Try an agent spend
                 </Button>
                 <Button disabled={Boolean(wb.busy) || wb.heldGuardianKeys < st.guardian_threshold} onClick={() => wb.guardianRecover(vault)}>
-                  <LifeBuoy className="h-4 w-4" /> Recover: install new root
+                  Recover: install new root
                 </Button>
                 <Button disabled={Boolean(wb.busy) || wb.heldGuardianKeys < st.guardian_threshold} onClick={() => wb.unfreeze(vault)}>
-                  <Sun className="h-4 w-4" /> Unfreeze ({st.guardian_threshold} guardians)
+                  Unfreeze ({st.guardian_threshold} guardians)
                 </Button>
               </>
             )}
