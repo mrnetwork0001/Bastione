@@ -38,7 +38,7 @@ Each vault also implements `CustomAccountInterface::__check_auth`, so it works a
 | Workbench libraries | the frontend's own signing, digest, contract-call and scanner modules were driven against Testnet |
 | Workbench UI | driven in Chrome on Testnet through the full flow: collapse and expand the sidebar, deploy, agent session, paid call, 2-of-2 root, guardians, Quantum Lock, freeze and recovery, attestation, fleet upgrade, scanner |
 
-Not verified: the passkey flow has only been exercised with a locally built WebAuthn assertion (in the unit tests and the Testnet script), not with a physical authenticator; the contract path is the same in both cases. The optional Varial wallet connection was tested only for the case where the extension is missing, because the automated browser has no extension. The governed (canary) upgrade was verified by the Testnet script, not through the UI buttons.
+Not verified: the passkey flow has only been exercised with a locally built WebAuthn assertion (in the unit tests and the Testnet script), not with a physical authenticator; the contract path is the same in both cases. The wallet picker was tested only for the case where no extension is installed, because the automated browser has none; connecting Varial, xBull, Rabet and Hana is untested. The governed (canary) upgrade was verified by the Testnet script, not through the UI buttons.
 
 ### Testnet deployment
 
@@ -82,7 +82,21 @@ This factory has one admin and no timelock, with its vaults on v1, so both upgra
 
 ## How to run
 
-Prerequisites: Rust 1.85+ with the `wasm32v1-none` target, Stellar CLI 30.1.0, Node.js 22.12+ and pnpm.
+### Quick start: the demo, no Rust needed
+
+Prerequisites: Node.js 22.12+ and pnpm.
+
+```bash
+pnpm install && pnpm dev
+```
+
+Open http://localhost:5173 and press **Launch App**. The app talks to the Testnet deployment listed above, creates its demo keys in your browser and funds them from Friendbot, so there is nothing else to set up. Steps 1 to 11 of the workbench and the exposure scanner work this way.
+
+Step 12 (upgrading the fleet) needs the factory's admin key, which is not in this repository. To run it, deploy your own copy with the full setup below.
+
+### Full setup: build, test and deploy your own copy
+
+Prerequisites: Rust 1.85+ with the `wasm32v1-none` target (`rustup target add wasm32v1-none`), Stellar CLI 30.1.0, Node.js 22.12+ and pnpm.
 
 ```bash
 cargo test              # 41 contract unit tests
@@ -94,9 +108,23 @@ pnpm demo:e2e           # headless run of every feature on Testnet
 pnpm demo:x402          # HTTP 402 paid-API round trip settled through a vault
 ```
 
+`pnpm deploy:testnet` creates a throwaway Testnet admin identity (`bastione-admin`) in your Stellar CLI and funds it from Friendbot. `pnpm demo:e2e` and `pnpm demo:x402` read `deployments.testnet.json`, so run the deploy first.
+
 `pnpm demo:e2e` finishes by putting the factory under two-admin governance, which a single admin cannot undo. Run `pnpm deploy:testnet` again for a fresh factory before a live demo.
 
 `pnpm demo:agent` (`VAULT_ADDRESS=C… AGENT_SECRET=S… MERCHANT=G… AMOUNT=25`) sends one agent transfer from the command line.
+
+### Environment variables
+
+None are required. `apps/web/.env.local` (gitignored, written by `pnpm deploy:testnet`) overrides the built-in Testnet deployment:
+
+| Variable | Meaning |
+| :--- | :--- |
+| `VITE_VERIFIER_ID`, `VITE_POLICY_ID`, `VITE_FACTORY_ID`, `VITE_REGISTRY_ID` | contract IDs |
+| `VITE_VAULT_WASM_V1_HASH`, `VITE_VAULT_WASM_V2_HASH` | vault code hashes used by the upgrade step |
+| `VITE_ADMIN_ADDRESS` | the factory admin's public address |
+| `VITE_DEMO_ADMIN_SECRET` | the throwaway Testnet admin key for step 12. Never put a real key here: it is bundled into the page. |
+| `VITE_RPC_URL`, `VITE_HORIZON_URL`, `VITE_FRIENDBOT_URL`, `VITE_NETWORK_PASSPHRASE`, `VITE_NETWORK_NAME`, `VITE_EXPLORER_URL` | network endpoints; default to Stellar Testnet |
 
 ### Workbench
 
@@ -108,7 +136,7 @@ pnpm demo:x402          # HTTP 402 paid-API round trip settled through a vault
 
 A vault inspector and a transaction feed with explorer links stay beside the steps. Buttons labelled "Try…" simulate a call that should fail and show the contract error the network returns.
 
-**Wallet:** the Ed25519 root is a built-in demo key by default. "Connect Varial" in the sidebar switches the root to the Varial browser wallet (formerly Freighter), which then signs deployments, Hybrid-mode root actions and Quantum Lock. ML-DSA-65 keys and the agent key stay in the browser: no Stellar wallet signs ML-DSA, and an agent signs unattended. Vaults are remembered per root account.
+**Wallet:** the Ed25519 root is a built-in demo key by default. "Connect wallet" in the sidebar opens a picker that lists Varial (formerly Freighter), xBull, Rabet and Hana, shows which are installed in this browser, and offers Connect or an install link. A connected wallet becomes the root and signs deployments, Hybrid-mode root actions and Quantum Lock. ML-DSA-65 keys and the agent key stay in the browser: no Stellar wallet signs ML-DSA, and an agent signs unattended. Vaults are remembered per root account.
 
 Demo keys are generated in the browser and kept in `localStorage`. The deploy script writes a throwaway Testnet admin key to the gitignored `apps/web/.env.local`. Do not use real keys.
 
@@ -197,6 +225,8 @@ The registry reports what the vault's code enforces. It makes no claim about who
 - **Passkeys are classical.** They are offered for convenience in Hybrid mode and are removed by Quantum Lock.
 - **Unit tests for the factory use a stand-in vault WASM** whose `set_channel` does nothing, so they cover the governance rules. The real executable switch of a canary vault is checked on Testnet by `pnpm demo:e2e`.
 - **The scanner** judges only what it can read: accounts are Ed25519, Bastione vaults are read through the registry, and every other contract is reported as unknown.
+- **Wallet connections are untested with real extensions.** The built-in demo key is the tested path.
+- **Testnet is reset from time to time.** After a reset the contract IDs above stop existing; run `pnpm deploy:testnet` for a new deployment.
 - **Demo guardians and extra root keys live in one browser.** In practice each key belongs to a different person or institution.
 
 ## Repository layout
