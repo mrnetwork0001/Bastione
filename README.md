@@ -100,11 +100,10 @@ pnpm demo:x402          # HTTP 402 paid-API round trip settled through a vault
 
 ### Workbench
 
-`apps/web` is a Vite, React 19, TypeScript and Tailwind v4 app: a landing page with a **Launch App** button, and a workbench with four tabs.
+`apps/web` is a Vite, React 19, TypeScript and Tailwind v4 app: a landing page with a **Launch App** button, and a workbench built around a sidebar.
 
-- **Treasury (steps 1 to 5):** readiness check, ML-DSA-65 keygen, deploy vaults, agent session policy, agent spend and paid calls.
-- **Keys and recovery (6 to 10):** passkey, M-of-N root, guardians, Quantum Lock, freeze and recovery.
-- **Registry and fleet (11 to 12):** attestation, and the fleet upgrade in one transaction or governed with a canary.
+- **Sidebar:** five topic pages, each stacking its related steps: Vaults (1 to 3), Agents (4 to 5), Signers (6 to 8), Lock and recovery (9 to 10) and Fleet (11 to 12), plus an Overview and the Exposure scanner. Each entry shows how many of its steps are done. It collapses to an icon rail with hover labels (the choice is remembered), and becomes a drawer below 1024 px. Its foot shows the live Testnet ledger number and the selected vault.
+- **Overview:** the demo accounts, progress across the twelve steps, and the deployed contract IDs.
 - **Exposure scanner:** paste addresses and get an exposed / hybrid / quantum-locked breakdown.
 
 A vault inspector and a transaction feed with explorer links stay beside the steps. Buttons labelled "Try…" simulate a call that should fail and show the contract error the network returns.

@@ -750,3 +750,453 @@ textarea {
   background: var(--rule-strong);
   border-radius: 999px;
 }
+
+/* ---------------------------------------------------------------------------
+ * App shell: sidebar that collapses to an icon rail (pattern from Solum).
+ * From 1024 px the sidebar is fixed; below that it is a drawer under a top bar.
+ * State lives on <html data-sb="expanded|collapsed">.
+ * ------------------------------------------------------------------------- */
+
+.app-shell {
+  --sb: 0px;
+  display: flex;
+  min-height: 100dvh;
+}
+.app-col {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: var(--sb);
+  transition: margin-left 0.28s var(--ease-thread);
+}
+.app-page {
+  /* Half the side margin of a 1180 px column, never under 20 px. */
+  padding: 28px max(20px, calc((100vw - var(--sb) - 1180px) / 4)) 56px;
+}
+
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: 264px;
+  height: 100dvh;
+  padding: 16px 12px 12px;
+  background: #0c0d10;
+  border-right: 1px solid var(--rule);
+  transform: translateX(-100%);
+  transition:
+    transform 0.28s var(--ease-thread),
+    width 0.28s var(--ease-thread),
+    padding 0.28s var(--ease-thread);
+}
+.app-sidebar.is-open {
+  transform: none;
+}
+.sb-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.6);
+}
+.sb-collapse {
+  display: none;
+}
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 52px;
+  padding: 0 16px;
+  background: rgba(10, 11, 13, 0.9);
+  border-bottom: 1px solid var(--rule);
+  backdrop-filter: blur(8px);
+}
+
+.sb-head {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding-inline: 8px;
+}
+.sb-brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  color: var(--paper);
+  cursor: pointer;
+}
+.sb-wordmark {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.026em;
+}
+.sb-label {
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity 0.16s ease;
+}
+
+.sb-nav {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 16px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.sb-nav::-webkit-scrollbar {
+  display: none;
+}
+.sb-nav ul {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sb-group {
+  margin-top: 16px;
+}
+.sb-title {
+  margin: 0 0 4px;
+  padding-inline: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #60656d;
+}
+.sb-glide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: 2px;
+  background: #15181c;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  pointer-events: none;
+  transition:
+    transform 0.32s var(--ease-thread),
+    height 0.2s var(--ease-thread),
+    opacity 0.2s;
+}
+.sb-link {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 11px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 2px;
+  font-size: 13.5px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.sb-link:hover {
+  color: var(--paper);
+}
+.sb-link.is-active {
+  color: var(--paper);
+  font-weight: 500;
+}
+.sb-link.is-active::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--blue);
+}
+.sb-glyph {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  stroke-width: 1.6;
+}
+.sb-link.is-active .sb-glyph {
+  color: var(--blue);
+}
+.sb-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #60656d;
+}
+.sb-step.is-done {
+  color: var(--blue);
+}
+/* Completion dot, shown only in the collapsed rail where the step badge is hidden. */
+.sb-dot {
+  display: none;
+  position: absolute;
+  right: 9px;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.sb-foot {
+  flex-shrink: 0;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.sb-net {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  padding-inline: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sb-vault {
+  padding: 11px 12px;
+  border: 1px solid var(--rule);
+  background: #0a0b0d;
+}
+.sb-vault-select {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  color: var(--paper);
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 0;
+  outline: none;
+  cursor: pointer;
+}
+.sb-vault-select option {
+  background: #0f1114;
+}
+.sb-vault-empty {
+  width: 100%;
+  text-align: left;
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.sb-vault-empty:hover {
+  color: var(--blue);
+}
+.sb-mini {
+  display: none;
+  justify-content: center;
+}
+.sb-icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  cursor: pointer;
+}
+.sb-icon-btn:hover {
+  color: var(--blue);
+  border-color: var(--rule-strong);
+}
+.sb-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.sb-foot-btn {
+  position: relative;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
+  border: 1px solid var(--rule);
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.sb-foot-btn:hover {
+  color: var(--paper);
+  border-color: var(--rule-strong);
+}
+
+@media (min-width: 1024px) {
+  .app-shell {
+    --sb: 264px;
+  }
+  html[data-sb="collapsed"] .app-shell {
+    --sb: 68px;
+  }
+  .app-topbar,
+  .sb-scrim {
+    display: none;
+  }
+  .app-sidebar {
+    width: var(--sb);
+    transform: none;
+  }
+  html[data-sb="collapsed"] .app-sidebar {
+    padding-inline: 10px;
+  }
+
+  /* Collapse toggle: a small round button sitting on the sidebar's right edge. */
+  .sb-collapse {
+    position: absolute;
+    top: 24px;
+    right: -12px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #0f1114;
+    border: 1px solid var(--rule-strong);
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      transform 0.28s var(--ease-thread),
+      color 0.15s,
+      border-color 0.15s;
+  }
+  .sb-collapse:hover {
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+  html[data-sb="collapsed"] .sb-collapse {
+    transform: rotate(180deg);
+  }
+
+  html[data-sb="collapsed"] .sb-label {
+    opacity: 0;
+    width: 0;
+    pointer-events: none;
+  }
+  html[data-sb="collapsed"] .sb-head {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  html[data-sb="collapsed"] .sb-brand {
+    gap: 0;
+  }
+  html[data-sb="collapsed"] .sb-link {
+    justify-content: center;
+    gap: 0;
+    padding-inline: 0;
+  }
+  html[data-sb="collapsed"] .sb-link.is-active::before {
+    left: -10px;
+  }
+  html[data-sb="collapsed"] .sb-dot {
+    display: block;
+  }
+  html[data-sb="collapsed"] .sb-title {
+    height: 1px;
+    margin: 10px 8px;
+    padding: 0;
+    background: var(--rule);
+  }
+  html[data-sb="collapsed"] .sb-group {
+    margin-top: 0;
+  }
+  html[data-sb="collapsed"] .sb-full {
+    display: none;
+  }
+  html[data-sb="collapsed"] .sb-mini {
+    display: flex;
+  }
+  html[data-sb="collapsed"] .sb-net {
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+  html[data-sb="collapsed"] .sb-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  html[data-sb="collapsed"] .sb-foot-btn {
+    flex: none;
+    width: 40px;
+    height: 34px;
+    gap: 0;
+  }
+
+  /* In the rail, labels come back as hover tips. */
+  html[data-sb="collapsed"] [data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    z-index: 60;
+    transform: translateY(-50%);
+    padding: 6px 9px;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--paper);
+    background: #16191d;
+    border: 1px solid var(--rule-strong);
+    pointer-events: none;
+  }
+  /* The menu scrolls, which would clip the tips: let it overflow in the rail. */
+  html[data-sb="collapsed"] .sb-nav {
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-sidebar,
+  .app-col,
+  .sb-collapse,
+  .sb-label,
+  .sb-glide {
+    transition: none !important;
+  }
+}
+
+.live-dot.is-down {
+  background: var(--bad);
+  box-shadow: 0 0 0 3px rgba(255, 92, 92, 0.18);
+  animation: none;
+}
+.sb-net {
+  position: relative;
+}
+
+/* Fewer, larger sidebar entries: one per topic. */
+.sb-nav li + li {
+  margin-top: 2px;
+}
+.sb-nav li.sb-sep {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.sb-step {
+  min-width: 26px;
+}

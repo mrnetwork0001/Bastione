@@ -1,27 +1,51 @@
-import { useEffect, useState } from "react";
-import { Header } from "./components/Header";
-import { Landing } from "./components/Landing";
-import { KeyStrip } from "./components/KeyStrip";
+import { useEffect, useState, type ReactNode } from "react";
+import { Menu } from "lucide-react";
+import { DEPLOYMENT, NETWORK } from "./config";
 import { StepRegistry, StepUpgrade } from "./components/FleetSteps";
 import { StepFreeze, StepGuardians, StepPasskey, StepQuantumLock, StepThreshold } from "./components/KeySteps";
+import { KeyStrip } from "./components/KeyStrip";
+import { Landing } from "./components/Landing";
 import { Scanner } from "./components/Scanner";
+import { ALL_ITEMS, PAGES, Sidebar, stepDone, TOTAL_STEPS, type StepKey, type ViewId } from "./components/Sidebar";
 import { StepAgent, StepDeploy, StepMldsa, StepPolicy, StepReadiness } from "./components/TreasurySteps";
 import { TxFeed } from "./components/TxFeed";
 import { VaultInspector } from "./components/VaultInspector";
-import { Card } from "./components/ui";
-import { useWorkbench } from "./hooks/useWorkbench";
+import { Button, Card, Copyable, KeyValue } from "./components/ui";
+import { useWorkbench, type Workbench } from "./hooks/useWorkbench";
+import { shortAddress } from "./lib/util";
 
-const TABS = [
-  { id: "treasury", label: "Treasury", steps: "01–05" },
-  { id: "keys", label: "Keys & recovery", steps: "06–10" },
-  { id: "fleet", label: "Registry & fleet", steps: "11–12" },
-  { id: "scanner", label: "Exposure scanner", steps: "" },
-] as const;
-type TabId = (typeof TABS)[number]["id"];
+/** The address bar holds `#app` or `#app/<view>`; anything else is the landing page. */
+function parseHash(): { launched: boolean; view: ViewId } {
+  const hash = window.location.hash;
+  if (!hash.startsWith("#app")) return { launched: false, view: "overview" };
+  const id = hash.slice(5) as ViewId;
+  return { launched: true, view: ALL_ITEMS.some((i) => i.id === id) ? id : "overview" };
+}
+
+export default function App() {
+  const [route, setRoute] = useState(parseHash);
+
+  useEffect(() => {
+    const onHash = () => setRoute(parseHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  const go = (hash: string) => {
+    window.location.hash = hash;
+    window.scrollTo({ top: 0 });
+  };
+
+  return route.launched ? (
+    <WorkbenchApp view={route.view} onSelect={(id) => go(id === "overview" ? "#app" : `#app/${id}`)} onHome={() => go("")} />
+  ) : (
+    <Landing onLaunch={() => go("#app")} />
+  );
+}
 
 function SetupRequired() {
   return (
-    <Card className="mx-auto max-w-2xl p-8">
+    <Card className="max-w-2xl p-8">
       <div className="kicker mb-2">Setup</div>
       <h2 className="display-m text-slate-50">Deploy the contracts to Testnet first</h2>
       <p className="mb-4 mt-2 text-sm leading-relaxed text-slate-400">
@@ -38,85 +62,164 @@ pnpm dev`}
   );
 }
 
-export default function App() {
-  const [launched, setLaunched] = useState<boolean>(() => window.location.hash === "#app");
+const STEP_VIEWS: Record<StepKey, (wb: Workbench) => ReactNode> = {
+  readiness: (wb) => <StepReadiness wb={wb} />,
+  key: (wb) => <StepMldsa wb={wb} />,
+  vaults: (wb) => <StepDeploy wb={wb} />,
+  policy: (wb) => <StepPolicy wb={wb} />,
+  agent: (wb) => <StepAgent wb={wb} />,
+  passkey: (wb) => <StepPasskey wb={wb} />,
+  threshold: (wb) => <StepThreshold wb={wb} />,
+  guardians: (wb) => <StepGuardians wb={wb} />,
+  lock: (wb) => <StepQuantumLock wb={wb} />,
+  freeze: (wb) => <StepFreeze wb={wb} />,
+  registry: (wb) => <StepRegistry wb={wb} />,
+  upgrade: (wb) => <StepUpgrade wb={wb} />,
+};
 
-  useEffect(() => {
-    const onHash = () => setLaunched(window.location.hash === "#app");
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, []);
-
-  const go = (app: boolean) => {
-    setLaunched(app);
-    window.location.hash = app ? "#app" : "";
-    window.scrollTo({ top: 0 });
-  };
-
-  return launched ? <WorkbenchApp onHome={() => go(false)} /> : <Landing onLaunch={() => go(true)} />;
-}
-
-function WorkbenchApp({ onHome }: { onHome: () => void }) {
-  const wb = useWorkbench();
-  const [tab, setTab] = useState<TabId>("treasury");
+function Overview({ wb, onSelect }: { wb: Workbench; onSelect: (id: ViewId) => void }) {
+  const done = stepDone(wb);
+  const completed = PAGES.flatMap((p) => p.steps).filter((x) => done[x.key]).length;
+  // "Freeze" is an emergency action, so it never counts as the next thing to do.
+  const next = PAGES.find((p) => p.steps.some((x) => !done[x.key] && x.key !== "freeze"));
 
   return (
-    <div className="mx-auto min-h-screen max-w-[calc(50vw+640px)] px-4 py-8 sm:px-6 lg:px-8">
-      <Header onReset={wb.resetDemo} onHome={onHome} />
+    <div className="space-y-5">
+      <KeyStrip wb={wb} />
 
-      {!wb.configured ? (
-        <SetupRequired />
-      ) : (
-        <>
-          <KeyStrip wb={wb} />
+      <Card className="p-5 sm:p-6">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div className="kicker mb-1">Progress</div>
+            <div className="display-m text-slate-50">
+              {completed} <span className="text-slate-500">of {TOTAL_STEPS} steps done</span>
+            </div>
+          </div>
+          {next && <Button onClick={() => onSelect(next.id)}>Continue: {next.label}</Button>}
+        </div>
+        <div className="mt-4 flex h-1.5 w-full overflow-hidden bg-white/[0.06]">
+          <div className="bg-emerald-400 transition-all" style={{ width: `${(completed / TOTAL_STEPS) * 100}%` }} />
+        </div>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {PAGES.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => onSelect(p.id)}
+              className="border border-white/10 px-3.5 py-3 text-left transition-colors hover:border-emerald-400/50"
+            >
+              <div className="mb-2 flex items-center gap-2 text-[13.5px] font-medium text-slate-100">
+                <p.icon className="h-4 w-4 text-emerald-400" /> {p.label}
+              </div>
+              <ul className="space-y-1">
+                {p.steps.map((x) => (
+                  <li key={x.key} className="flex items-center gap-2 text-[12px]">
+                    <span className={`mono text-[10px] ${done[x.key] ? "text-emerald-400" : "text-slate-600"}`}>
+                      {String(x.n).padStart(2, "0")}
+                    </span>
+                    <span className={done[x.key] ? "text-slate-500 line-through decoration-slate-700" : "text-slate-300"}>
+                      {x.label}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </button>
+          ))}
+        </div>
+      </Card>
 
-          <nav className="mb-6 flex flex-wrap gap-x-1 border-b border-white/10">
-            {TABS.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setTab(t.id)}
-                className={`-mb-px border-b-2 px-4 py-2.5 text-sm transition-colors ${
-                  tab === t.id
-                    ? "border-emerald-400 text-slate-50"
-                    : "border-transparent text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                {t.label}
-                {t.steps && <span className="mono ml-2 text-[10px] text-slate-500">{t.steps}</span>}
-              </button>
-            ))}
-          </nav>
+      <Card className="p-5 sm:p-6">
+        <div className="kicker mb-2">Contracts on {NETWORK.name}</div>
+        <div className="glass-soft px-3 py-1">
+          {(
+            [
+              ["Factory", DEPLOYMENT.factoryId],
+              ["Registry", DEPLOYMENT.registryId],
+              ["Policy", DEPLOYMENT.policyId],
+              ["ML-DSA verifier", DEPLOYMENT.verifierId],
+            ] as const
+          ).map(([label, id]) => (
+            <KeyValue key={label} label={label}>
+              <Copyable value={id} display={shortAddress(id, 12, 10)} />
+            </KeyValue>
+          ))}
+        </div>
+      </Card>
+    </div>
+  );
+}
 
-          {tab === "scanner" ? (
+function WorkbenchApp({ view, onSelect, onHome }: { view: ViewId; onSelect: (id: ViewId) => void; onHome: () => void }) {
+  const wb = useWorkbench();
+  const [drawer, setDrawer] = useState(false);
+  const item = ALL_ITEMS.find((i) => i.id === view) ?? ALL_ITEMS[0];
+  const order = ALL_ITEMS.map((i) => i.id);
+  const at = order.indexOf(view);
+  const prev = at > 0 ? ALL_ITEMS[at - 1] : null;
+  const next = at < order.length - 1 ? ALL_ITEMS[at + 1] : null;
+
+  return (
+    <div className="app-shell">
+      <Sidebar wb={wb} view={view} onSelect={onSelect} onHome={onHome} open={drawer} onClose={() => setDrawer(false)} />
+
+      <div className="app-col">
+        <header className="app-topbar">
+          <button type="button" onClick={() => setDrawer(true)} className="flex items-center gap-2 text-slate-200" aria-label="Open menu">
+            <Menu className="h-5 w-5" />
+            <span className="text-[15px] font-semibold tracking-tight">Bastione</span>
+          </button>
+          <span className="mono truncate text-[11px] text-slate-400">{item.label}</span>
+        </header>
+
+        <main className="app-page">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <div className="kicker mb-1.5">
+                Workbench
+                {item.steps.length > 0 && (
+                  <>
+                    {" "}
+                    <b>·</b> steps {String(item.steps[0].n).padStart(2, "0")}–
+                    {String(item.steps[item.steps.length - 1].n).padStart(2, "0")} of {TOTAL_STEPS}
+                  </>
+                )}
+              </div>
+              <h1 className="display-m text-slate-50">{item.label}</h1>
+              <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-slate-400">{item.blurb}</p>
+            </div>
+            {wb.busy && (
+              <span className="mono flex items-center gap-2 text-[11px] text-slate-400">
+                <span className="live-dot" /> {wb.busy}
+              </span>
+            )}
+          </div>
+
+          {!wb.configured ? (
+            <SetupRequired />
+          ) : view === "overview" ? (
+            <Overview wb={wb} onSelect={onSelect} />
+          ) : view === "scanner" ? (
             <Scanner wb={wb} />
           ) : (
-            <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
+            <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
               <div className="space-y-5">
-                {tab === "treasury" && (
-                  <>
-                    <StepReadiness wb={wb} />
-                    <StepMldsa wb={wb} />
-                    <StepDeploy wb={wb} />
-                    <StepPolicy wb={wb} />
-                    <StepAgent wb={wb} />
-                  </>
-                )}
-                {tab === "keys" && (
-                  <>
-                    <StepPasskey wb={wb} />
-                    <StepThreshold wb={wb} />
-                    <StepGuardians wb={wb} />
-                    <StepQuantumLock wb={wb} />
-                    <StepFreeze wb={wb} />
-                  </>
-                )}
-                {tab === "fleet" && (
-                  <>
-                    <StepRegistry wb={wb} />
-                    <StepUpgrade wb={wb} />
-                  </>
-                )}
+                {item.steps.map((x) => (
+                  <div key={x.key}>{STEP_VIEWS[x.key](wb)}</div>
+                ))}
+                <div className="flex items-center justify-between gap-3">
+                  {prev ? (
+                    <Button variant="outline" size="sm" onClick={() => onSelect(prev.id)}>
+                      Back: {prev.label}
+                    </Button>
+                  ) : (
+                    <span />
+                  )}
+                  {next && (
+                    <Button size="sm" onClick={() => onSelect(next.id)}>
+                      Next: {next.label}
+                    </Button>
+                  )}
+                </div>
               </div>
               <aside className="space-y-5 xl:sticky xl:top-6 xl:self-start">
                 <VaultInspector wb={wb} />
@@ -124,8 +227,8 @@ function WorkbenchApp({ onHome }: { onHome: () => void }) {
               </aside>
             </div>
           )}
-        </>
-      )}
+        </main>
+      </div>
     </div>
   );
 }

@@ -41,7 +41,7 @@ function Party({
 export function KeyStrip({ wb }: { wb: Workbench }) {
   const busy = Boolean(wb.busy);
   return (
-    <Card className="mb-6 px-5 py-4">
+    <Card className="px-5 py-4">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         <Party role="Ed25519 root" address={wb.operator.publicKey()} balance={wb.balances.operator} note="classical root, until Quantum Lock" onFund={() => wb.fund("operator")} disabled={busy} />
         <Party role="Delegated agent" address={wb.agent.publicKey()} balance={wb.balances.agent} note="spends only inside its policy" onFund={() => wb.fund("agent")} disabled={busy} />
