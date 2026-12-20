@@ -253,7 +253,7 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
     <div className="relative min-h-screen overflow-x-clip">
       {/* Fixed topbar (Quorate) */}
       <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.07] bg-[#0a0b0d]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-[calc(50vw+576px)] items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-[calc(75vw+288px)] items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="#top" className="flex items-center gap-2.5 text-slate-50">
             <Crest />
             <span className="text-[21px] font-semibold tracking-[-0.026em]">Bastione</span>
