@@ -1,0 +1,22 @@
+{
+  "name": "bastione-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @bastione/web dev",
+    "build:web": "pnpm --filter @bastione/web build",
+    "build:wasm": "./scripts/build-wasm.sh",
+    "build:contracts": "stellar contract build",
+    "test:contracts": "cargo test",
+    "deploy:testnet": "./scripts/deploy-testnet.sh",
+    "demo:agent": "node scripts/agent-demo.ts",
+    "demo:e2e": "node scripts/e2e-demo.ts",
+    "demo:x402": "node scripts/x402-demo.ts"
+  },
+  "devDependencies": {
+    "@noble/hashes": "^2.5.0",
+    "@noble/post-quantum": "^0.8.0",
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "type": "module"
+}
