@@ -44,7 +44,7 @@ import {
   type RevertProbe,
   type TxSigner,
 } from "../lib/stellar";
-import { connectWallet, disconnectWallet, restoreWallet, WALLET_NAME, type WalletSigner } from "../lib/wallet";
+import { connectWallet, disconnectWallet, restoreWallet, walletInfo, type WalletId, type WalletSigner } from "../lib/wallet";
 import {
   decodeContractError,
   FACTORY_ERRORS,
@@ -370,8 +370,9 @@ export function useWorkbench() {
 
   // Restore an earlier wallet connection without prompting.
   useEffect(() => {
-    if (load(LS.wallet) !== "connected") return;
-    void restoreWallet().then((w) => w && setWallet(w));
+    const saved = load(LS.wallet);
+    // "connected" is how earlier versions recorded a Varial connection.
+    void restoreWallet(saved === "connected" ? "varial" : saved).then((w) => w && setWallet(w));
   }, []);
 
   // -------------------------------------------------------------------------
@@ -439,26 +440,30 @@ export function useWorkbench() {
   // Reads
   // -------------------------------------------------------------------------
 
-  const connect = useCallback(async () => {
+  /** Connects the chosen wallet as the Ed25519 root. Resolves true when it connected. */
+  const connect = useCallback(async (walletId: WalletId): Promise<boolean> => {
     setWalletError(null);
-    const id = addLog(`Connect ${WALLET_NAME} as the Ed25519 root`);
+    const id = addLog(`Connect ${walletInfo(walletId).name} as the Ed25519 root`);
     try {
-      const w = await connectWallet();
+      const w = await connectWallet(walletId);
       setWallet(w);
-      save(LS.wallet, "connected");
+      save(LS.wallet, walletId);
       updateLog(id, { status: "success", detail: w.publicKey() });
+      return true;
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       setWalletError(message);
       updateLog(id, { status: "error", detail: message });
+      return false;
     }
   }, [addLog, updateLog]);
 
   const disconnect = useCallback(async () => {
-    await disconnectWallet();
+    if (wallet) await disconnectWallet(wallet.walletId);
     setWallet(null);
+    setWalletError(null);
     save(LS.wallet, null);
-  }, []);
+  }, [wallet]);
 
   const refreshBalances = useCallback(async () => {
     const [op, ag, a2] = await Promise.all([
@@ -1061,7 +1066,8 @@ export function useWorkbench() {
     sacId,
     operator,
     walletConnected: Boolean(wallet),
-    walletName: WALLET_NAME,
+    walletName: wallet?.walletName ?? "",
+    clearWalletError: () => setWalletError(null),
     walletError,
     connect,
     disconnect,
