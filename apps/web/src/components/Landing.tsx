@@ -276,9 +276,6 @@ export function Landing({ onLaunch }: { onLaunch: () => void }) {
               FAQ
             </a>
           </nav>
-          <button type="button" onClick={onLaunch} className="pill pill-sm sm:!min-h-[40px] sm:!px-5 sm:!text-[14px]">
-            Launch App <ArrowRight className="h-4 w-4" />
-          </button>
         </div>
       </header>
 
