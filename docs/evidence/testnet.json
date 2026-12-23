@@ -1,0 +1,344 @@
+{
+  "readAt": "2026-12-23T08:00:47.904Z",
+  "network": "Stellar Testnet",
+  "latestLedger": 6397836,
+  "deployment": {
+    "contracts": 4,
+    "vaultWasmBytes": {
+      "v1": 34749,
+      "v2": 34749
+    },
+    "factoryCurrentWasmHash": "2d068d9e0e4f8e656fd978b97352b0e149defed1b1f5e81eb1448bf3cb5d416f",
+    "governance": {
+      "admins": 1,
+      "threshold": 1,
+      "timelockSecs": 0
+    }
+  },
+  "fleet": {
+    "note": "Every vault on this factory was deployed by our own test and demo runs.",
+    "vaults": 1,
+    "quantumLocked": 1,
+    "hybrid": 0,
+    "frozen": 0,
+    "thresholdRoots": 0,
+    "withGuardians": 1,
+    "withAgents": 1,
+    "versions": {
+      "v1": 1
+    },
+    "lockedVaultsRefusingClassicalKey": 1,
+    "registryAgreesWithVault": 1,
+    "attested": 0,
+    "list": [
+      {
+        "vault": "CATESQUAYSN4OPYYOQ5AE37QVGRLTB4P2QHKFK6KFXPMCBYBWVC754OH",
+        "version": 1,
+        "quantumLocked": true,
+        "frozen": false,
+        "rootThreshold": 1,
+        "rootKeys": 1,
+        "guardians": 3,
+        "agents": 1,
+        "registrySaysQuantumSafe": true,
+        "classicalTransferError": 3
+      }
+    ]
+  },
+  "e2eRun": {
+    "note": "Transactions sent by `pnpm demo:e2e` on Stellar Testnet on 20 Dec 2026, against an earlier deployment of the same vault WASM hashes (factory CD6KXOV6…MTKG).",
+    "transactions": 24,
+    "successful": 24,
+    "firstClosedAt": "2026-12-20T08:41:26Z",
+    "lastClosedAt": "2026-12-20T08:44:16Z",
+    "feeXlm": {
+      "n": 24,
+      "min": 0.0004498,
+      "median": 0.0035154,
+      "p90": 0.2237232,
+      "max": 0.4474012,
+      "total": 1.3921466
+    },
+    "feeByStep": {
+      "deployVault": {
+        "step": "Deploy Vault A and Vault B (`ExternalRef`)",
+        "hashes": [
+          "172f55e086b5a82d929167c95dac0ac7258bd32850b6298cc4d2bdcea03c5155",
+          "b62cc7195ef2c9609f8cdeb2c0a89cf9fd39555d39742375268ca0df90698dcb"
+        ],
+        "feeXlm": [
+          0.2237232,
+          0.223725
+        ]
+      },
+      "agentTransfer": {
+        "step": "Agent sends 25 XLM",
+        "hashes": [
+          "3c8f30170f10430c9919b10438319350da6f52e72b6238af5bf134e22e858b44"
+        ],
+        "feeXlm": [
+          0.0011361
+        ]
+      },
+      "paidCallWithReceipt": {
+        "step": "Paid call, 4 XLM, category `api`, receipt recorded",
+        "hashes": [
+          "3a6a8e4db0a7cc99391c9cb60003a4ba278388f627dba538d175a3d78ca1efd7"
+        ],
+        "feeXlm": [
+          0.0317169
+        ]
+      },
+      "passkeyTransfer": {
+        "step": "Register a passkey, approve a 3 XLM transfer",
+        "hashes": [
+          "c6f56fd5a7913758b023390e81c734a70ced5bd884e0c96503a1869635b61c17",
+          "8fa91f151d2a76087d5cfe7c350dd8e78d2eb378fb1aff2d37bb23ec4046c7fb"
+        ],
+        "feeXlm": [
+          0.0077503,
+          0.0010706
+        ]
+      },
+      "quantumLock": {
+        "step": "Quantum Lock",
+        "hashes": [
+          "bdee931b176936b6277ed95c48d2b91705ad81b927e201dc47c7137d382618fc"
+        ],
+        "feeXlm": [
+          0.0006199
+        ]
+      },
+      "mldsaTwoSignatureTransfer": {
+        "step": "10 XLM transfer signed by root keys 0 and 2",
+        "hashes": [
+          "f05f7b3d10a19040c1519a314c8e0546c3a320d533bb08d5bda0ff5c2c05e74c"
+        ],
+        "feeXlm": [
+          0.0026454
+        ]
+      },
+      "guardianFreeze": {
+        "step": "One guardian freezes the vault",
+        "hashes": [
+          "95919a4bd6e06e4ef769a447160a9486feee97d003b2891569baf67d04e5effd"
+        ],
+        "feeXlm": [
+          0.0012895
+        ]
+      },
+      "canaryUpgrade": {
+        "step": "Canary upgrade of Vault A",
+        "hashes": [
+          "df31df08be2848cd9c087365bae168a8b59fba43644025973dd788c721698e0a"
+        ],
+        "feeXlm": [
+          0.0048089
+        ]
+      },
+      "fleetUpgrade": {
+        "step": "Execute after the timelock",
+        "hashes": [
+          "fcf864ee2a42444358289f6a6a5fabf366fc3b962588a67746dae6bf29ad18d5"
+        ],
+        "feeXlm": [
+          0.0009598
+        ]
+      }
+    },
+    "list": [
+      {
+        "step": "Deploy Vault A and Vault B (`ExternalRef`)",
+        "hash": "172f55e086b5a82d929167c95dac0ac7258bd32850b6298cc4d2bdcea03c5155",
+        "successful": true,
+        "ledger": 6346486,
+        "closedAt": "2026-12-20T08:41:26Z",
+        "feeStroops": 2237232
+      },
+      {
+        "step": "Deploy Vault A and Vault B (`ExternalRef`)",
+        "hash": "b62cc7195ef2c9609f8cdeb2c0a89cf9fd39555d39742375268ca0df90698dcb",
+        "successful": true,
+        "ledger": 6346487,
+        "closedAt": "2026-12-20T08:41:31Z",
+        "feeStroops": 2237250
+      },
+      {
+        "step": "Agent session: 1 hour, caps, `general` and `api` budgets",
+        "hash": "c82891d7e00de2d8a1516df81239b9dcdbbe0e2904e35ad680ac61ddb227f610",
+        "successful": true,
+        "ledger": 6346496,
+        "closedAt": "2026-12-20T08:42:16Z",
+        "feeStroops": 550524
+      },
+      {
+        "step": "Agent sends 25 XLM",
+        "hash": "3c8f30170f10430c9919b10438319350da6f52e72b6238af5bf134e22e858b44",
+        "successful": true,
+        "ledger": 6346497,
+        "closedAt": "2026-12-20T08:42:21Z",
+        "feeStroops": 11361
+      },
+      {
+        "step": "Paid call, 4 XLM, category `api`, receipt recorded",
+        "hash": "3a6a8e4db0a7cc99391c9cb60003a4ba278388f627dba538d175a3d78ca1efd7",
+        "successful": true,
+        "ledger": 6346498,
+        "closedAt": "2026-12-20T08:42:26Z",
+        "feeStroops": 317169
+      },
+      {
+        "step": "Register a passkey, approve a 3 XLM transfer",
+        "hash": "c6f56fd5a7913758b023390e81c734a70ced5bd884e0c96503a1869635b61c17",
+        "successful": true,
+        "ledger": 6346499,
+        "closedAt": "2026-12-20T08:42:31Z",
+        "feeStroops": 77503
+      },
+      {
+        "step": "Register a passkey, approve a 3 XLM transfer",
+        "hash": "8fa91f151d2a76087d5cfe7c350dd8e78d2eb378fb1aff2d37bb23ec4046c7fb",
+        "successful": true,
+        "ledger": 6346500,
+        "closedAt": "2026-12-20T08:42:36Z",
+        "feeStroops": 10706
+      },
+      {
+        "step": "Add two root keys, set threshold 2",
+        "hash": "dbe78ad1e1254bc54c7333ff51bd0a73ad7e2259d9a64d8a9cc601c5e3030d3f",
+        "successful": true,
+        "ledger": 6346501,
+        "closedAt": "2026-12-20T08:42:41Z",
+        "feeStroops": 1491416
+      },
+      {
+        "step": "Add two root keys, set threshold 2",
+        "hash": "90298fc048d5e5ccb998e65415b8ff43ea015d50530b4314707072267e72700d",
+        "successful": true,
+        "ledger": 6346502,
+        "closedAt": "2026-12-20T08:42:46Z",
+        "feeStroops": 1495681
+      },
+      {
+        "step": "Add two root keys, set threshold 2",
+        "hash": "2964824bcf0679433e6bf66268e5acec711dd11d3f9d20bed12208a55c0dee0b",
+        "successful": true,
+        "ledger": 6346503,
+        "closedAt": "2026-12-20T08:42:51Z",
+        "feeStroops": 4498
+      },
+      {
+        "step": "Appoint 3 guardians, threshold 2",
+        "hash": "84a6debd0f4a33ad0419ed0f76815a42bf08a40b8c9c7a9a3288df21d27142bf",
+        "successful": true,
+        "ledger": 6346504,
+        "closedAt": "2026-12-20T08:42:56Z",
+        "feeStroops": 4474012
+      },
+      {
+        "step": "Registry attestation before the lock",
+        "hash": "d2ad1c7d75d1a58fc23c491bd2a155839dcb4c3e0aff8c70ff77177c7f4c78be",
+        "successful": true,
+        "ledger": 6346505,
+        "closedAt": "2026-12-20T08:43:01Z",
+        "feeStroops": 426468
+      },
+      {
+        "step": "Quantum Lock",
+        "hash": "bdee931b176936b6277ed95c48d2b91705ad81b927e201dc47c7137d382618fc",
+        "successful": true,
+        "ledger": 6346506,
+        "closedAt": "2026-12-20T08:43:06Z",
+        "feeStroops": 6199
+      },
+      {
+        "step": "10 XLM transfer signed by root keys 0 and 2",
+        "hash": "f05f7b3d10a19040c1519a314c8e0546c3a320d533bb08d5bda0ff5c2c05e74c",
+        "successful": true,
+        "ledger": 6346507,
+        "closedAt": "2026-12-20T08:43:11Z",
+        "feeStroops": 26454
+      },
+      {
+        "step": "Registry after the lock",
+        "hash": "48d30e28ae91f85066cf2438e14e35ad2fa8622476da6123a48191f6986ce194",
+        "successful": true,
+        "ledger": 6346508,
+        "closedAt": "2026-12-20T08:43:16Z",
+        "feeStroops": 6508
+      },
+      {
+        "step": "One guardian freezes the vault",
+        "hash": "95919a4bd6e06e4ef769a447160a9486feee97d003b2891569baf67d04e5effd",
+        "successful": true,
+        "ledger": 6346509,
+        "closedAt": "2026-12-20T08:43:21Z",
+        "feeStroops": 12895
+      },
+      {
+        "step": "Two guardians install a new root, then unfreeze",
+        "hash": "f1d99099dc4e111837c72023ffb20ca423592cf710b652f310ed17328fc15a6a",
+        "successful": true,
+        "ledger": 6346510,
+        "closedAt": "2026-12-20T08:43:26Z",
+        "feeStroops": 28181
+      },
+      {
+        "step": "Two guardians install a new root, then unfreeze",
+        "hash": "9aa1311456020976b3f9c0112f3be72f365c750289ac970dd4c716846e522b41",
+        "successful": true,
+        "ledger": 6346511,
+        "closedAt": "2026-12-20T08:43:31Z",
+        "feeStroops": 21386
+      },
+      {
+        "step": "Two guardians install a new root, then unfreeze",
+        "hash": "5b9e996f2f337e07da6110af1fb1b11b90f46fcaa2021109868e9849b06d777e",
+        "successful": true,
+        "ledger": 6346512,
+        "closedAt": "2026-12-20T08:43:36Z",
+        "feeStroops": 17913
+      },
+      {
+        "step": "Governance: 2 admins, 20 s timelock",
+        "hash": "435f55d54c6d8f3106c915d789006ae920496e8f7e43bd74489181a3ebc82173",
+        "successful": true,
+        "ledger": 6346513,
+        "closedAt": "2026-12-20T08:43:41Z",
+        "feeStroops": 35154
+      },
+      {
+        "step": "Propose v2, second admin approves",
+        "hash": "8079c271181fc2cc473ee5b0a3ee2c9a132bb175074e3d6b29ea6e4ba2c024f5",
+        "successful": true,
+        "ledger": 6346514,
+        "closedAt": "2026-12-20T08:43:46Z",
+        "feeStroops": 340024
+      },
+      {
+        "step": "Propose v2, second admin approves",
+        "hash": "d77b585e634253a421c7cfc8775c457b097027acef826de243769081b55377eb",
+        "successful": true,
+        "ledger": 6346515,
+        "closedAt": "2026-12-20T08:43:51Z",
+        "feeStroops": 35245
+      },
+      {
+        "step": "Canary upgrade of Vault A",
+        "hash": "df31df08be2848cd9c087365bae168a8b59fba43644025973dd788c721698e0a",
+        "successful": true,
+        "ledger": 6346516,
+        "closedAt": "2026-12-20T08:43:56Z",
+        "feeStroops": 48089
+      },
+      {
+        "step": "Execute after the timelock",
+        "hash": "fcf864ee2a42444358289f6a6a5fabf366fc3b962588a67746dae6bf29ad18d5",
+        "successful": true,
+        "ledger": 6346520,
+        "closedAt": "2026-12-20T08:44:16Z",
+        "feeStroops": 9598
+      }
+    ]
+  }
+}

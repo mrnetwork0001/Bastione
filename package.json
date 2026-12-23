@@ -11,7 +11,9 @@
     "deploy:testnet": "./scripts/deploy-testnet.sh",
     "demo:agent": "node scripts/agent-demo.ts",
     "demo:e2e": "node scripts/e2e-demo.ts",
-    "demo:x402": "node scripts/x402-demo.ts"
+    "demo:x402": "node scripts/x402-demo.ts",
+    "verify:testnet": "node scripts/evidence/verify-testnet.mjs",
+    "evidence:stats": "node scripts/evidence/stats.mjs > docs/evidence/testnet.json"
   },
   "devDependencies": {
     "@noble/hashes": "^2.5.0",

@@ -1,0 +1,125 @@
+{
+  "note": "Transactions sent by `pnpm demo:e2e` on Stellar Testnet on 20 Dec 2026, against an earlier deployment of the same vault WASM hashes (factory CD6KXOV6…MTKG).",
+  "transactions": [
+    {
+      "step": "Deploy Vault A and Vault B (`ExternalRef`)",
+      "expected": "both `version() == 1`",
+      "hash": "172f55e086b5a82d929167c95dac0ac7258bd32850b6298cc4d2bdcea03c5155"
+    },
+    {
+      "step": "Deploy Vault A and Vault B (`ExternalRef`)",
+      "expected": "both `version() == 1`",
+      "hash": "b62cc7195ef2c9609f8cdeb2c0a89cf9fd39555d39742375268ca0df90698dcb"
+    },
+    {
+      "step": "Agent session: 1 hour, caps, `general` and `api` budgets",
+      "expected": "policy stored",
+      "hash": "c82891d7e00de2d8a1516df81239b9dcdbbe0e2904e35ad680ac61ddb227f610"
+    },
+    {
+      "step": "Agent sends 25 XLM",
+      "expected": "passes, 75 XLM left",
+      "hash": "3c8f30170f10430c9919b10438319350da6f52e72b6238af5bf134e22e858b44"
+    },
+    {
+      "step": "Paid call, 4 XLM, category `api`, receipt recorded",
+      "expected": "receipt readable on-chain",
+      "hash": "3a6a8e4db0a7cc99391c9cb60003a4ba278388f627dba538d175a3d78ca1efd7"
+    },
+    {
+      "step": "Register a passkey, approve a 3 XLM transfer",
+      "expected": "WebAuthn assertion verified by `secp256r1_verify`",
+      "hash": "c6f56fd5a7913758b023390e81c734a70ced5bd884e0c96503a1869635b61c17"
+    },
+    {
+      "step": "Register a passkey, approve a 3 XLM transfer",
+      "expected": "WebAuthn assertion verified by `secp256r1_verify`",
+      "hash": "8fa91f151d2a76087d5cfe7c350dd8e78d2eb378fb1aff2d37bb23ec4046c7fb"
+    },
+    {
+      "step": "Add two root keys, set threshold 2",
+      "expected": "root is 2-of-3",
+      "hash": "dbe78ad1e1254bc54c7333ff51bd0a73ad7e2259d9a64d8a9cc601c5e3030d3f"
+    },
+    {
+      "step": "Add two root keys, set threshold 2",
+      "expected": "root is 2-of-3",
+      "hash": "90298fc048d5e5ccb998e65415b8ff43ea015d50530b4314707072267e72700d"
+    },
+    {
+      "step": "Add two root keys, set threshold 2",
+      "expected": "root is 2-of-3",
+      "hash": "2964824bcf0679433e6bf66268e5acec711dd11d3f9d20bed12208a55c0dee0b"
+    },
+    {
+      "step": "Appoint 3 guardians, threshold 2",
+      "expected": "stored",
+      "hash": "84a6debd0f4a33ad0419ed0f76815a42bf08a40b8c9c7a9a3288df21d27142bf"
+    },
+    {
+      "step": "Registry attestation before the lock",
+      "expected": "hybrid; `is_quantum_safe == false`",
+      "hash": "d2ad1c7d75d1a58fc23c491bd2a155839dcb4c3e0aff8c70ff77177c7f4c78be"
+    },
+    {
+      "step": "Quantum Lock",
+      "expected": "classical signers revoked",
+      "hash": "bdee931b176936b6277ed95c48d2b91705ad81b927e201dc47c7137d382618fc"
+    },
+    {
+      "step": "10 XLM transfer signed by root keys 0 and 2",
+      "expected": "passes",
+      "hash": "f05f7b3d10a19040c1519a314c8e0546c3a320d533bb08d5bda0ff5c2c05e74c"
+    },
+    {
+      "step": "Registry after the lock",
+      "expected": "`is_quantum_safe(A) == true`, `(B) == false`",
+      "hash": "48d30e28ae91f85066cf2438e14e35ad2fa8622476da6123a48191f6986ce194"
+    },
+    {
+      "step": "One guardian freezes the vault",
+      "expected": "root and agent transfers revert `Frozen`",
+      "hash": "95919a4bd6e06e4ef769a447160a9486feee97d003b2891569baf67d04e5effd"
+    },
+    {
+      "step": "Two guardians install a new root, then unfreeze",
+      "expected": "old key reverts `InvalidMldsaSignature`; new key moves funds",
+      "hash": "f1d99099dc4e111837c72023ffb20ca423592cf710b652f310ed17328fc15a6a"
+    },
+    {
+      "step": "Two guardians install a new root, then unfreeze",
+      "expected": "old key reverts `InvalidMldsaSignature`; new key moves funds",
+      "hash": "9aa1311456020976b3f9c0112f3be72f365c750289ac970dd4c716846e522b41"
+    },
+    {
+      "step": "Two guardians install a new root, then unfreeze",
+      "expected": "old key reverts `InvalidMldsaSignature`; new key moves funds",
+      "hash": "5b9e996f2f337e07da6110af1fb1b11b90f46fcaa2021109868e9849b06d777e"
+    },
+    {
+      "step": "Governance: 2 admins, 20 s timelock",
+      "expected": "`upgrade_fleet` reverts `GovernanceRequired`",
+      "hash": "435f55d54c6d8f3106c915d789006ae920496e8f7e43bd74489181a3ebc82173"
+    },
+    {
+      "step": "Propose v2, second admin approves",
+      "expected": "canary before approval reverts `NotEnoughApprovals`",
+      "hash": "8079c271181fc2cc473ee5b0a3ee2c9a132bb175074e3d6b29ea6e4ba2c024f5"
+    },
+    {
+      "step": "Propose v2, second admin approves",
+      "expected": "canary before approval reverts `NotEnoughApprovals`",
+      "hash": "d77b585e634253a421c7cfc8775c457b097027acef826de243769081b55377eb"
+    },
+    {
+      "step": "Canary upgrade of Vault A",
+      "expected": "A runs v2, B still runs v1",
+      "hash": "df31df08be2848cd9c087365bae168a8b59fba43644025973dd788c721698e0a"
+    },
+    {
+      "step": "Execute after the timelock",
+      "expected": "early attempt reverts `TimelockNotElapsed`; then A and B both report `version() == 2`",
+      "hash": "fcf864ee2a42444358289f6a6a5fabf366fc3b962588a67746dae6bf29ad18d5"
+    }
+  ]
+}
