@@ -1,7 +1,7 @@
 {
-  "readAt": "2026-12-23T08:00:47.904Z",
+  "readAt": "2026-12-23T08:09:40.807Z",
   "network": "Stellar Testnet",
-  "latestLedger": 6397836,
+  "latestLedger": 6397943,
   "deployment": {
     "contracts": 4,
     "vaultWasmBytes": {
@@ -17,18 +17,18 @@
   },
   "fleet": {
     "note": "Every vault on this factory was deployed by our own test and demo runs.",
-    "vaults": 1,
-    "quantumLocked": 1,
+    "vaults": 2,
+    "quantumLocked": 2,
     "hybrid": 0,
     "frozen": 0,
-    "thresholdRoots": 0,
-    "withGuardians": 1,
-    "withAgents": 1,
+    "thresholdRoots": 1,
+    "withGuardians": 2,
+    "withAgents": 2,
     "versions": {
-      "v1": 1
+      "v1": 2
     },
-    "lockedVaultsRefusingClassicalKey": 1,
-    "registryAgreesWithVault": 1,
+    "lockedVaultsRefusingClassicalKey": 2,
+    "registryAgreesWithVault": 2,
     "attested": 0,
     "list": [
       {
@@ -38,6 +38,18 @@
         "frozen": false,
         "rootThreshold": 1,
         "rootKeys": 1,
+        "guardians": 3,
+        "agents": 1,
+        "registrySaysQuantumSafe": true,
+        "classicalTransferError": 3
+      },
+      {
+        "vault": "CBWSWKFYGWRYFEEOR36WJXK2DFOOMGGTRLJJEYS2CMJ5Q6IQ5YPQJSTA",
+        "version": 1,
+        "quantumLocked": true,
+        "frozen": false,
+        "rootThreshold": 2,
+        "rootKeys": 2,
         "guardians": 3,
         "agents": 1,
         "registrySaysQuantumSafe": true,
