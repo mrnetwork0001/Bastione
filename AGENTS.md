@@ -14,6 +14,8 @@
 - Type-check and build the frontend: `pnpm build:web`
 - Run every feature on Testnet: `pnpm demo:e2e`
 - Run the HTTP 402 paid-API demo: `pnpm demo:x402`
+- Re-check every on-chain claim in the README, no keys: `pnpm verify:testnet` (CI runs it on every push and daily)
+- Refresh the README's measured figures: `pnpm evidence:stats` (writes `docs/evidence/testnet.json`); update the README if they changed
 
 ## Notes
 - No secrets are needed or committed. `apps/web/.env.local` is gitignored and optional; `pnpm deploy:testnet` writes it, with a throwaway Testnet admin key that only the fleet-upgrade step uses.
