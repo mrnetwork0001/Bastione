@@ -1052,6 +1052,13 @@ export function useWorkbench() {
 
   const resetDemo = useCallback(() => {
     Object.values(LS).forEach((k) => save(k, null));
+    try {
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith("bastione.v2.done:"))
+        .forEach((k) => localStorage.removeItem(k));
+    } catch {
+      /* ignore */
+    }
     window.location.reload();
   }, []);
 

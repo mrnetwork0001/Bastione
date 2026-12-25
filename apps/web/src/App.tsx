@@ -5,7 +5,7 @@ import { StepFreeze, StepGuardians, StepPasskey, StepQuantumLock, StepThreshold 
 import { KeyStrip } from "./components/KeyStrip";
 import { Landing } from "./components/Landing";
 import { Scanner } from "./components/Scanner";
-import { ALL_ITEMS, PAGES, Sidebar, stepDone, TOTAL_STEPS, type StepKey, type ViewId } from "./components/Sidebar";
+import { ALL_ITEMS, PAGES, Sidebar, useStepDone, TOTAL_STEPS, type StepKey, type ViewId } from "./components/Sidebar";
 import { StepAgent, StepDeploy, StepMldsa, StepPolicy, StepReadiness } from "./components/TreasurySteps";
 import { TxFeed } from "./components/TxFeed";
 import { VaultInspector } from "./components/VaultInspector";
@@ -78,7 +78,7 @@ const STEP_VIEWS: Record<StepKey, (wb: Workbench) => ReactNode> = {
 };
 
 function Overview({ wb, onSelect }: { wb: Workbench; onSelect: (id: ViewId) => void }) {
-  const done = stepDone(wb);
+  const done = useStepDone(wb);
   const completed = PAGES.flatMap((p) => p.steps).filter((x) => done[x.key]).length;
   // "Freeze" is an emergency action, so it never counts as the next thing to do.
   const next = PAGES.find((p) => p.steps.some((x) => !done[x.key] && x.key !== "freeze"));

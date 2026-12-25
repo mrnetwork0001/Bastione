@@ -159,6 +159,43 @@ export function stepDone(wb: Workbench): Partial<Record<StepKey, boolean>> {
   };
 }
 
+/** Steps judged by vault state that a later step can undo: recovery resets the
+ * root to 1-of-1, unfreezing clears the freeze, and Quantum Lock deletes the
+ * passkey. Once seen done for a vault they stay done. */
+const STICKY: StepKey[] = ["policy", "agent", "passkey", "threshold", "guardians", "lock", "freeze", "registry"];
+export const DONE_PREFIX = "bastione.v2.done:";
+
+function readDone(vault: string): StepKey[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(DONE_PREFIX + vault) ?? "[]");
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+}
+
+/** `stepDone`, plus the sticky steps this browser has already seen done for the selected vault. */
+export function useStepDone(wb: Workbench): Partial<Record<StepKey, boolean>> {
+  const live = stepDone(wb);
+  const vault = wb.currentView?.record.address ?? "";
+  const stored = vault ? readDone(vault) : [];
+  const fresh = STICKY.filter((k) => live[k] && !stored.includes(k));
+  const freshKey = fresh.join(",");
+
+  useEffect(() => {
+    if (!vault || !freshKey) return;
+    try {
+      localStorage.setItem(DONE_PREFIX + vault, JSON.stringify([...new Set([...readDone(vault), ...freshKey.split(",")])]));
+    } catch {
+      /* the live state still shows */
+    }
+  }, [vault, freshKey]);
+
+  const merged = { ...live };
+  for (const k of stored) if (STICKY.includes(k)) merged[k] = true;
+  return merged;
+}
+
 /** Live network tip: the latest ledger number, polled every 5 s (as Qorva shows its chain height). */
 function usePulse(): { ledger: number | null; ok: boolean } {
   const [pulse, setPulse] = useState<{ ledger: number | null; ok: boolean }>({ ledger: null, ok: true });
@@ -263,7 +300,7 @@ export function Sidebar({
 }) {
   const [collapsed, toggle] = useSidebarCollapsed();
   const [walletOpen, setWalletOpen] = useState(false);
-  const done = stepDone(wb);
+  const done = useStepDone(wb);
   const st = wb.currentView?.status;
   const pulse = usePulse();
   const tip = !pulse.ok ? "unreachable" : pulse.ledger ? `#${pulse.ledger.toLocaleString()}` : "checking";
