@@ -30,17 +30,17 @@ Every Stellar account today is controlled by an Ed25519 key, and a large enough 
 
 ## What only Bastione does
 
-- **Retires classical keys for good, on-chain.** `quantum_lock` permanently disables the Ed25519 root and deletes the passkey; after it, a classical-key transfer reverts with `QuantumLocked`. (2 of 2 locked vaults on the live factory refuse it today; read on 23 Dec 2026.)
+- **Retires classical keys for good, on-chain.** `quantum_lock` permanently disables the Ed25519 root and deletes the passkey; after it, a classical-key transfer reverts with `QuantumLocked`. (5 of 5 locked vaults on the live factory refuse it today; read on 25 Dec 2026.)
 - **An M-of-N post-quantum root.** Up to five ML-DSA-65 keys with a threshold; each signature is checked by the native `ml_dsa_65_verify` host function, and one key cannot be counted twice. (On Testnet a 2-of-3 root moved funds with keys 0 and 2; a one-signature attempt reverted `ThresholdNotMet`.)
 - **Agents on a contract-enforced budget.** Daily cap, per-payment cap, recipient allowlist, session expiry and per-category budgets live in a separate policy contract that the vault calls before every agent payment. (4 policy refusals asserted on Testnet: `ExceedsDailyLimit`, `ReceiptAlreadyRecorded`, `ExceedsCategoryBudget`, `CategoryNotAllowed`.)
 - **Paid API calls that leave a receipt on-chain.** The agent answers an HTTP 402 request by paying through the vault, which stores the receipt hash in the same transaction and refuses the same receipt twice. (Fee 0.0317 XLM; replay refused.)
 - **One transaction upgrades the whole fleet.** Every vault runs code through a Protocol 28 `ExternalRef`; the factory repoints one entry. A governed mode adds admin approvals, a timelock and a canary vault. (Canary ran v2 while the other vault stayed on v1; then both reported `version() == 2`.)
 - **Guardian freeze and recovery that still work after the lock.** One guardian can freeze; two of three install a new ML-DSA root. (The old key then reverted `InvalidMldsaSignature`; the new key moved funds.)
-- **A public "is this treasury quantum-safe?" check.** The registry reads the vault's own state live, so any app can ask before it trusts a counterparty. (Registry and vault agree for 2 of 2 vaults.)
+- **A public "is this treasury quantum-safe?" check.** The registry reads the vault's own state live, so any app can ask before it trusts a counterparty. (Registry and vault agree for 5 of 5 vaults.)
 
 ## Measured
 
-Produced by [`scripts/evidence/stats.mjs`](scripts/evidence/stats.mjs) (read-only); raw output in [`docs/evidence/testnet.json`](docs/evidence/testnet.json), read on **23 Dec 2026 at 08:09 UTC**. The end-to-end figures cover the 24 transactions `pnpm demo:e2e` sent on 20 Dec 2026 ([list](docs/evidence/e2e-transactions.json)); simulations and the workbench's own transactions are excluded.
+Produced by [`scripts/evidence/stats.mjs`](scripts/evidence/stats.mjs) (read-only); raw output in [`docs/evidence/testnet.json`](docs/evidence/testnet.json), read on **25 Dec 2026 at 19:46 UTC**. The end-to-end figures cover the 24 transactions `pnpm demo:e2e` sent on 20 Dec 2026 ([list](docs/evidence/e2e-transactions.json)); simulations and the workbench's own transactions are excluded.
 
 | What | Measured |
 | :--- | :--- |
@@ -52,8 +52,8 @@ Produced by [`scripts/evidence/stats.mjs`](scripts/evidence/stats.mjs) (read-onl
 | Fees, setup actions | deploy a vault 0.2237 · add a root key about 0.149 · appoint 3 guardians 0.4474 XLM. These write new ledger entries, which carries storage rent; it is paid once per vault. |
 | Vault code size | **34,749 bytes** (v1 and v2) |
 | ML-DSA-65 key and signature | 1,952-byte public key, 3,309-byte signature (FIPS 204, level 3) |
-| Live fleet on the current factory | **2 vaults**, both deployed by our own runs: 2 quantum-locked, 2 with guardians, 2 with an agent, both on v1 |
-| Classical key after Quantum Lock (live) | **2 of 2 locked vaults refuse** a 1 XLM Ed25519 transfer with error 3 `QuantumLocked` |
+| Live fleet on the current factory | **5 vaults**, all deployed by our own test runs: 5 quantum-locked, 5 with guardians, 5 with an agent, all on v1; 3 attested in the registry |
+| Classical key after Quantum Lock (live) | **5 of 5 locked vaults refuse** a 1 XLM Ed25519 transfer with error 3 `QuantumLocked` |
 | Keyless re-check of this README | **38 of 38 pass** ([`verify-testnet.mjs`](scripts/evidence/verify-testnet.mjs), daily in CI) |
 
 Not measured: confirmation latency, and any use by anyone outside the team.

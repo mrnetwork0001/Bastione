@@ -1,7 +1,7 @@
 {
-  "readAt": "2026-12-23T08:09:40.807Z",
+  "readAt": "2026-12-25T19:46:26.522Z",
   "network": "Stellar Testnet",
-  "latestLedger": 6397943,
+  "latestLedger": 6440864,
   "deployment": {
     "contracts": 4,
     "vaultWasmBytes": {
@@ -17,19 +17,19 @@
   },
   "fleet": {
     "note": "Every vault on this factory was deployed by our own test and demo runs.",
-    "vaults": 2,
-    "quantumLocked": 2,
+    "vaults": 5,
+    "quantumLocked": 5,
     "hybrid": 0,
     "frozen": 0,
     "thresholdRoots": 1,
-    "withGuardians": 2,
-    "withAgents": 2,
+    "withGuardians": 5,
+    "withAgents": 5,
     "versions": {
-      "v1": 2
+      "v1": 5
     },
-    "lockedVaultsRefusingClassicalKey": 2,
-    "registryAgreesWithVault": 2,
-    "attested": 0,
+    "lockedVaultsRefusingClassicalKey": 5,
+    "registryAgreesWithVault": 5,
+    "attested": 3,
     "list": [
       {
         "vault": "CATESQUAYSN4OPYYOQ5AE37QVGRLTB4P2QHKFK6KFXPMCBYBWVC754OH",
@@ -50,6 +50,42 @@
         "frozen": false,
         "rootThreshold": 2,
         "rootKeys": 2,
+        "guardians": 3,
+        "agents": 1,
+        "registrySaysQuantumSafe": true,
+        "classicalTransferError": 3
+      },
+      {
+        "vault": "CBFYZIAVN66POZKETOZET5FTISHGSNJ4T4D5EAUFGDGXYTLU2EPT3TW2",
+        "version": 1,
+        "quantumLocked": true,
+        "frozen": false,
+        "rootThreshold": 1,
+        "rootKeys": 1,
+        "guardians": 3,
+        "agents": 1,
+        "registrySaysQuantumSafe": true,
+        "classicalTransferError": 3
+      },
+      {
+        "vault": "CALZZN4FGJEJ2QPQCGRHRMGQTUBOSNAKE6FBSUKYFJ3D3H4ZMOI2YCMX",
+        "version": 1,
+        "quantumLocked": true,
+        "frozen": false,
+        "rootThreshold": 1,
+        "rootKeys": 1,
+        "guardians": 3,
+        "agents": 1,
+        "registrySaysQuantumSafe": true,
+        "classicalTransferError": 3
+      },
+      {
+        "vault": "CCA2KTXMPMRPVHLDTMIJAZASYVFXTRXYMQTITJJ4CZO3OE6LA2THOZ6G",
+        "version": 1,
+        "quantumLocked": true,
+        "frozen": false,
+        "rootThreshold": 1,
+        "rootKeys": 1,
         "guardians": 3,
         "agents": 1,
         "registrySaysQuantumSafe": true,
