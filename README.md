@@ -99,11 +99,11 @@ Needs Node.js 22+ and pnpm; no keys. CI runs step 2 on every push and every day.
 | Five Soroban contracts | ✅ built, 41 unit tests, deployed to Testnet |
 | End-to-end run of every feature on Testnet | ✅ `pnpm demo:e2e`, 24 of 24 transactions |
 | HTTP 402 paid-API round trip | ✅ `pnpm demo:x402` on Testnet |
-| Workbench (landing page + 12-step app) | ✅ clicked through in Chrome on Testnet from a fresh clone |
+| Workbench (landing page + 12-step app) | ✅ clicked through in Chrome on Testnet from a fresh clone, last on 25 Dec 2026: 10 of 12 steps (passkey needs a physical authenticator; the fleet upgrade needs the admin key) |
 | Keyless verifier and CI | ✅ green |
 | Passkey with a physical authenticator | ⚠️ only locally built WebAuthn assertions tested |
 | Browser wallets (Varial, xBull, Rabet, Hana) | ⚠️ picker tested with no extension installed; connecting is untested |
-| Governed (canary) upgrade from the workbench buttons | ⚠️ tested by `pnpm demo:e2e`, not through the buttons |
+| Governed (canary) upgrade from the workbench buttons | ✅ clicked through on a separate fresh deployment (needs its own admin key, so not on the public one) |
 | Hosted demo, demo video | ❌ not yet |
 | Mainnet, security audit | ❌ not yet |
 
