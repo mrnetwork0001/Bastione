@@ -89,7 +89,7 @@ Needs Node.js 22+ and pnpm; no keys. CI runs step 2 on every push and every day.
 | :--- | :--- |
 | **Working product** (30): does it build, run and do what the README says? | [Run it yourself](#run-it-yourself) in one command; [Measured](#measured); `pnpm verify:testnet`; the [CI runs](https://github.com/mrnetwork0001/Bastione/actions/workflows/ci.yml); [What is real and what is not](#what-is-real-and-what-is-not) |
 | **Innovation** (25): new for Stellar, or a real twist? | [What only Bastione does](#what-only-bastione-does); [Every Stellar feature it uses](#every-stellar-feature-it-uses): Protocol 30 ML-DSA, Protocol 28 executable references and x402-style payments in one vault |
-| **Market fit** (25): who is it for, would they use it? | [The problem](#the-problem); the "What it means" box above; [Path to production](#path-to-production). We have no users yet; see [Traction](#traction). |
+| **Market fit** (25): who is it for, would they use it? | [The problem](#the-problem); the "What it means" box above; [Who it is for](#who-it-is-for), four segments, each matched to the feature it needs; [Business model](#business-model) with proposed pricing; [Path to production](#path-to-production). We have no users yet; see [Traction](#traction). |
 | **Code quality** (20): would another developer trust it? | 41 contract tests; [How it works](#how-it-works) with every entrypoint and error code; signed-action digests defined once per side ([`lib.rs`](contracts/bastione-vault/src/lib.rs) `d_*`, [`digest.ts`](apps/web/src/lib/digest.ts)); [`AGENTS.md`](AGENTS.md) |
 
 ## Status
@@ -102,7 +102,7 @@ Needs Node.js 22+ and pnpm; no keys. CI runs step 2 on every push and every day.
 | Workbench (landing page + 12-step app) | ✅ clicked through in Chrome on Testnet from a fresh clone, last on 25 Dec 2026: 10 of 12 steps (the passkey step needs a person at a real authenticator, which an automated browser does not have; the fleet upgrade needs the admin key) |
 | Keyless verifier and CI | ✅ green |
 | Passkey with a physical authenticator | ✅ registered and approved a 3 XLM transfer from Chrome on a Mac on 26 Dec 2026: [`6fe437fe…`](https://stellar.expert/explorer/testnet/tx/6fe437fee9fbe48c795dfe31ecd08a78fca506601d5fa22f88e9e7eeff726e51), [`48e569c4…`](https://stellar.expert/explorer/testnet/tx/48e569c4a1754b14d26e526afbefeb032f0587804459341d65a51668011f189b) |
-| Browser wallets (Varial, xBull, Rabet, Hana) | ⚠️ picker tested with no extension installed; connecting is untested |
+| Browser wallets (Varial, xBull, Rabet, Hana) | ⚠️ Varial connected and signed on Testnet on 26 Dec 2026; xBull, Rabet and Hana are untested |
 | Governed (canary) upgrade from the workbench buttons | ✅ clicked through on a separate fresh deployment (needs its own admin key, so not on the public one) |
 | Hosted demo | ✅ https://bastione.vercel.app/, the same build as the repo; every workbench step 1 to 11 and the scanner passed on it on 26 Dec 2026 |
 | Demo video | ❌ not yet |
@@ -110,7 +110,20 @@ Needs Node.js 22+ and pnpm; no keys. CI runs step 2 on every push and every day.
 
 ## Traction
 
-None yet. Every vault on the factory was deployed by our own tests and demo runs. We have no users, partners or pilots to report.
+None yet. Every vault on the factory was deployed by our own tests and demo runs. We have no users, partners or pilots to report. The segments we will approach first are in [Who it is for](#who-it-is-for).
+
+## Who it is for
+
+The first users we will approach, in order. **None of them is a user yet;** this is our go-to-market plan, not traction.
+
+| Segment | What they hold on Stellar | What hurts today | The Bastione feature that answers it |
+| :--- | :--- | :--- | :--- |
+| **1. Tokenized fund issuers and their transfer agents** | Fund-token issuer and treasury accounts behind the more than $5 billion in tokenized funds and treasuries ([brief](https://dorahacks.io/hackathon/stellar-hacks-full-orbit)) | One Ed25519 key per account; a long-lived asset base that must outlast the arrival of quantum attacks | **Quantum Lock** with 2-of-3 ML-DSA-65 root keys; guardian freeze and recovery; registry attestation they can show an auditor |
+| **2. Payment companies and anchors with stablecoin float** | USDC and other stablecoin float used for cross-border payouts | Operations staff and scripts share hot keys to pay suppliers and fees | **Agent sessions** with daily, per-payment and per-category caps and a recipient list, enforced by the contract |
+| **3. AI-agent builders paying for APIs** | Small balances agents spend on paid APIs over x402 and MPP, both live on mainnet in 2026 ([brief](https://dorahacks.io/hackathon/stellar-hacks-full-orbit)) | Giving an agent a raw key means a bug or a prompt injection can drain it | **Budgeted agent spending**, single-use payment receipts and per-category budgets (`pnpm demo:x402`) |
+| **4. Foundations, DAOs and grant programmes** | Ecosystem and grant treasuries | Several signers, many accounts, and contracts that must be patched one by one | **Multi-admin governed fleet upgrades** with a timelock and a canary; one dashboard for every vault |
+
+How we reach them: the Stellar developer channels and the Stellar Community Fund first (segments 3 and 4 can start on Testnet today, unpaid), then design-partner pilots with segment 1 and 2 teams once the audit in [Path to production](#path-to-production) is done.
 
 ## The problem
 
@@ -292,6 +305,21 @@ One `PolicyState` per `(vault, agent)`; every change needs `vault.require_auth()
 ### Workbench
 
 `apps/web` is a Vite, React 19, TypeScript and Tailwind v4 app: a landing page and a twelve-step workbench. A sidebar groups the steps into Vaults, Agents, Signers, Lock and recovery, and Fleet, plus an Overview and the Exposure scanner; it collapses to an icon rail and becomes a drawer on phones. A vault inspector and a transaction feed with explorer links sit beside the steps. Buttons labelled "Try…" simulate a call that should fail and show the contract error the network returns.
+
+## Business model
+
+**Proposed, not yet charged.** We will check these prices with the first design partners before we charge anyone.
+
+The contracts stay open source (MIT) and free to self-host, and **the contracts take no fee on any payment or transfer.** A treasury never pays a cut of the money it moves. We charge for the hosted service around the contracts:
+
+| Plan | For | Proposed price | What is included |
+| :--- | :--- | :--- | :--- |
+| **Self-hosted** | Builders, segment 3 | Free | The five contracts, the workbench and the scripts from this repo |
+| **Team** | Payment companies, small funds (segments 2 and 4) | $499 a month, up to 10 vaults | Hosted console, agent-session management, alerts on refused or frozen spends, monthly exports of every action for accounting |
+| **Institution** | Fund issuers and transfer agents (segment 1) | From $2,500 a month, priced per fleet | Everything in Team, plus governed upgrades run for them (multi-admin, timelock, canary), HSM key-custody integration, quantum-exposure reports from the registry for auditors, support with a response-time commitment |
+| **Migration** | Any team with existing Ed25519 accounts | One-off, per engagement | Scanner report of exposed accounts, moving assets into vaults, and the Quantum Lock ceremony |
+
+Why a subscription rather than a fee on each payment: institutions budget for software, and a fee on every treasury movement is what they push back on hardest. Revenue grows with the number of vaults and fleets, which is what Bastione is built to manage.
 
 ## Path to production
 
