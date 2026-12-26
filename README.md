@@ -77,7 +77,7 @@ Not measured: confirmation latency, and any use by anyone outside the team.
 
 ## Check it yourself in 90 seconds
 
-1. **In the app:** open https://bastione.vercel.app/ (or run `pnpm install && pnpm dev` and open http://localhost:5173), press **Launch App**, then **Fund** and **Deploy Vault A**. On the **Agents** page press **Send** (25 XLM goes through) and **Try 90 XLM** (the network refuses it with `ExceedsDailyLimit`). No wallet, no sign-up.
+1. **In the app:** open https://bastione.vercel.app/ (or run `pnpm install && pnpm dev` and open http://localhost:5173), press **Launch App**, then **Fund** and **Deploy Vault A**. On the **Agents** page press **Add agent and set policy**, then **Send** (25 XLM goes through) and **Try 90 XLM** (the network refuses it with `ExceedsDailyLimit`). Optional: on the **Lock and recovery** page press **Quantum Lock**; after that a classical Ed25519 signature is refused with `QuantumLocked`. No wallet, no sign-up.
 2. **Re-check every on-chain claim:** `pnpm verify:testnet` confirms the four contract instances exist, both versions of the vault code are uploaded, every vault runs the code the factory points at, every locked vault refuses the classical key, all 24 end-to-end transactions succeeded, and that this README and the app list the same contract IDs. It prints one line per check and exits non-zero on any failure.
 3. **Look at one transaction on a public explorer:** the Quantum Lock, [`bdee931b…`](https://stellar.expert/explorer/testnet/tx/bdee931b176936b6277ed95c48d2b91705ad81b927e201dc47c7137d382618fc), and the 2-of-2 ML-DSA-65 transfer after it, [`f05f7b3d…`](https://stellar.expert/explorer/testnet/tx/f05f7b3d10a19040c1519a314c8e0546c3a320d533bb08d5bda0ff5c2c05e74c).
 
@@ -89,7 +89,7 @@ Needs Node.js 22+ and pnpm; no keys. CI runs step 2 on every push and every day.
 | :--- | :--- |
 | **Working product** (30): does it build, run and do what the README says? | [Run it yourself](#run-it-yourself) in one command; [Measured](#measured); `pnpm verify:testnet`; the [CI runs](https://github.com/mrnetwork0001/Bastione/actions/workflows/ci.yml); [What is real and what is not](#what-is-real-and-what-is-not) |
 | **Innovation** (25): new for Stellar, or a real twist? | [What only Bastione does](#what-only-bastione-does); [Every Stellar feature it uses](#every-stellar-feature-it-uses): Protocol 30 ML-DSA, Protocol 28 executable references and x402-style payments in one vault |
-| **Market fit** (25): who is it for, would they use it? | [The problem](#the-problem); the "What it means" box above; [Who it is for](#who-it-is-for), four segments, each matched to the feature it needs; [Business model](#business-model) with proposed pricing; [Path to production](#path-to-production). We have no users yet; see [Traction](#traction). |
+| **Market fit** (25): who is it for, would they use it? | [The problem](#the-problem); the "What it means" box above; [Who it is for](#who-it-is-for), four segments, each matched to the feature it needs; [Business model](#business-model) with proposed pricing; [Path to production](#path-to-production). No users yet; outside testers' feedback is in [Traction](#traction). |
 | **Code quality** (20): would another developer trust it? | 41 contract tests; [How it works](#how-it-works) with every entrypoint and error code; signed-action digests defined once per side ([`lib.rs`](contracts/bastione-vault/src/lib.rs) `d_*`, [`digest.ts`](apps/web/src/lib/digest.ts)); [`AGENTS.md`](AGENTS.md) |
 
 ## Status
@@ -110,7 +110,19 @@ Needs Node.js 22+ and pnpm; no keys. CI runs step 2 on every push and every day.
 
 ## Traction
 
-None yet. Every vault on the factory was deployed by our own tests and demo runs. We have no users, partners or pilots to report. The segments we will approach first are in [Who it is for](#who-it-is-for).
+**No users, partners or pilots yet.** Most vaults on the factory were deployed by our own tests and demo runs. Since the hosted app went live on 26 Dec 2026 we have asked people to try it and report back. Every response is below, quoted with permission, including the negatives.
+
+| Tester | Date | What they ran | Result | Rating | In their words |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Kalu | 26 Dec 2026 | Hosted app in Chrome: deploy Vault A, agent transfer of 25 XLM, 90 XLM attempt, Quantum Lock | All passed: 25 XLM sent with 75 left in the daily budget; 90 XLM refused with `ExceedsDailyLimit`; after Quantum Lock a classical signature refused with `QuantumLocked` | 9/10 | "Blockchain-enforced spending limits are especially compelling because teams can delegate payments without giving agents unrestricted control over their treasury." |
+
+What testers told us to fix, and what we did:
+
+| Feedback | Fix |
+| :--- | :--- |
+| Kalu: the instructions should say to press **Add agent and set policy** before sending, and **Quantum Lock** is on the **Lock and recovery** page, not **Signers** | Fixed in the [90-second check](#check-it-yourself-in-90-seconds) and the tester message on 26 Dec 2026 |
+
+Testers report their own results; we did not receive their vault addresses, so their transactions are not linked here. The segments we will approach first are in [Who it is for](#who-it-is-for).
 
 ## Who it is for
 
