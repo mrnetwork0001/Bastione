@@ -17,11 +17,11 @@ Every Stellar account today is controlled by an Ed25519 key, and a large enough 
 >
 > A fund administrator deploys a vault and moves the fund's USDC into it. They give the billing agent a one-hour session: 100 XLM a day, 90 per payment, 10 for API calls, only to listed recipients. The agent pays invoices and paid APIs on its own; a payment over 90 XLM, a 101st XLM in a day or an unlisted recipient is refused by the contract, not by the agent's code. When the team is ready, they press **Quantum Lock**: from then on no Ed25519 key, not even the original root, can move a cent. Every payment needs two of their three ML-DSA-65 keys. If a key is stolen, one guardian freezes the vault at once; two of the three install a new root and lift the freeze.
 
-**[Run it now](#run-it-yourself)** · [Check every number](#check-it-yourself-in-90-seconds) · [For judges](#for-the-judges) · [What is not real](#what-is-real-and-what-is-not) · Demo video: none yet
+**[Live app: bastione.vercel.app](https://bastione.vercel.app/)** · [Run it locally](#run-it-yourself) · [Check every number](#check-it-yourself-in-90-seconds) · [For judges](#for-the-judges) · [What is not real](#what-is-real-and-what-is-not) · Demo video: none yet
 
 | | |
 | :--- | :--- |
-| **Use it now** | `pnpm install && pnpm dev`, then http://localhost:5173 → **Launch App**. No wallet, no keys, no environment variables. There is no hosted copy. |
+| **Use it now** | **https://bastione.vercel.app/** → **Launch App**, on Stellar Testnet. Or run it locally: `pnpm install && pnpm dev`, then http://localhost:5173. No wallet, no keys, no environment variables. |
 | **For judges** | [Judged on → where to see it](#for-the-judges), and `pnpm verify:testnet` re-checks every on-chain claim in this file with no keys. |
 | **Demo video** | Not recorded. |
 | **Built for** | Teams that hold tokenized funds, treasuries or stablecoins on Stellar and want delegated, budgeted spending without a single classical point of failure. |
@@ -77,7 +77,7 @@ Not measured: confirmation latency, and any use by anyone outside the team.
 
 ## Check it yourself in 90 seconds
 
-1. **In the app:** `pnpm install && pnpm dev`, open http://localhost:5173, press **Launch App**, then **Fund** and **Deploy Vault A**. On the **Agents** page press **Send** (25 XLM goes through) and **Try 90 XLM** (the network refuses it with `ExceedsDailyLimit`). No wallet, no sign-up.
+1. **In the app:** open https://bastione.vercel.app/ (or run `pnpm install && pnpm dev` and open http://localhost:5173), press **Launch App**, then **Fund** and **Deploy Vault A**. On the **Agents** page press **Send** (25 XLM goes through) and **Try 90 XLM** (the network refuses it with `ExceedsDailyLimit`). No wallet, no sign-up.
 2. **Re-check every on-chain claim:** `pnpm verify:testnet` confirms the four contract instances exist, both versions of the vault code are uploaded, every vault runs the code the factory points at, every locked vault refuses the classical key, all 24 end-to-end transactions succeeded, and that this README and the app list the same contract IDs. It prints one line per check and exits non-zero on any failure.
 3. **Look at one transaction on a public explorer:** the Quantum Lock, [`bdee931b…`](https://stellar.expert/explorer/testnet/tx/bdee931b176936b6277ed95c48d2b91705ad81b927e201dc47c7137d382618fc), and the 2-of-2 ML-DSA-65 transfer after it, [`f05f7b3d…`](https://stellar.expert/explorer/testnet/tx/f05f7b3d10a19040c1519a314c8e0546c3a320d533bb08d5bda0ff5c2c05e74c).
 
@@ -104,7 +104,8 @@ Needs Node.js 22+ and pnpm; no keys. CI runs step 2 on every push and every day.
 | Passkey with a physical authenticator | ✅ registered and approved a 3 XLM transfer from Chrome on a Mac on 26 Dec 2026: [`6fe437fe…`](https://stellar.expert/explorer/testnet/tx/6fe437fee9fbe48c795dfe31ecd08a78fca506601d5fa22f88e9e7eeff726e51), [`48e569c4…`](https://stellar.expert/explorer/testnet/tx/48e569c4a1754b14d26e526afbefeb032f0587804459341d65a51668011f189b) |
 | Browser wallets (Varial, xBull, Rabet, Hana) | ⚠️ picker tested with no extension installed; connecting is untested |
 | Governed (canary) upgrade from the workbench buttons | ✅ clicked through on a separate fresh deployment (needs its own admin key, so not on the public one) |
-| Hosted demo, demo video | ❌ not yet |
+| Hosted demo | ✅ https://bastione.vercel.app/, the same build as the repo; every workbench step 1 to 11 and the scanner passed on it on 26 Dec 2026 |
+| Demo video | ❌ not yet |
 | Mainnet, security audit | ❌ not yet |
 
 ## Traction
