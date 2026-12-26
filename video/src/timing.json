@@ -1,0 +1,2578 @@
+{
+ "fps": 30,
+ "totalFrames": 5250,
+ "bpm": 127,
+ "beats": [
+  4,
+  18,
+  32,
+  46,
+  61,
+  75,
+  89,
+  103,
+  117,
+  131,
+  146,
+  160,
+  174,
+  188,
+  202,
+  216,
+  231,
+  245,
+  259,
+  273,
+  287,
+  302,
+  316,
+  330,
+  344,
+  358,
+  372,
+  387,
+  401,
+  415,
+  429,
+  443,
+  457,
+  472,
+  486,
+  500,
+  514,
+  528,
+  542,
+  557,
+  571,
+  585,
+  599,
+  613,
+  628,
+  642,
+  656,
+  670,
+  684,
+  698,
+  713,
+  727,
+  741,
+  755,
+  769,
+  783,
+  798,
+  812,
+  826,
+  840,
+  854,
+  868,
+  883,
+  897,
+  911,
+  925,
+  939,
+  954,
+  968,
+  982,
+  996,
+  1010,
+  1024,
+  1039,
+  1053,
+  1067,
+  1081,
+  1095,
+  1109,
+  1124,
+  1138,
+  1152,
+  1166,
+  1180,
+  1194,
+  1209,
+  1223,
+  1237,
+  1251,
+  1265,
+  1279,
+  1294,
+  1308,
+  1322,
+  1336,
+  1350,
+  1365,
+  1379,
+  1393,
+  1407,
+  1421,
+  1435,
+  1450,
+  1464,
+  1478,
+  1492,
+  1506,
+  1520,
+  1535,
+  1549,
+  1563,
+  1577,
+  1591,
+  1605,
+  1620,
+  1634,
+  1648,
+  1662,
+  1676,
+  1691,
+  1705,
+  1719,
+  1733,
+  1747,
+  1761,
+  1776,
+  1790,
+  1804,
+  1818,
+  1832,
+  1846,
+  1861,
+  1875,
+  1889,
+  1903,
+  1917,
+  1931,
+  1946,
+  1960,
+  1974,
+  1988,
+  2002,
+  2016,
+  2031,
+  2045,
+  2059,
+  2073,
+  2087,
+  2102,
+  2116,
+  2130,
+  2144,
+  2158,
+  2172,
+  2187,
+  2201,
+  2215,
+  2229,
+  2243,
+  2257,
+  2272,
+  2286,
+  2300,
+  2314,
+  2328,
+  2342,
+  2357,
+  2371,
+  2385,
+  2399,
+  2413,
+  2428,
+  2442,
+  2456,
+  2470,
+  2484,
+  2498,
+  2513,
+  2527,
+  2541,
+  2555,
+  2569,
+  2583,
+  2598,
+  2612,
+  2626,
+  2640,
+  2654,
+  2668,
+  2683,
+  2697,
+  2711,
+  2725,
+  2739,
+  2754,
+  2768,
+  2782,
+  2796,
+  2810,
+  2824,
+  2839,
+  2853,
+  2867,
+  2881,
+  2895,
+  2909,
+  2924,
+  2938,
+  2952,
+  2966,
+  2980,
+  2994,
+  3009,
+  3023,
+  3037,
+  3051,
+  3065,
+  3079,
+  3094,
+  3108,
+  3122,
+  3136,
+  3150,
+  3165,
+  3179,
+  3193,
+  3207,
+  3221,
+  3235,
+  3250,
+  3264,
+  3278,
+  3292,
+  3306,
+  3320,
+  3335,
+  3349,
+  3363,
+  3377,
+  3391,
+  3405,
+  3420,
+  3434,
+  3448,
+  3462,
+  3476,
+  3491,
+  3505,
+  3519,
+  3533,
+  3547,
+  3561,
+  3576,
+  3590,
+  3604,
+  3618,
+  3632,
+  3646,
+  3661,
+  3675,
+  3689,
+  3703,
+  3717,
+  3731,
+  3746,
+  3760,
+  3774,
+  3788,
+  3802,
+  3816,
+  3831,
+  3845,
+  3859,
+  3873,
+  3887,
+  3902,
+  3916,
+  3930,
+  3944,
+  3958,
+  3972,
+  3987,
+  4001,
+  4015,
+  4029,
+  4043,
+  4057,
+  4072,
+  4086,
+  4100,
+  4114,
+  4128,
+  4142,
+  4157,
+  4171,
+  4185,
+  4199,
+  4213,
+  4228,
+  4242,
+  4256,
+  4270,
+  4284,
+  4298,
+  4313,
+  4327,
+  4341,
+  4355,
+  4369,
+  4383,
+  4398,
+  4412,
+  4426,
+  4440,
+  4454,
+  4468,
+  4483,
+  4497,
+  4511,
+  4525,
+  4539,
+  4554,
+  4568,
+  4582,
+  4596,
+  4610,
+  4624,
+  4639,
+  4653,
+  4667,
+  4681,
+  4695,
+  4709,
+  4724,
+  4738,
+  4752,
+  4766,
+  4780,
+  4794,
+  4809,
+  4823,
+  4837,
+  4851,
+  4865,
+  4879,
+  4894,
+  4908,
+  4922,
+  4936,
+  4950,
+  4965,
+  4979,
+  4993,
+  5007,
+  5021,
+  5035,
+  5050,
+  5064,
+  5078,
+  5092,
+  5106,
+  5120,
+  5135,
+  5149,
+  5163,
+  5177,
+  5191,
+  5205,
+  5220,
+  5234,
+  5248
+ ],
+ "music": {
+  "file": "audio/music.mp3",
+  "source": "elevenlabs-music"
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "from": 0,
+   "durationInFrames": 330,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Meet Elena. She runs the treasury of a tokenized fund on Stellar. Millions of dollars in tokenized treasuries, and every one of them answers to a single key.",
+     "file": "audio/vo/open_0.mp3",
+     "startFrame": 8,
+     "durationFrames": 282,
+     "words": [
+      {
+       "word": "Meet",
+       "start": 8,
+       "end": 16
+      },
+      {
+       "word": "Elena.",
+       "start": 18,
+       "end": 34
+      },
+      {
+       "word": "She",
+       "start": 44,
+       "end": 48
+      },
+      {
+       "word": "runs",
+       "start": 50,
+       "end": 57
+      },
+      {
+       "word": "the",
+       "start": 59,
+       "end": 61
+      },
+      {
+       "word": "treasury",
+       "start": 63,
+       "end": 74
+      },
+      {
+       "word": "of",
+       "start": 75,
+       "end": 77
+      },
+      {
+       "word": "a",
+       "start": 78,
+       "end": 79
+      },
+      {
+       "word": "tokenized",
+       "start": 80,
+       "end": 96
+      },
+      {
+       "word": "fund",
+       "start": 98,
+       "end": 106
+      },
+      {
+       "word": "on",
+       "start": 108,
+       "end": 110
+      },
+      {
+       "word": "Stellar.",
+       "start": 112,
+       "end": 129
+      },
+      {
+       "word": "Millions",
+       "start": 143,
+       "end": 155
+      },
+      {
+       "word": "of",
+       "start": 156,
+       "end": 158
+      },
+      {
+       "word": "dollars",
+       "start": 160,
+       "end": 169
+      },
+      {
+       "word": "in",
+       "start": 170,
+       "end": 172
+      },
+      {
+       "word": "tokenized",
+       "start": 174,
+       "end": 189
+      },
+      {
+       "word": "treasuries,",
+       "start": 190,
+       "end": 206
+      },
+      {
+       "word": "and",
+       "start": 210,
+       "end": 214
+      },
+      {
+       "word": "every",
+       "start": 216,
+       "end": 222
+      },
+      {
+       "word": "one",
+       "start": 223,
+       "end": 227
+      },
+      {
+       "word": "of",
+       "start": 228,
+       "end": 230
+      },
+      {
+       "word": "them",
+       "start": 231,
+       "end": 235
+      },
+      {
+       "word": "answers",
+       "start": 237,
+       "end": 249
+      },
+      {
+       "word": "to",
+       "start": 250,
+       "end": 252
+      },
+      {
+       "word": "a",
+       "start": 254,
+       "end": 255
+      },
+      {
+       "word": "single",
+       "start": 256,
+       "end": 266
+      },
+      {
+       "word": "key.",
+       "start": 268,
+       "end": 289
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "from": 330,
+   "durationInFrames": 658,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "That key is Ed25519, like every Stellar account. A large enough quantum computer could work it out from the public address, and attackers can record today and break it later. Meanwhile, her team wants AI agents to pay invoices and APIs. Today, that means handing a bot the keys to the treasury.",
+     "file": "audio/vo/problem_0.mp3",
+     "startFrame": 338,
+     "durationFrames": 595,
+     "words": [
+      {
+       "word": "That",
+       "start": 338,
+       "end": 346
+      },
+      {
+       "word": "key",
+       "start": 348,
+       "end": 355
+      },
+      {
+       "word": "is",
+       "start": 358,
+       "end": 361
+      },
+      {
+       "word": "Ed25519,",
+       "start": 363,
+       "end": 418
+      },
+      {
+       "word": "like",
+       "start": 424,
+       "end": 429
+      },
+      {
+       "word": "every",
+       "start": 431,
+       "end": 439
+      },
+      {
+       "word": "Stellar",
+       "start": 440,
+       "end": 450
+      },
+      {
+       "word": "account.",
+       "start": 451,
+       "end": 468
+      },
+      {
+       "word": "A",
+       "start": 481,
+       "end": 484
+      },
+      {
+       "word": "large",
+       "start": 486,
+       "end": 493
+      },
+      {
+       "word": "enough",
+       "start": 494,
+       "end": 501
+      },
+      {
+       "word": "quantum",
+       "start": 502,
+       "end": 513
+      },
+      {
+       "word": "computer",
+       "start": 514,
+       "end": 531
+      },
+      {
+       "word": "could",
+       "start": 533,
+       "end": 538
+      },
+      {
+       "word": "work",
+       "start": 540,
+       "end": 546
+      },
+      {
+       "word": "it",
+       "start": 547,
+       "end": 549
+      },
+      {
+       "word": "out",
+       "start": 550,
+       "end": 555
+      },
+      {
+       "word": "from",
+       "start": 556,
+       "end": 560
+      },
+      {
+       "word": "the",
+       "start": 561,
+       "end": 563
+      },
+      {
+       "word": "public",
+       "start": 564,
+       "end": 573
+      },
+      {
+       "word": "address,",
+       "start": 575,
+       "end": 594
+      },
+      {
+       "word": "and",
+       "start": 603,
+       "end": 607
+      },
+      {
+       "word": "attackers",
+       "start": 609,
+       "end": 621
+      },
+      {
+       "word": "can",
+       "start": 623,
+       "end": 626
+      },
+      {
+       "word": "record",
+       "start": 627,
+       "end": 638
+      },
+      {
+       "word": "today",
+       "start": 639,
+       "end": 651
+      },
+      {
+       "word": "and",
+       "start": 653,
+       "end": 657
+      },
+      {
+       "word": "break",
+       "start": 659,
+       "end": 665
+      },
+      {
+       "word": "it",
+       "start": 666,
+       "end": 669
+      },
+      {
+       "word": "later.",
+       "start": 670,
+       "end": 687
+      },
+      {
+       "word": "Meanwhile,",
+       "start": 703,
+       "end": 721
+      },
+      {
+       "word": "her",
+       "start": 724,
+       "end": 727
+      },
+      {
+       "word": "team",
+       "start": 729,
+       "end": 734
+      },
+      {
+       "word": "wants",
+       "start": 736,
+       "end": 742
+      },
+      {
+       "word": "AI",
+       "start": 744,
+       "end": 754
+      },
+      {
+       "word": "agents",
+       "start": 756,
+       "end": 766
+      },
+      {
+       "word": "to",
+       "start": 767,
+       "end": 769
+      },
+      {
+       "word": "pay",
+       "start": 771,
+       "end": 776
+      },
+      {
+       "word": "invoices",
+       "start": 778,
+       "end": 795
+      },
+      {
+       "word": "and",
+       "start": 797,
+       "end": 800
+      },
+      {
+       "word": "APIs.",
+       "start": 802,
+       "end": 828
+      },
+      {
+       "word": "Today,",
+       "start": 841,
+       "end": 852
+      },
+      {
+       "word": "that",
+       "start": 853,
+       "end": 857
+      },
+      {
+       "word": "means",
+       "start": 859,
+       "end": 865
+      },
+      {
+       "word": "handing",
+       "start": 867,
+       "end": 876
+      },
+      {
+       "word": "a",
+       "start": 878,
+       "end": 878
+      },
+      {
+       "word": "bot",
+       "start": 880,
+       "end": 887
+      },
+      {
+       "word": "the",
+       "start": 888,
+       "end": 890
+      },
+      {
+       "word": "keys",
+       "start": 891,
+       "end": 899
+      },
+      {
+       "word": "to",
+       "start": 901,
+       "end": 902
+      },
+      {
+       "word": "the",
+       "start": 904,
+       "end": 906
+      },
+      {
+       "word": "treasury.",
+       "start": 907,
+       "end": 933
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "from": 988,
+   "durationInFrames": 180,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "This is Bastione. The post-quantum smart treasury for Stellar.",
+     "file": "audio/vo/turn_0.mp3",
+     "startFrame": 996,
+     "durationFrames": 127,
+     "words": [
+      {
+       "word": "This",
+       "start": 996,
+       "end": 1003
+      },
+      {
+       "word": "is",
+       "start": 1005,
+       "end": 1007
+      },
+      {
+       "word": "Bastione.",
+       "start": 1009,
+       "end": 1036
+      },
+      {
+       "word": "The",
+       "start": 1041,
+       "end": 1044
+      },
+      {
+       "word": "post-quantum",
+       "start": 1046,
+       "end": 1067
+      },
+      {
+       "word": "smart",
+       "start": 1070,
+       "end": 1079
+      },
+      {
+       "word": "treasury",
+       "start": 1080,
+       "end": 1092
+      },
+      {
+       "word": "for",
+       "start": 1094,
+       "end": 1097
+      },
+      {
+       "word": "Stellar.",
+       "start": 1098,
+       "end": 1123
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "from": 1168,
+   "durationInFrames": 523,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Why Stellar? Tokenized funds and treasuries on Stellar grew from seven hundred and eighty-five million dollars to more than five billion this year. And Protocol 30 added native ML-DSA signature checks, the post-quantum standard from NIST. Bastione puts them to work.",
+     "file": "audio/vo/why_0.mp3",
+     "startFrame": 1176,
+     "durationFrames": 503,
+     "words": [
+      {
+       "word": "Why",
+       "start": 1176,
+       "end": 1184
+      },
+      {
+       "word": "Stellar?",
+       "start": 1186,
+       "end": 1202
+      },
+      {
+       "word": "Tokenized",
+       "start": 1209,
+       "end": 1227
+      },
+      {
+       "word": "funds",
+       "start": 1229,
+       "end": 1238
+      },
+      {
+       "word": "and",
+       "start": 1239,
+       "end": 1241
+      },
+      {
+       "word": "treasuries",
+       "start": 1243,
+       "end": 1255
+      },
+      {
+       "word": "on",
+       "start": 1257,
+       "end": 1259
+      },
+      {
+       "word": "Stellar",
+       "start": 1261,
+       "end": 1272
+      },
+      {
+       "word": "grew",
+       "start": 1274,
+       "end": 1280
+      },
+      {
+       "word": "from",
+       "start": 1282,
+       "end": 1286
+      },
+      {
+       "word": "seven",
+       "start": 1288,
+       "end": 1296
+      },
+      {
+       "word": "hundred",
+       "start": 1297,
+       "end": 1305
+      },
+      {
+       "word": "and",
+       "start": 1306,
+       "end": 1308
+      },
+      {
+       "word": "eighty-five",
+       "start": 1309,
+       "end": 1323
+      },
+      {
+       "word": "million",
+       "start": 1324,
+       "end": 1332
+      },
+      {
+       "word": "dollars",
+       "start": 1333,
+       "end": 1345
+      },
+      {
+       "word": "to",
+       "start": 1356,
+       "end": 1360
+      },
+      {
+       "word": "more",
+       "start": 1361,
+       "end": 1365
+      },
+      {
+       "word": "than",
+       "start": 1366,
+       "end": 1369
+      },
+      {
+       "word": "five",
+       "start": 1371,
+       "end": 1379
+      },
+      {
+       "word": "billion",
+       "start": 1381,
+       "end": 1391
+      },
+      {
+       "word": "this",
+       "start": 1392,
+       "end": 1396
+      },
+      {
+       "word": "year.",
+       "start": 1399,
+       "end": 1412
+      },
+      {
+       "word": "And",
+       "start": 1430,
+       "end": 1434
+      },
+      {
+       "word": "Protocol",
+       "start": 1435,
+       "end": 1449
+      },
+      {
+       "word": "30",
+       "start": 1451,
+       "end": 1461
+      },
+      {
+       "word": "added",
+       "start": 1466,
+       "end": 1474
+      },
+      {
+       "word": "native",
+       "start": 1476,
+       "end": 1487
+      },
+      {
+       "word": "ML-DSA",
+       "start": 1489,
+       "end": 1514
+      },
+      {
+       "word": "signature",
+       "start": 1516,
+       "end": 1530
+      },
+      {
+       "word": "checks,",
+       "start": 1531,
+       "end": 1546
+      },
+      {
+       "word": "the",
+       "start": 1550,
+       "end": 1553
+      },
+      {
+       "word": "post-quantum",
+       "start": 1555,
+       "end": 1574
+      },
+      {
+       "word": "standard",
+       "start": 1576,
+       "end": 1588
+      },
+      {
+       "word": "from",
+       "start": 1589,
+       "end": 1594
+      },
+      {
+       "word": "NIST.",
+       "start": 1596,
+       "end": 1612
+      },
+      {
+       "word": "Bastione",
+       "start": 1624,
+       "end": 1642
+      },
+      {
+       "word": "puts",
+       "start": 1643,
+       "end": 1649
+      },
+      {
+       "word": "them",
+       "start": 1650,
+       "end": 1654
+      },
+      {
+       "word": "to",
+       "start": 1655,
+       "end": 1657
+      },
+      {
+       "word": "work.",
+       "start": 1659,
+       "end": 1679
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deploy",
+   "from": 1691,
+   "durationInFrames": 360,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "This is the live app, on Stellar Testnet. No wallet, no sign-up. Fund the keys from Friendbot, and deploy a vault: a real Soroban contract, holding two hundred XLM.",
+     "file": "audio/vo/deploy_0.mp3",
+     "startFrame": 1699,
+     "durationFrames": 338,
+     "words": [
+      {
+       "word": "This",
+       "start": 1699,
+       "end": 1706
+      },
+      {
+       "word": "is",
+       "start": 1708,
+       "end": 1710
+      },
+      {
+       "word": "the",
+       "start": 1712,
+       "end": 1714
+      },
+      {
+       "word": "live",
+       "start": 1716,
+       "end": 1723
+      },
+      {
+       "word": "app,",
+       "start": 1725,
+       "end": 1732
+      },
+      {
+       "word": "on",
+       "start": 1733,
+       "end": 1737
+      },
+      {
+       "word": "Stellar",
+       "start": 1739,
+       "end": 1749
+      },
+      {
+       "word": "Testnet.",
+       "start": 1750,
+       "end": 1769
+      },
+      {
+       "word": "No",
+       "start": 1782,
+       "end": 1786
+      },
+      {
+       "word": "wallet,",
+       "start": 1789,
+       "end": 1800
+      },
+      {
+       "word": "no",
+       "start": 1802,
+       "end": 1806
+      },
+      {
+       "word": "sign-up.",
+       "start": 1808,
+       "end": 1825
+      },
+      {
+       "word": "Fund",
+       "start": 1834,
+       "end": 1842
+      },
+      {
+       "word": "the",
+       "start": 1844,
+       "end": 1846
+      },
+      {
+       "word": "keys",
+       "start": 1847,
+       "end": 1855
+      },
+      {
+       "word": "from",
+       "start": 1857,
+       "end": 1861
+      },
+      {
+       "word": "Friendbot,",
+       "start": 1863,
+       "end": 1882
+      },
+      {
+       "word": "and",
+       "start": 1884,
+       "end": 1888
+      },
+      {
+       "word": "deploy",
+       "start": 1890,
+       "end": 1899
+      },
+      {
+       "word": "a",
+       "start": 1900,
+       "end": 1901
+      },
+      {
+       "word": "vault:",
+       "start": 1902,
+       "end": 1916
+      },
+      {
+       "word": "a",
+       "start": 1927,
+       "end": 1929
+      },
+      {
+       "word": "real",
+       "start": 1932,
+       "end": 1940
+      },
+      {
+       "word": "Soroban",
+       "start": 1942,
+       "end": 1956
+      },
+      {
+       "word": "contract,",
+       "start": 1958,
+       "end": 1976
+      },
+      {
+       "word": "holding",
+       "start": 1980,
+       "end": 1989
+      },
+      {
+       "word": "two",
+       "start": 1991,
+       "end": 1995
+      },
+      {
+       "word": "hundred",
+       "start": 1997,
+       "end": 2005
+      },
+      {
+       "word": "XLM.",
+       "start": 2007,
+       "end": 2036
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "agent",
+   "from": 2051,
+   "durationInFrames": 480,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Now give the billing agent a budget. A hundred XLM a day, ninety per payment. It pays twenty-five. Then it tries ninety more, over the daily limit. The contract refuses. Not the agent's code. The chain.",
+     "file": "audio/vo/agent_0.mp3",
+     "startFrame": 2059,
+     "durationFrames": 442,
+     "words": [
+      {
+       "word": "Now",
+       "start": 2059,
+       "end": 2065
+      },
+      {
+       "word": "give",
+       "start": 2067,
+       "end": 2072
+      },
+      {
+       "word": "the",
+       "start": 2073,
+       "end": 2075
+      },
+      {
+       "word": "billing",
+       "start": 2076,
+       "end": 2083
+      },
+      {
+       "word": "agent",
+       "start": 2085,
+       "end": 2093
+      },
+      {
+       "word": "a",
+       "start": 2095,
+       "end": 2096
+      },
+      {
+       "word": "budget.",
+       "start": 2097,
+       "end": 2114
+      },
+      {
+       "word": "A",
+       "start": 2122,
+       "end": 2124
+      },
+      {
+       "word": "hundred",
+       "start": 2127,
+       "end": 2135
+      },
+      {
+       "word": "XLM",
+       "start": 2138,
+       "end": 2152
+      },
+      {
+       "word": "a",
+       "start": 2153,
+       "end": 2154
+      },
+      {
+       "word": "day,",
+       "start": 2156,
+       "end": 2169
+      },
+      {
+       "word": "ninety",
+       "start": 2174,
+       "end": 2183
+      },
+      {
+       "word": "per",
+       "start": 2184,
+       "end": 2188
+      },
+      {
+       "word": "payment.",
+       "start": 2189,
+       "end": 2207
+      },
+      {
+       "word": "It",
+       "start": 2216,
+       "end": 2221
+      },
+      {
+       "word": "pays",
+       "start": 2222,
+       "end": 2229
+      },
+      {
+       "word": "twenty-five.",
+       "start": 2231,
+       "end": 2259
+      },
+      {
+       "word": "Then",
+       "start": 2270,
+       "end": 2275
+      },
+      {
+       "word": "it",
+       "start": 2277,
+       "end": 2279
+      },
+      {
+       "word": "tries",
+       "start": 2279,
+       "end": 2287
+      },
+      {
+       "word": "ninety",
+       "start": 2290,
+       "end": 2299
+      },
+      {
+       "word": "more,",
+       "start": 2300,
+       "end": 2313
+      },
+      {
+       "word": "over",
+       "start": 2317,
+       "end": 2323
+      },
+      {
+       "word": "the",
+       "start": 2325,
+       "end": 2327
+      },
+      {
+       "word": "daily",
+       "start": 2329,
+       "end": 2337
+      },
+      {
+       "word": "limit.",
+       "start": 2338,
+       "end": 2353
+      },
+      {
+       "word": "The",
+       "start": 2377,
+       "end": 2381
+      },
+      {
+       "word": "contract",
+       "start": 2383,
+       "end": 2397
+      },
+      {
+       "word": "refuses.",
+       "start": 2398,
+       "end": 2419
+      },
+      {
+       "word": "Not",
+       "start": 2424,
+       "end": 2430
+      },
+      {
+       "word": "the",
+       "start": 2431,
+       "end": 2433
+      },
+      {
+       "word": "agent's",
+       "start": 2435,
+       "end": 2447
+      },
+      {
+       "word": "code.",
+       "start": 2448,
+       "end": 2464
+      },
+      {
+       "word": "The",
+       "start": 2473,
+       "end": 2477
+      },
+      {
+       "word": "chain.",
+       "start": 2479,
+       "end": 2501
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "paid",
+   "from": 2531,
+   "durationInFrames": 270,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Paid API calls work the same way. The payment and its receipt land in one transaction, and a reused receipt is refused.",
+     "file": "audio/vo/paid_0.mp3",
+     "startFrame": 2539,
+     "durationFrames": 244,
+     "words": [
+      {
+       "word": "Paid",
+       "start": 2539,
+       "end": 2549
+      },
+      {
+       "word": "API",
+       "start": 2552,
+       "end": 2564
+      },
+      {
+       "word": "calls",
+       "start": 2567,
+       "end": 2577
+      },
+      {
+       "word": "work",
+       "start": 2579,
+       "end": 2586
+      },
+      {
+       "word": "the",
+       "start": 2588,
+       "end": 2590
+      },
+      {
+       "word": "same",
+       "start": 2591,
+       "end": 2598
+      },
+      {
+       "word": "way.",
+       "start": 2599,
+       "end": 2613
+      },
+      {
+       "word": "The",
+       "start": 2624,
+       "end": 2628
+      },
+      {
+       "word": "payment",
+       "start": 2630,
+       "end": 2641
+      },
+      {
+       "word": "and",
+       "start": 2642,
+       "end": 2644
+      },
+      {
+       "word": "its",
+       "start": 2646,
+       "end": 2649
+      },
+      {
+       "word": "receipt",
+       "start": 2652,
+       "end": 2662
+      },
+      {
+       "word": "land",
+       "start": 2665,
+       "end": 2673
+      },
+      {
+       "word": "in",
+       "start": 2675,
+       "end": 2677
+      },
+      {
+       "word": "one",
+       "start": 2679,
+       "end": 2685
+      },
+      {
+       "word": "transaction,",
+       "start": 2686,
+       "end": 2709
+      },
+      {
+       "word": "and",
+       "start": 2714,
+       "end": 2718
+      },
+      {
+       "word": "a",
+       "start": 2720,
+       "end": 2721
+      },
+      {
+       "word": "reused",
+       "start": 2723,
+       "end": 2736
+      },
+      {
+       "word": "receipt",
+       "start": 2738,
+       "end": 2748
+      },
+      {
+       "word": "is",
+       "start": 2750,
+       "end": 2753
+      },
+      {
+       "word": "refused.",
+       "start": 2755,
+       "end": 2783
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "signers",
+   "from": 2801,
+   "durationInFrames": 238,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Next, the keys. Add an ML-DSA root key, require two of two, and appoint three guardians.",
+     "file": "audio/vo/signers_0.mp3",
+     "startFrame": 2809,
+     "durationFrames": 186,
+     "words": [
+      {
+       "word": "Next,",
+       "start": 2809,
+       "end": 2820
+      },
+      {
+       "word": "the",
+       "start": 2821,
+       "end": 2824
+      },
+      {
+       "word": "keys.",
+       "start": 2826,
+       "end": 2841
+      },
+      {
+       "word": "Add",
+       "start": 2849,
+       "end": 2855
+      },
+      {
+       "word": "an",
+       "start": 2856,
+       "end": 2858
+      },
+      {
+       "word": "ML-DSA",
+       "start": 2860,
+       "end": 2883
+      },
+      {
+       "word": "root",
+       "start": 2885,
+       "end": 2892
+      },
+      {
+       "word": "key,",
+       "start": 2894,
+       "end": 2905
+      },
+      {
+       "word": "require",
+       "start": 2910,
+       "end": 2921
+      },
+      {
+       "word": "two",
+       "start": 2923,
+       "end": 2927
+      },
+      {
+       "word": "of",
+       "start": 2929,
+       "end": 2931
+      },
+      {
+       "word": "two,",
+       "start": 2933,
+       "end": 2942
+      },
+      {
+       "word": "and",
+       "start": 2943,
+       "end": 2947
+      },
+      {
+       "word": "appoint",
+       "start": 2948,
+       "end": 2957
+      },
+      {
+       "word": "three",
+       "start": 2958,
+       "end": 2965
+      },
+      {
+       "word": "guardians.",
+       "start": 2966,
+       "end": 2994
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lock",
+   "from": 3039,
+   "durationInFrames": 524,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Then, Quantum Lock. One transaction retires every classical signer, for good. The original Ed25519 key is refused. One signature short is refused. Two post-quantum signatures, checked on-chain, and the money moves.",
+     "file": "audio/vo/lock_0.mp3",
+     "startFrame": 3047,
+     "durationFrames": 496,
+     "words": [
+      {
+       "word": "Then,",
+       "start": 3047,
+       "end": 3060
+      },
+      {
+       "word": "Quantum",
+       "start": 3063,
+       "end": 3075
+      },
+      {
+       "word": "Lock.",
+       "start": 3077,
+       "end": 3090
+      },
+      {
+       "word": "One",
+       "start": 3105,
+       "end": 3111
+      },
+      {
+       "word": "transaction",
+       "start": 3112,
+       "end": 3131
+      },
+      {
+       "word": "retires",
+       "start": 3133,
+       "end": 3146
+      },
+      {
+       "word": "every",
+       "start": 3148,
+       "end": 3155
+      },
+      {
+       "word": "classical",
+       "start": 3156,
+       "end": 3170
+      },
+      {
+       "word": "signer,",
+       "start": 3172,
+       "end": 3185
+      },
+      {
+       "word": "for",
+       "start": 3186,
+       "end": 3190
+      },
+      {
+       "word": "good.",
+       "start": 3191,
+       "end": 3204
+      },
+      {
+       "word": "The",
+       "start": 3220,
+       "end": 3224
+      },
+      {
+       "word": "original",
+       "start": 3225,
+       "end": 3238
+      },
+      {
+       "word": "Ed25519",
+       "start": 3241,
+       "end": 3287
+      },
+      {
+       "word": "key",
+       "start": 3289,
+       "end": 3298
+      },
+      {
+       "word": "is",
+       "start": 3301,
+       "end": 3305
+      },
+      {
+       "word": "refused.",
+       "start": 3307,
+       "end": 3328
+      },
+      {
+       "word": "One",
+       "start": 3341,
+       "end": 3348
+      },
+      {
+       "word": "signature",
+       "start": 3349,
+       "end": 3364
+      },
+      {
+       "word": "short",
+       "start": 3365,
+       "end": 3375
+      },
+      {
+       "word": "is",
+       "start": 3377,
+       "end": 3381
+      },
+      {
+       "word": "refused.",
+       "start": 3383,
+       "end": 3404
+      },
+      {
+       "word": "Two",
+       "start": 3417,
+       "end": 3424
+      },
+      {
+       "word": "post-quantum",
+       "start": 3426,
+       "end": 3447
+      },
+      {
+       "word": "signatures,",
+       "start": 3449,
+       "end": 3468
+      },
+      {
+       "word": "checked",
+       "start": 3472,
+       "end": 3482
+      },
+      {
+       "word": "on-chain,",
+       "start": 3483,
+       "end": 3502
+      },
+      {
+       "word": "and",
+       "start": 3504,
+       "end": 3508
+      },
+      {
+       "word": "the",
+       "start": 3510,
+       "end": 3512
+      },
+      {
+       "word": "money",
+       "start": 3513,
+       "end": 3519
+      },
+      {
+       "word": "moves.",
+       "start": 3520,
+       "end": 3543
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recover",
+   "from": 3563,
+   "durationInFrames": 315,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "If a key is stolen, one guardian freezes the vault, and even the agent stops. Two of three guardians install a new root, and lift the freeze.",
+     "file": "audio/vo/recover_0.mp3",
+     "startFrame": 3571,
+     "durationFrames": 262,
+     "words": [
+      {
+       "word": "If",
+       "start": 3571,
+       "end": 3576
+      },
+      {
+       "word": "a",
+       "start": 3577,
+       "end": 3578
+      },
+      {
+       "word": "key",
+       "start": 3580,
+       "end": 3585
+      },
+      {
+       "word": "is",
+       "start": 3587,
+       "end": 3589
+      },
+      {
+       "word": "stolen,",
+       "start": 3591,
+       "end": 3608
+      },
+      {
+       "word": "one",
+       "start": 3611,
+       "end": 3617
+      },
+      {
+       "word": "guardian",
+       "start": 3619,
+       "end": 3630
+      },
+      {
+       "word": "freezes",
+       "start": 3633,
+       "end": 3645
+      },
+      {
+       "word": "the",
+       "start": 3646,
+       "end": 3648
+      },
+      {
+       "word": "vault,",
+       "start": 3649,
+       "end": 3661
+      },
+      {
+       "word": "and",
+       "start": 3664,
+       "end": 3668
+      },
+      {
+       "word": "even",
+       "start": 3670,
+       "end": 3675
+      },
+      {
+       "word": "the",
+       "start": 3677,
+       "end": 3679
+      },
+      {
+       "word": "agent",
+       "start": 3681,
+       "end": 3690
+      },
+      {
+       "word": "stops.",
+       "start": 3692,
+       "end": 3709
+      },
+      {
+       "word": "Two",
+       "start": 3718,
+       "end": 3725
+      },
+      {
+       "word": "of",
+       "start": 3727,
+       "end": 3729
+      },
+      {
+       "word": "three",
+       "start": 3731,
+       "end": 3737
+      },
+      {
+       "word": "guardians",
+       "start": 3738,
+       "end": 3752
+      },
+      {
+       "word": "install",
+       "start": 3754,
+       "end": 3766
+      },
+      {
+       "word": "a",
+       "start": 3767,
+       "end": 3768
+      },
+      {
+       "word": "new",
+       "start": 3770,
+       "end": 3774
+      },
+      {
+       "word": "root,",
+       "start": 3777,
+       "end": 3789
+      },
+      {
+       "word": "and",
+       "start": 3792,
+       "end": 3797
+      },
+      {
+       "word": "lift",
+       "start": 3799,
+       "end": 3805
+      },
+      {
+       "word": "the",
+       "start": 3806,
+       "end": 3809
+      },
+      {
+       "word": "freeze.",
+       "start": 3810,
+       "end": 3833
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fleet",
+   "from": 3878,
+   "durationInFrames": 241,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "And a firm running many vaults upgrades all of them in one governed transaction, behind a timelock and a canary.",
+     "file": "audio/vo/fleet_0.mp3",
+     "startFrame": 3886,
+     "durationFrames": 189,
+     "words": [
+      {
+       "word": "And",
+       "start": 3886,
+       "end": 3891
+      },
+      {
+       "word": "a",
+       "start": 3892,
+       "end": 3893
+      },
+      {
+       "word": "firm",
+       "start": 3895,
+       "end": 3902
+      },
+      {
+       "word": "running",
+       "start": 3903,
+       "end": 3910
+      },
+      {
+       "word": "many",
+       "start": 3912,
+       "end": 3917
+      },
+      {
+       "word": "vaults",
+       "start": 3919,
+       "end": 3928
+      },
+      {
+       "word": "upgrades",
+       "start": 3930,
+       "end": 3944
+      },
+      {
+       "word": "all",
+       "start": 3946,
+       "end": 3951
+      },
+      {
+       "word": "of",
+       "start": 3952,
+       "end": 3954
+      },
+      {
+       "word": "them",
+       "start": 3955,
+       "end": 3959
+      },
+      {
+       "word": "in",
+       "start": 3961,
+       "end": 3963
+      },
+      {
+       "word": "one",
+       "start": 3966,
+       "end": 3971
+      },
+      {
+       "word": "governed",
+       "start": 3973,
+       "end": 3981
+      },
+      {
+       "word": "transaction,",
+       "start": 3982,
+       "end": 4005
+      },
+      {
+       "word": "behind",
+       "start": 4015,
+       "end": 4024
+      },
+      {
+       "word": "a",
+       "start": 4025,
+       "end": 4026
+      },
+      {
+       "word": "timelock",
+       "start": 4028,
+       "end": 4042
+      },
+      {
+       "word": "and",
+       "start": 4043,
+       "end": 4046
+      },
+      {
+       "word": "a",
+       "start": 4048,
+       "end": 4049
+      },
+      {
+       "word": "canary.",
+       "start": 4050,
+       "end": 4074
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "from": 4119,
+   "durationInFrames": 487,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "It's all live, and you can check it. Five contracts on Testnet. Twenty-four end-to-end transactions. Fifteen refusals, exactly as designed. And a checker anyone can run, with no keys. Nine outside testers have tried it so far.",
+     "file": "audio/vo/proof_0.mp3",
+     "startFrame": 4127,
+     "durationFrames": 467,
+     "words": [
+      {
+       "word": "It's",
+       "start": 4127,
+       "end": 4134
+      },
+      {
+       "word": "all",
+       "start": 4135,
+       "end": 4140
+      },
+      {
+       "word": "live,",
+       "start": 4142,
+       "end": 4152
+      },
+      {
+       "word": "and",
+       "start": 4153,
+       "end": 4156
+      },
+      {
+       "word": "you",
+       "start": 4157,
+       "end": 4159
+      },
+      {
+       "word": "can",
+       "start": 4161,
+       "end": 4164
+      },
+      {
+       "word": "check",
+       "start": 4165,
+       "end": 4172
+      },
+      {
+       "word": "it.",
+       "start": 4174,
+       "end": 4182
+      },
+      {
+       "word": "Five",
+       "start": 4191,
+       "end": 4201
+      },
+      {
+       "word": "contracts",
+       "start": 4202,
+       "end": 4217
+      },
+      {
+       "word": "on",
+       "start": 4219,
+       "end": 4221
+      },
+      {
+       "word": "Testnet.",
+       "start": 4223,
+       "end": 4244
+      },
+      {
+       "word": "Twenty-four",
+       "start": 4253,
+       "end": 4273
+      },
+      {
+       "word": "end-to-end",
+       "start": 4276,
+       "end": 4292
+      },
+      {
+       "word": "transactions.",
+       "start": 4294,
+       "end": 4322
+      },
+      {
+       "word": "Fifteen",
+       "start": 4336,
+       "end": 4349
+      },
+      {
+       "word": "refusals,",
+       "start": 4351,
+       "end": 4372
+      },
+      {
+       "word": "exactly",
+       "start": 4376,
+       "end": 4391
+      },
+      {
+       "word": "as",
+       "start": 4392,
+       "end": 4394
+      },
+      {
+       "word": "designed.",
+       "start": 4397,
+       "end": 4416
+      },
+      {
+       "word": "And",
+       "start": 4422,
+       "end": 4426
+      },
+      {
+       "word": "a",
+       "start": 4428,
+       "end": 4429
+      },
+      {
+       "word": "checker",
+       "start": 4430,
+       "end": 4440
+      },
+      {
+       "word": "anyone",
+       "start": 4442,
+       "end": 4453
+      },
+      {
+       "word": "can",
+       "start": 4454,
+       "end": 4458
+      },
+      {
+       "word": "run,",
+       "start": 4460,
+       "end": 4469
+      },
+      {
+       "word": "with",
+       "start": 4470,
+       "end": 4475
+      },
+      {
+       "word": "no",
+       "start": 4477,
+       "end": 4481
+      },
+      {
+       "word": "keys.",
+       "start": 4483,
+       "end": 4500
+      },
+      {
+       "word": "Nine",
+       "start": 4512,
+       "end": 4522
+      },
+      {
+       "word": "outside",
+       "start": 4523,
+       "end": 4535
+      },
+      {
+       "word": "testers",
+       "start": 4536,
+       "end": 4549
+      },
+      {
+       "word": "have",
+       "start": 4550,
+       "end": 4553
+      },
+      {
+       "word": "tried",
+       "start": 4554,
+       "end": 4562
+      },
+      {
+       "word": "it",
+       "start": 4563,
+       "end": 4565
+      },
+      {
+       "word": "so",
+       "start": 4567,
+       "end": 4571
+      },
+      {
+       "word": "far.",
+       "start": 4573,
+       "end": 4594
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "from": 4606,
+   "durationInFrames": 330,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "The contracts are open source, and never take a cut of the money they guard. Teams will pay for the hosted console, from four hundred and ninety-nine dollars a month.",
+     "file": "audio/vo/money_0.mp3",
+     "startFrame": 4614,
+     "durationFrames": 276,
+     "words": [
+      {
+       "word": "The",
+       "start": 4614,
+       "end": 4619
+      },
+      {
+       "word": "contracts",
+       "start": 4620,
+       "end": 4635
+      },
+      {
+       "word": "are",
+       "start": 4636,
+       "end": 4638
+      },
+      {
+       "word": "open",
+       "start": 4640,
+       "end": 4648
+      },
+      {
+       "word": "source,",
+       "start": 4650,
+       "end": 4664
+      },
+      {
+       "word": "and",
+       "start": 4667,
+       "end": 4671
+      },
+      {
+       "word": "never",
+       "start": 4673,
+       "end": 4679
+      },
+      {
+       "word": "take",
+       "start": 4680,
+       "end": 4686
+      },
+      {
+       "word": "a",
+       "start": 4687,
+       "end": 4688
+      },
+      {
+       "word": "cut",
+       "start": 4690,
+       "end": 4695
+      },
+      {
+       "word": "of",
+       "start": 4697,
+       "end": 4698
+      },
+      {
+       "word": "the",
+       "start": 4699,
+       "end": 4701
+      },
+      {
+       "word": "money",
+       "start": 4703,
+       "end": 4709
+      },
+      {
+       "word": "they",
+       "start": 4710,
+       "end": 4714
+      },
+      {
+       "word": "guard.",
+       "start": 4716,
+       "end": 4731
+      },
+      {
+       "word": "Teams",
+       "start": 4749,
+       "end": 4759
+      },
+      {
+       "word": "will",
+       "start": 4760,
+       "end": 4764
+      },
+      {
+       "word": "pay",
+       "start": 4766,
+       "end": 4771
+      },
+      {
+       "word": "for",
+       "start": 4772,
+       "end": 4775
+      },
+      {
+       "word": "the",
+       "start": 4776,
+       "end": 4778
+      },
+      {
+       "word": "hosted",
+       "start": 4779,
+       "end": 4790
+      },
+      {
+       "word": "console,",
+       "start": 4792,
+       "end": 4811
+      },
+      {
+       "word": "from",
+       "start": 4815,
+       "end": 4820
+      },
+      {
+       "word": "four",
+       "start": 4823,
+       "end": 4829
+      },
+      {
+       "word": "hundred",
+       "start": 4830,
+       "end": 4838
+      },
+      {
+       "word": "and",
+       "start": 4839,
+       "end": 4841
+      },
+      {
+       "word": "ninety-nine",
+       "start": 4843,
+       "end": 4858
+      },
+      {
+       "word": "dollars",
+       "start": 4859,
+       "end": 4867
+      },
+      {
+       "word": "a",
+       "start": 4868,
+       "end": 4869
+      },
+      {
+       "word": "month.",
+       "start": 4870,
+       "end": 4890
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "from": 4936,
+   "durationInFrames": 314,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Bastione. Retire the key that quantum breaks. Try it now, at bastione dot vercel dot app.",
+     "file": "audio/vo/close_0.mp3",
+     "startFrame": 4944,
+     "durationFrames": 207,
+     "words": [
+      {
+       "word": "Bastione.",
+       "start": 4944,
+       "end": 4972
+      },
+      {
+       "word": "Retire",
+       "start": 4979,
+       "end": 4991
+      },
+      {
+       "word": "the",
+       "start": 4992,
+       "end": 4994
+      },
+      {
+       "word": "key",
+       "start": 4997,
+       "end": 5003
+      },
+      {
+       "word": "that",
+       "start": 5005,
+       "end": 5008
+      },
+      {
+       "word": "quantum",
+       "start": 5009,
+       "end": 5020
+      },
+      {
+       "word": "breaks.",
+       "start": 5021,
+       "end": 5037
+      },
+      {
+       "word": "Try",
+       "start": 5043,
+       "end": 5050
+      },
+      {
+       "word": "it",
+       "start": 5051,
+       "end": 5053
+      },
+      {
+       "word": "now,",
+       "start": 5055,
+       "end": 5067
+      },
+      {
+       "word": "at",
+       "start": 5070,
+       "end": 5075
+      },
+      {
+       "word": "bastione",
+       "start": 5077,
+       "end": 5097
+      },
+      {
+       "word": "dot",
+       "start": 5099,
+       "end": 5105
+      },
+      {
+       "word": "vercel",
+       "start": 5107,
+       "end": 5118
+      },
+      {
+       "word": "dot",
+       "start": 5120,
+       "end": 5127
+      },
+      {
+       "word": "app.",
+       "start": 5129,
+       "end": 5150
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

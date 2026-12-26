@@ -1,0 +1,399 @@
+{
+ "agent": {
+  "file": "footage/agent.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 696,
+  "marks": {
+   "agent_policy": 61,
+   "agent_policy_done": 201,
+   "agent_send": 303,
+   "agent_sent": 508,
+   "agent_try": 587,
+   "agent_refused": 606
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "rects": {
+   "agent_policy": {
+    "x": 328,
+    "y": 449,
+    "w": 209,
+    "h": 44
+   },
+   "agent_send": {
+    "x": 448,
+    "y": 510,
+    "w": 77,
+    "h": 44
+   },
+   "agent_try": {
+    "x": 533,
+    "y": 510,
+    "w": 117,
+    "h": 44
+   },
+   "feed": {
+    "x": 1201,
+    "y": 300,
+    "w": 360,
+    "h": 594
+   }
+  }
+ },
+ "deploy": {
+  "file": "footage/deploy.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 5010,
+  "marks": {
+   "deploy_fund1": 51,
+   "deploy_fund1_done": 72,
+   "deploy_fund2": 256,
+   "deploy_funded": 277,
+   "deploy_click": 423,
+   "deploy_done": 4927
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "rects": {
+   "strip": {
+    "x": 324,
+    "y": 151,
+    "w": 1216,
+    "h": 109
+   },
+   "deploy_fund1": {
+    "x": 364,
+    "y": 204,
+    "w": 59,
+    "h": 34
+   },
+   "deploy_fund2": {
+    "x": 673,
+    "y": 204,
+    "w": 59,
+    "h": 34
+   },
+   "deploy_click": {
+    "x": 328,
+    "y": 808,
+    "w": 142,
+    "h": 44
+   },
+   "feed": {
+    "x": 1201,
+    "y": 593,
+    "w": 360,
+    "h": 394
+   }
+  }
+ },
+ "fleet": {
+  "file": "footage/fleet.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 312,
+  "marks": {
+   "fleet_attest": 60,
+   "fleet_attested": 133,
+   "fleet_scrolled": 232
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "rects": {
+   "fleet_attest": {
+    "x": 328,
+    "y": 309,
+    "w": 169,
+    "h": 44
+   }
+  }
+ },
+ "landing": {
+  "file": "footage/landing.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 453,
+  "marks": {
+   "landing_pulse": 121
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "rects": {
+   "hero": {
+    "x": 243,
+    "y": 205,
+    "w": 1114,
+    "h": 232
+   }
+  }
+ },
+ "lock": {
+  "file": "footage/lock.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 825,
+  "marks": {
+   "lock_click": 104,
+   "lock_done": 298,
+   "lock_ed": 376,
+   "lock_ed_refused": 396,
+   "lock_short": 457,
+   "lock_short_refused": 492,
+   "lock_send": 553,
+   "lock_sent": 752
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "rects": {
+   "checklist": {
+    "x": 328,
+    "y": 311,
+    "w": 824,
+    "h": 135
+   },
+   "lock_click": {
+    "x": 328,
+    "y": 459,
+    "w": 208,
+    "h": 44
+   },
+   "lock_ed": {
+    "x": 694,
+    "y": 330,
+    "w": 178,
+    "h": 44
+   },
+   "lock_short": {
+    "x": 880,
+    "y": 327,
+    "w": 196,
+    "h": 44
+   },
+   "lock_send": {
+    "x": 432,
+    "y": 327,
+    "w": 254,
+    "h": 44
+   },
+   "feed": {
+    "x": 1201,
+    "y": 593,
+    "w": 360,
+    "h": 594
+   }
+  }
+ },
+ "overview": {
+  "file": "footage/overview.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 182,
+  "marks": {
+   "overview_in": 35
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "rects": {}
+ },
+ "paid": {
+  "file": "footage/paid.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 516,
+  "marks": {
+   "paid_click": 51,
+   "paid_done": 343,
+   "paid_replay": 413,
+   "paid_refused": 440
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "rects": {
+   "paid_click": {
+    "x": 328,
+    "y": 674,
+    "w": 194,
+    "h": 44
+   },
+   "paid_replay": {
+    "x": 530,
+    "y": 674,
+    "w": 167,
+    "h": 44
+   },
+   "feed": {
+    "x": 1201,
+    "y": 350,
+    "w": 360,
+    "h": 594
+   }
+  }
+ },
+ "recover": {
+  "file": "footage/recover.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 854,
+  "marks": {
+   "rec_freeze": 51,
+   "rec_frozen": 178,
+   "rec_try": 239,
+   "rec_try_refused": 266,
+   "rec_recover": 327,
+   "rec_recovered": 535,
+   "rec_unfreeze": 569,
+   "rec_active": 778
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "rects": {
+   "rec_freeze": {
+    "x": 328,
+    "y": 691,
+    "w": 168,
+    "h": 44
+   },
+   "rec_try": {
+    "x": 328,
+    "y": 688,
+    "w": 169,
+    "h": 44
+   },
+   "rec_recover": {
+    "x": 505,
+    "y": 688,
+    "w": 209,
+    "h": 44
+   },
+   "rec_unfreeze": {
+    "x": 723,
+    "y": 688,
+    "w": 195,
+    "h": 44
+   },
+   "feed": {
+    "x": 1201,
+    "y": 593,
+    "w": 360,
+    "h": 594
+   }
+  }
+ },
+ "scanner": {
+  "file": "footage/scanner.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 216,
+  "marks": {
+   "scan_click": 60,
+   "scan_done": 72
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "rects": {
+   "scan_click": {
+    "x": 328,
+    "y": 479,
+    "w": 77,
+    "h": 44
+   }
+  }
+ },
+ "signers": {
+  "file": "footage/signers.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 639,
+  "marks": {
+   "signers_root": 55,
+   "signers_root_done": 256,
+   "signers_2of2": 290,
+   "signers_2of2_done": 408,
+   "signers_guard": 473,
+   "signers_done": 561
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "rects": {
+   "signers_root": {
+    "x": 328,
+    "y": 636,
+    "w": 138,
+    "h": 44
+   },
+   "signers_2of2": {
+    "x": 474,
+    "y": 667,
+    "w": 137,
+    "h": 44
+   },
+   "signers_guard": {
+    "x": 328,
+    "y": 630,
+    "w": 242,
+    "h": 44
+   }
+  }
+ },
+ "wallet": {
+  "file": "footage/wallet.mp4",
+  "width": 3200,
+  "height": 1800,
+  "durationFrames": 204,
+  "marks": {
+   "wallet_open": 57,
+   "wallet_close": 171
+  },
+  "deviceScale": 2,
+  "viewport": {
+   "width": 1600,
+   "height": 900
+  },
+  "rects": {
+   "wallet_open": {
+    "x": 12,
+    "y": 814,
+    "w": 239,
+    "h": 34
+   },
+   "modal": {
+    "x": 540,
+    "y": 172,
+    "w": 520,
+    "h": 575
+   }
+  }
+ }
+}

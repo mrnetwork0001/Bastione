@@ -1,0 +1,272 @@
+{
+ "title": "Bastione: the post-quantum smart treasury for Stellar",
+ "model": "eleven_multilingual_v2",
+ "voices": {
+  "narrator": {
+   "name": "George",
+   "id": "JBFqnCBsd6RMkjVDRZzb",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.2,
+    "use_speaker_boost": true
+   }
+  }
+ },
+ "overrides": {
+  "open_0": {
+   "stability": 0.55,
+   "style": 0.3,
+   "speed": 0.97
+  },
+  "turn_0": {
+   "stability": 0.55,
+   "style": 0.3,
+   "speed": 0.92
+  },
+  "close_0": {
+   "stability": 0.6,
+   "style": 0.26,
+   "speed": 0.94
+  },
+  "why_0": {
+   "speed": 1.04
+  },
+  "proof_0": {
+   "speed": 1.05
+  },
+  "money_0": {
+   "speed": 1.04
+  },
+  "fleet_0": {
+   "speed": 1.04
+  }
+ },
+ "timing": {
+  "max": 5250,
+  "tail": 12,
+  "endHold": {
+   "close": 100,
+   "turn": 34,
+   "open": 18,
+   "problem": 18,
+   "agent": 20,
+   "lock": 20
+  },
+  "trimOrder": [
+   "proof",
+   "fleet",
+   "signers",
+   "paid",
+   "deploy",
+   "why",
+   "recover",
+   "lock",
+   "agent",
+   "problem",
+   "open"
+  ]
+ },
+ "music": "Modern minimal electronic score for a three minute product film about a post-quantum treasury vault for institutional money on the Stellar network, about 96 BPM, precise, cool and confident, no vocals. 0-34s: dark and tense, a low sub pulse like a slow heartbeat, sparse cold glassy plucks, a faint ticking, unresolved, a sense of hidden risk. 34-38s: a short airy riser into one clean deep hit, the reveal. 38-100s: a steady pulsing arpeggio enters with a warm analog bass and crisp restrained percussion, focused and engineered, forward momentum, kept low under the voice. 100-150s: builds in layers, brighter and more open, a sense of strength and trust. Final 12 seconds: resolves on a warm major chord with one soft final hit and a short airy tail. No vocals, no lyrics.",
+ "sfx": {
+  "tick": [
+   "Single crisp clock tick, close, dry, short",
+   0.5
+  ],
+  "whoosh": [
+   "Soft fast airy whoosh, smooth cinematic transition, no music",
+   1
+  ],
+  "swoosh_up": [
+   "Quick rising soft swoosh, bright and clean, UI transition, no music",
+   0.9
+  ],
+  "click": [
+   "Soft modern UI click, single, clean, short",
+   0.5
+  ],
+  "pop": [
+   "Soft UI pop, single, clean, short",
+   0.5
+  ],
+  "stamp": [
+   "Firm heavy rubber stamp hit on paper, single, close, dry",
+   0.6
+  ],
+  "denied": [
+   "Low firm soft digital refusal buzz, single, clean, short",
+   0.8
+  ],
+  "riser": [
+   "Tension riser, rising airy synth swell building to a peak, cinematic, no drums",
+   3
+  ],
+  "impact": [
+   "Deep clean cinematic impact with a warm sub tail, modern, single hit",
+   2
+  ],
+  "chime": [
+   "Bright clean confirmation chime, two soft ascending notes, modern, short tail",
+   1.5
+  ],
+  "coin": [
+   "A single small coin dropped on a wooden table, clean, short",
+   0.6
+  ],
+  "lock": [
+   "Small solid metal padlock clicking shut, close, clean, short",
+   0.6
+  ],
+  "scan": [
+   "Short soft digital scanning sweep, electronic, clean",
+   1.2
+  ],
+  "typing": [
+   "Fast soft keyboard typing on a laptop, close, dry, no music",
+   2
+  ]
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "seconds": 11,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Meet Elena. She runs the treasury of a tokenized fund on Stellar. Millions of dollars in tokenized treasuries, and every one of them answers to a single key."
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "seconds": 22,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "That key is Ed25519, like every Stellar account. A large enough quantum computer could work it out from the public address, and attackers can record today and break it later. Meanwhile, her team wants AI agents to pay invoices and APIs. Today, that means handing a bot the keys to the treasury."
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "seconds": 6,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "This is Bastione. The post-quantum smart treasury for Stellar."
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "seconds": 17,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Why Stellar? Tokenized funds and treasuries on Stellar grew from seven hundred and eighty-five million dollars to more than five billion this year. And Protocol 30 added native ML-DSA signature checks, the post-quantum standard from NIST. Bastione puts them to work."
+    }
+   ]
+  },
+  {
+   "id": "deploy",
+   "seconds": 12,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "This is the live app, on Stellar Testnet. No wallet, no sign-up. Fund the keys from Friendbot, and deploy a vault: a real Soroban contract, holding two hundred XLM."
+    }
+   ]
+  },
+  {
+   "id": "agent",
+   "seconds": 16,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Now give the billing agent a budget. A hundred XLM a day, ninety per payment. It pays twenty-five. Then it tries ninety more, over the daily limit. The contract refuses. Not the agent's code. The chain."
+    }
+   ]
+  },
+  {
+   "id": "paid",
+   "seconds": 9,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Paid API calls work the same way. The payment and its receipt land in one transaction, and a reused receipt is refused."
+    }
+   ]
+  },
+  {
+   "id": "signers",
+   "seconds": 8,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Next, the keys. Add an ML-DSA root key, require two of two, and appoint three guardians."
+    }
+   ]
+  },
+  {
+   "id": "lock",
+   "seconds": 15,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Then, Quantum Lock. One transaction retires every classical signer, for good. The original Ed25519 key is refused. One signature short is refused. Two post-quantum signatures, checked on-chain, and the money moves."
+    }
+   ]
+  },
+  {
+   "id": "recover",
+   "seconds": 11,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "If a key is stolen, one guardian freezes the vault, and even the agent stops. Two of three guardians install a new root, and lift the freeze."
+    }
+   ]
+  },
+  {
+   "id": "fleet",
+   "seconds": 9,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "And a firm running many vaults upgrades all of them in one governed transaction, behind a timelock and a canary."
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "seconds": 15,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "It's all live, and you can check it. Five contracts on Testnet. Twenty-four end-to-end transactions. Fifteen refusals, exactly as designed. And a checker anyone can run, with no keys. Nine outside testers have tried it so far."
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "seconds": 11,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "The contracts are open source, and never take a cut of the money they guard. Teams will pay for the hosted console, from four hundred and ninety-nine dollars a month."
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "seconds": 8,
+   "lines": [
+    {
+     "voice": "narrator",
+     "text": "Bastione. Retire the key that quantum breaks. Try it now, at bastione dot vercel dot app."
+    }
+   ]
+  }
+ ],
+ "squeeze": {}
+}
