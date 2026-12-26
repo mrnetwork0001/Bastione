@@ -112,15 +112,31 @@ Needs Node.js 22+ and pnpm; no keys. CI runs step 2 on every push and every day.
 
 **No users, partners or pilots yet.** Most vaults on the factory were deployed by our own tests and demo runs. Since the hosted app went live on 26 Dec 2026 we have asked people to try it and report back. Every response is below, quoted with permission, including the negatives.
 
-| Tester | Date | What they ran | Result | Rating | In their words |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Kalu | 26 Dec 2026 | Hosted app in Chrome: deploy Vault A, agent transfer of 25 XLM, 90 XLM attempt, Quantum Lock | All passed: 25 XLM sent with 75 left in the daily budget; 90 XLM refused with `ExceedsDailyLimit`; after Quantum Lock a classical signature refused with `QuantumLocked` | 9/10 | "Blockchain-enforced spending limits are especially compelling because teams can delegate payments without giving agents unrestricted control over their treasury." |
+Nine outside testers so far, all received on 26 Dec 2026 after they tried the hosted app. Ratings only where the tester gave one.
 
-What testers told us to fix, and what we did:
+| Tester | Rating | In their words |
+| :--- | :--- | :--- |
+| Kalu | 9/10 | "Blockchain-enforced spending limits are especially compelling because teams can delegate payments without giving agents unrestricted control over their treasury." Ran Vault A, the 25 XLM agent transfer (75 XLM left in the daily budget), the 90 XLM attempt (`ExceedsDailyLimit`) and Quantum Lock (classical signature then refused with `QuantumLocked`). |
+| King | | "The 25 XLM transfer worked, and seeing the 90 XLM attempt rejected made the concept immediately clear. I'd use this for managing a DAO treasury." |
+| Nessa | | "The interface looks professional. I was initially unsure where to configure the agent's spending policy, but everything made sense afterward." |
+| Sandra | | "I like that I didn't need a wallet or an account to explore the platform. The onboarding could be slightly more beginner-friendly." |
+| Grace | | "Quantum Lock is an interesting feature. I'd love to see more guidance around key recovery before permanently disabling classical signers." |
+| Emeka | | "The on-chain spending restrictions are probably my favorite feature. Giving AI agents controlled access to funds without exposing the treasury's root key solves a genuine problem." |
+| Emmanuel | | "The transaction feed and explorer links add credibility to the demonstration. I would consider this for a Web3 project's operational treasury." |
+| Ayomide | | "The daily spending limit is practical, especially for autonomous agents paying for APIs and other services. I'd also like to see USDC payment examples." |
+| Ade | | "The concept is strong, and the dashboard is well organized. I'd want to see independent smart contract audits before trusting it with real institutional funds." |
 
-| Feedback | Fix |
+**Who said they would use it:** King (a DAO treasury) and Emmanuel (a Web3 project's operating treasury). These are statements, not pilots.
+
+What testers asked us to fix, and what we did:
+
+| Feedback | What we did |
 | :--- | :--- |
-| Kalu: the instructions should say to press **Add agent and set policy** before sending, and **Quantum Lock** is on the **Lock and recovery** page, not **Signers** | Fixed in the [90-second check](#check-it-yourself-in-90-seconds) and the tester message on 26 Dec 2026 |
+| Kalu: the steps should say to press **Add agent and set policy** first, and **Quantum Lock** is on **Lock and recovery**, not **Signers** | Fixed in the [90-second check](#check-it-yourself-in-90-seconds) and the tester message |
+| Nessa and Sandra: unsure where to set the agent's policy; onboarding could be friendlier | The agent-spend step now says which button to press and what it sets, instead of "Add an agent in step 4 first" ([`TreasurySteps.tsx`](apps/web/src/components/TreasurySteps.tsx)) |
+| Grace: more guidance on recovery before disabling classical signers | Quantum Lock now shows a recovery checklist first, read live from the vault: how many ML-DSA root keys and how many are needed, whether a spare key exists, and whether guardians can install a new root ([`KeySteps.tsx`](apps/web/src/components/KeySteps.tsx)) |
+| Ayomide: USDC payment examples | ⏳ Open. The vault's transfer calls take any Stellar asset contract, but the demo only uses XLM, because Friendbot hands out XLM only |
+| Ade: an independent audit before real institutional funds | ⏳ Open; item 1 in [Path to production](#path-to-production) |
 
 Testers report their own results; we did not receive their vault addresses, so their transactions are not linked here. The segments we will approach first are in [Who it is for](#who-it-is-for).
 
