@@ -99,9 +99,9 @@ Needs Node.js 22+ and pnpm; no keys. CI runs step 2 on every push and every day.
 | Five Soroban contracts | ✅ built, 41 unit tests, deployed to Testnet |
 | End-to-end run of every feature on Testnet | ✅ `pnpm demo:e2e`, 24 of 24 transactions |
 | HTTP 402 paid-API round trip | ✅ `pnpm demo:x402` on Testnet |
-| Workbench (landing page + 12-step app) | ✅ clicked through in Chrome on Testnet from a fresh clone, last on 25 Dec 2026: 10 of 12 steps (passkey needs a physical authenticator; the fleet upgrade needs the admin key) |
+| Workbench (landing page + 12-step app) | ✅ clicked through in Chrome on Testnet from a fresh clone, last on 25 Dec 2026: 10 of 12 steps (the passkey step needs a person at a real authenticator, which an automated browser does not have; the fleet upgrade needs the admin key) |
 | Keyless verifier and CI | ✅ green |
-| Passkey with a physical authenticator | ⚠️ only locally built WebAuthn assertions tested |
+| Passkey with a physical authenticator | ✅ registered and approved a 3 XLM transfer from Chrome on a Mac on 26 Dec 2026: [`6fe437fe…`](https://stellar.expert/explorer/testnet/tx/6fe437fee9fbe48c795dfe31ecd08a78fca506601d5fa22f88e9e7eeff726e51), [`48e569c4…`](https://stellar.expert/explorer/testnet/tx/48e569c4a1754b14d26e526afbefeb032f0587804459341d65a51668011f189b) |
 | Browser wallets (Varial, xBull, Rabet, Hana) | ⚠️ picker tested with no extension installed; connecting is untested |
 | Governed (canary) upgrade from the workbench buttons | ✅ clicked through on a separate fresh deployment (needs its own admin key, so not on the public one) |
 | Hosted demo, demo video | ❌ not yet |
@@ -195,7 +195,7 @@ This factory has one admin and no timelock, with its vaults on v1, so both upgra
 | Agent key | Kept in the browser | Held by the agent's own runtime |
 | Factory admin | A throwaway Testnet key written by `pnpm deploy:testnet`; not in this repo, so a fresh clone cannot run step 12 | Governed mode: several admins, a timelock, a canary first |
 | Paid calls | x402-style: same HTTP 402 / `X-PAYMENT` shape, settled through the vault; **no x402 facilitator** | Connect to a facilitator |
-| Passkeys | Tested with locally built WebAuthn assertions, not a physical authenticator. They are classical and removed by Quantum Lock. | Test on real devices |
+| Passkeys | Tested with locally built assertions and with one real authenticator (Chrome on a Mac). They are classical and removed by Quantum Lock. | Test on more devices and browsers |
 | Browser wallets | Picker detects Varial, xBull, Rabet and Hana; **connecting is untested** | Test each extension |
 | Scanner | Accounts are Ed25519; Bastione vaults are read through the registry; every other contract is "unknown" | — |
 | Testnet resets | Contract IDs above disappear after a reset; `pnpm deploy:testnet` makes a new set | — |
@@ -300,7 +300,7 @@ What stands between this build and a real treasury, in order:
 2. Key custody: each root and guardian key in a separate HSM or hardware signer, with signing tools for ML-DSA-65.
 3. Mainnet deployment under governed upgrades from day one (several admins, a timelock, a canary).
 4. A real x402 facilitator and MPP support for paid calls.
-5. Tests of passkeys on physical devices and of each wallet extension.
+5. Tests of passkeys on more devices and browsers, and of each wallet extension.
 
 ## Run it yourself
 
