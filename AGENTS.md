@@ -23,3 +23,4 @@
 - Contracts must be built with `stellar contract build`; a plain `cargo build --target wasm32v1-none` is refused by the SDK.
 - `pnpm demo:e2e` leaves the factory under two-admin governance. Run `pnpm deploy:testnet` again for a fresh factory.
 - Signed-action digests are defined once per side and must stay in step: `contracts/bastione-vault/src/lib.rs` (`d_*` functions) and `apps/web/src/lib/digest.ts`.
+- Deploy the frontend on Vercel: import the repo with the root directory left as the repo root. `vercel.json` sets the install command, build command and output directory (`apps/web/dist`). Add no environment variables; the app uses the public Testnet deployment in `apps/web/src/config.ts`. Never set `VITE_DEMO_ADMIN_SECRET` on a hosted deployment, because every `VITE_*` value is built into the public page.

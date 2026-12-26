@@ -1,0 +1,11 @@
+# Never upload local env files: VITE_* values would be built into the public page.
+.env
+.env.*
+**/.env
+**/.env.*
+target/
+wasm/
+node_modules/
+**/node_modules/
+**/dist/
+.stellar/
