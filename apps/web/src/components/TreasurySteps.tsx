@@ -330,7 +330,7 @@ export function StepAgent({ wb }: { wb: Workbench }) {
   if (!vault || !policy) {
     return (
       <StepCard step={5} title="Agent spend and paid API calls" subtitle="Needs an agent policy from step 4." accent="amber">
-        <p className="text-xs text-slate-500">Add an agent in step 4 first.</p>
+        <p className="text-xs text-slate-500">{vault ? <>Press <b className="text-slate-300">Add agent and set policy</b> in step 4 above first. It gives the agent its daily budget, per-payment cap and allowed recipients.</> : "Deploy a vault on the Vaults page first, then add an agent in step 4."}</p>
       </StepCard>
     );
   }

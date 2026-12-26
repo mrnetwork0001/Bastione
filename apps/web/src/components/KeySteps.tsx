@@ -3,7 +3,7 @@ import type { RevertProbe, Workbench } from "../hooks/useWorkbench";
 import { passkeysSupported } from "../lib/passkey";
 import { Badge, Button, Field, KeyValue, StepCard, inputClass } from "./ui";
 import { NeedVault, ProbeResult } from "./TreasurySteps";
-import { GlyphActive, GlyphFrozen, GlyphLock, GlyphPasskey, GlyphQuorum } from "./icons";
+import { GlyphActive, GlyphCheck, GlyphFrozen, GlyphLock, GlyphPasskey, GlyphQuorum, GlyphWarn } from "./icons";
 
 // ---------------------------------------------------------------------------
 // 06 Passkey
@@ -196,6 +196,21 @@ export function StepQuantumLock({ wb }: { wb: Workbench }) {
 
           {!st.quantum_locked && (
             <div className="mb-4">
+              <div className="mb-3 border border-white/10 p-3 text-[11px] leading-relaxed text-slate-400">
+                <p className="mb-1.5 font-medium text-slate-200">Before you lock, check that you can still recover:</p>
+                <ul className="space-y-1">
+                  <li className={st.root_key_count > 0 ? "text-emerald-300" : "text-amber-300"}>
+                    {st.root_key_count > 0 ? <GlyphCheck className="mr-1 inline h-3 w-3" /> : <GlyphWarn className="mr-1 inline h-3 w-3" />}ML-DSA-65 root keys: {st.root_key_count} registered, {st.root_threshold} needed to sign (step 7). After the lock these are the only keys that can move funds.
+                  </li>
+                  <li className={st.root_key_count > st.root_threshold ? "text-emerald-300" : "text-amber-300"}>
+                    {st.root_key_count > st.root_threshold ? <GlyphCheck className="mr-1 inline h-3 w-3" /> : <GlyphWarn className="mr-1 inline h-3 w-3" />}A spare root key: with {st.root_threshold} of {st.root_key_count}, losing {st.root_key_count > st.root_threshold ? "one key still leaves enough to sign" : "any one key leaves you unable to sign"}.
+                  </li>
+                  <li className={st.guardian_count > 0 ? "text-emerald-300" : "text-amber-300"}>
+                    {st.guardian_count > 0 ? <GlyphCheck className="mr-1 inline h-3 w-3" /> : <GlyphWarn className="mr-1 inline h-3 w-3" />}Guardians: {st.guardian_count ? `${st.guardian_threshold} of ${st.guardian_count} can freeze the vault and install a new root` : "none yet; without them a lost root key cannot be replaced"} (step 8).
+                  </li>
+                </ul>
+                <p className="mt-1.5">In this demo the keys live in your browser. On a real treasury, each root and guardian key belongs on a separate hardware signer.</p>
+              </div>
               <Button disabled={Boolean(wb.busy)} onClick={() => wb.quantumLock(vault)}>
                 Quantum Lock this vault
               </Button>
